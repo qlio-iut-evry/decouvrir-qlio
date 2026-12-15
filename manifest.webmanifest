@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "BUT QLIO Évry",
+  "short_name": "QLIO Évry",
+  "description": "Découvrez le BUT QLIO de l'IUT d'Évry : métiers, options, test d'orientation et défis.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0f15",
+  "theme_color": "#1a0f15",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
