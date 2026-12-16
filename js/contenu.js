@@ -1049,7 +1049,7 @@ const CONTACT = {
   initial: 'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10959',
   apprentissage: 'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10962',
   mail: 'secretariat-qlio@iut.univ-evry.fr',
-  tel: '01 69 47 72 04',
+  tel: '01 69 47 73 08',
   site: 'https://www.iut-evry.fr',
   // Comptes de l'universite, releves sur univ-evry.fr (QLIO Evry n'en a pas)
   instagram: 'https://www.instagram.com/univevry/',
