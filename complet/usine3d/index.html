@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" href="../img/icone.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Usine 4.0 QLIO Évry, visite 3D</title>
+<style>
+@font-face{font-family:Barlow Condensed;font-weight:700;src:url(assets/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow Condensed;font-weight:800;src:url(assets/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow Condensed;font-weight:800;src:url(assets/barlow-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+:root{color-scheme:dark;--bg:#0c0e12;--bar:#0f1116;--card:#15181f;--card2:#1c2029;--line:#2a2f3a;--ink:#f3f4f6;--mute:#9aa3b2;--y:#ffcc00;--blue:#3073f4;--green:#12a972;--orange:#f26b1d;--red:#e5484d;--glass:rgba(17,19,25,.86);--r:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{display:block;touch-action:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bc{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.eye{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+[hidden]{display:none!important}
+button{font:600 14px/1 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:var(--card2);border-color:#3a4150}
+button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* barre du haut */
+#top{position:absolute;inset:0 0 auto;height:68px;background:var(--bar);border-bottom:1px solid #1e222b;display:flex;align-items:center;gap:14px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:auto;background:#fff;border-radius:9px;padding:4px 6px}
+.brand b{display:block;font-size:20px}.brand small{display:block;font:600 10px/1.3 Inter;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.sep{width:1px;height:34px;background:var(--line)}
+.ttl{display:flex;flex-direction:column;gap:4px}.ttl .bc{font-size:22px}
+.grow{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;min-height:38px;border-radius:9px;color:var(--mute)}
+.seg button:hover{color:var(--ink);background:var(--card2)}
+.seg button.on{background:var(--ink);color:#0c0e12}
+.cta{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:48px;padding:0 40px 0 14px;position:relative;text-align:left}
+.cta .eye{font-size:10px}.cta .bc{font-size:18px;font-weight:700;text-transform:none}
+.cta svg{position:absolute;right:12px;top:50%;margin-top:-9px}
+#m-tour{background:var(--y);border-color:var(--y);color:#111}#m-tour .eye{color:#5c4a00}#m-tour:hover{background:#ffd633}
+#m-tour.on,#m-game.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--y)}
+#m-game .eye{color:var(--orange)}
+/* outils à droite */
+#tools{position:absolute;right:14px;top:84px;display:flex;flex-direction:column;gap:6px}
+#tools button{width:44px;padding:0;justify-content:center;background:var(--glass);backdrop-filter:blur(8px);color:var(--mute)}
+#tools button.on{color:var(--y);border-color:#5c4a00}
+#tools button span{display:none}
+/* bandeau zones */
+#zones{position:absolute;left:14px;right:14px;bottom:14px;height:64px;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,204,0,.35);display:flex;align-items:stretch;background:var(--glass);backdrop-filter:blur(8px);border:1px solid #1e222b;border-radius:var(--r);overflow:hidden}
+#zones>em{flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;background:var(--y);color:#111;font:800 20px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;font-style:normal}
+#zl{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+#zl button{flex:0 1 auto;min-width:0;white-space:nowrap;gap:7px;min-height:42px;padding:0 clamp(8px,1vw,16px);background:rgba(255,255,255,.04);border:1px solid #2a2f3a;border-radius:22px;color:var(--ink);font:700 clamp(13px,1.35vw,17px)/1 "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase}
+#zl button:hover{background:var(--card2);border-color:var(--c)}
+#zl button.on{background:var(--c);border-color:var(--c);color:#111}#zl button.on i{background:#111}
+#zl button i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+/* aide, viseur, pavé */
+#hint,#help{position:absolute;left:14px;bottom:82px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 100px)}
+#hint span,#help span{background:var(--glass);border:1px solid #1e222b;border-radius:8px;padding:5px 9px;font-size:12.5px;color:var(--mute)}
+#hint kbd,#help kbd{font:600 12px Inter;color:var(--ink)}
+#help{display:none}.walk #help{display:flex;animation:hfade .8s 6s forwards}@keyframes hfade{to{opacity:0;visibility:hidden}}.walk #hint{display:none}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;display:none;pointer-events:none!important}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #0007}#cross:before{left:10px;top:3px;width:2px;height:16px}#cross:after{top:10px;left:3px;height:2px;width:16px}
+.walk #cross{display:block}
+#pad{position:absolute;right:18px;bottom:86px;display:none;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);place-items:center;padding:6px;border-radius:50%;background:rgba(14,16,20,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);touch-action:none;user-select:none;opacity:.75;transition:opacity .2s}
+#pad:hover{opacity:1}
+#pad button{width:34px;height:34px;padding:0;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:rgba(255,255,255,.85);touch-action:none;cursor:pointer;transition:background .15s,color .15s}
+#pad button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#pad button:hover{background:rgba(255,255,255,.1)}
+#pad button.on{background:#ffcc00;color:#111}
+#pad .rot{width:28px;height:28px}#pad .rot svg{width:15px;height:15px}
+.walk #pad{display:grid}
+.locked #top,.locked #zones,.locked #tools{opacity:.35}
+#tip{position:absolute;left:0;top:0;pointer-events:none!important;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--y);color:#fff;font:700 15px/1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .15s;max-width:280px}
+#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#hs button{position:absolute;left:0;top:0;display:block;box-sizing:border-box;width:13px;height:13px;min-width:0;min-height:0;flex:none;gap:0;margin:-6.5px 0 0 -6.5px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,204,0,.5);box-shadow:0 0 0 3px rgba(255,204,0,.15),0 1px 3px rgba(0,0,0,.3);pointer-events:auto;cursor:pointer;transition:background .15s,transform .15s,opacity .2s}
+#hs button::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#fff}
+#hs button:hover,#hs button.on{background:#ffcc00;box-shadow:0 0 0 5px rgba(255,204,0,.3)}
+#lay{position:absolute;left:14px;top:84px;z-index:4;width:250px;background:rgba(14,16,20,.9);backdrop-filter:blur(8px);border:1px solid #2a2f3a;border-left:3px solid #2f9e6e;border-radius:10px;padding:10px 12px;color:#fff;display:none}
+#lay.show{display:block}body.touring #lay{left:auto;right:70px}#lay b{font:700 16px/1.1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+#lay img{width:100%;border-radius:6px;margin:8px 0 2px;background:#fff}#lay small{display:block;font:11px Inter,sans-serif;color:#9aa3ad}
+#lay .lb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}#lay .lb button{padding:6px 0;border:1px solid #3a4150;border-radius:6px;background:#1b2029;color:#d6dae2;font:700 13px "Barlow Condensed";cursor:pointer;justify-content:center}
+#lay .lb button.on{background:#2f9e6e;border-color:#2f9e6e;color:#fff}#lay table{width:100%;border-collapse:collapse;font:12px Inter,sans-serif}#lay td{padding:3px 0;border-bottom:1px solid #242a35;color:#c9ced8}#lay td+td{text-align:right;color:#fff;font-weight:600}
+#zl button:has(em.new){flex:none}#zl em.new{font:800 10px/1 Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#fff;background:#e5332a;padding:3px 5px;border-radius:4px;margin-left:0;box-shadow:0 0 8px rgba(229,51,42,.8);animation:nblink 1s ease-in-out infinite}
+@keyframes nblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.9)}}
+#t-inf{position:relative}#t-inf em.new{position:absolute;top:-6px;left:-14px;font:800 9px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;color:#fff;background:#e5332a;padding:3px 4px;border-radius:4px;box-shadow:0 0 8px rgba(229,51,42,.8);animation:nblink 1s ease-in-out infinite;pointer-events:none}
+#pop{position:absolute;left:0;top:0;z-index:5;width:270px;background:rgba(14,16,20,.92);backdrop-filter:blur(8px);border:1px solid #2a2f3a;border-left:3px solid #ffcc00;border-radius:10px;padding:12px 30px 12px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#pop b{display:block;font:700 17px/1.1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+#pop p{margin:6px 0 0;font:400 13px/1.45 Inter,sans-serif;color:#d6dae2}
+#pop .x{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:0;border:0;background:none;color:#9aa3ad;font-size:18px;cursor:pointer;justify-content:center}
+#tip b{display:block;font-weight:700}#tip span{display:block;margin-top:5px;font:400 12.5px/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#d6dae2;white-space:normal;width:max-content;max-width:260px}
+/* visite guidée */
+#tour{position:absolute;left:14px;bottom:82px;width:min(460px,calc(100% - 28px));background:var(--glass);backdrop-filter:blur(10px);border:1px solid #1e222b;border-radius:var(--r);overflow:hidden;display:none}
+#tour:before{content:"";display:block;height:3px;background:var(--y)}
+.touring #tour{display:block}.touring #hint{display:none}
+#tph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #1e222b}
+@media(max-height:760px){#tph{aspect-ratio:21/9}}
+#tour .in{padding:14px 16px 14px}
+#dots{display:flex;gap:4px;margin:-4px 0 12px}#dots button{flex:1;min-height:20px;padding:0;border:0;background:transparent;position:relative}#dots button:after{content:'';position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:#2f3541}#dots button.done:after{background:#8a7300}#dots button.on:after{background:var(--y)}
+#tour h2{margin:6px 0 6px;font-size:30px}
+#tour p{margin:0 0 14px;font-size:15px;color:#d5d9e0}
+.bar{height:3px;background:#262b35;border-radius:2px;margin-bottom:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--y)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .push{margin-left:auto}
+/* jeu */
+#game{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(10px);border:1px solid #1e222b;border-radius:var(--r);padding:8px;display:none;max-width:calc(100% - 28px)}
+.gaming #game{display:block}
+.stat{display:flex;flex-direction:column;gap:3px;padding:0 12px}.stat b{font-size:28px;color:var(--y)}.stat:first-child{border-right:1px solid var(--line)}
+.end{padding:16px 10px 6px;text-align:center}.end b{font-size:56px;color:var(--y);display:block}.end p{margin:8px auto 12px;max-width:420px;color:#d5d9e0}
+#toast{position:absolute;left:50%;top:84px;transform:translate(-50%,-8px);background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;max-width:min(480px,calc(100% - 28px));opacity:0;transition:.2s;pointer-events:none!important}
+.gaming #toast{top:170px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.ok{border-left-color:var(--green)}#toast b{font:800 20px/1.05 "Barlow Condensed";text-transform:uppercase}#toast p{margin:4px 0 0;font-size:14.5px;color:#d5d9e0}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:var(--bg)}
+#load img{height:64px;background:#fff;border-radius:12px;padding:6px 10px}
+#load .bar{width:200px}#load .bar i{width:40%;animation:ld 1.2s ease-in-out infinite alternate}
+@keyframes ld{to{margin-left:60%}}
+@media(max-width:1100px){.cta{padding-right:14px}.cta svg,.cta .eye{display:none}.ttl{display:none}.sep{display:none}}
+@media(max-width:780px){#top{height:auto;flex-wrap:wrap;padding:8px;gap:8px}.brand small{display:none}.seg button span{display:none}.grow{display:none}#tools,#game,#toast{top:120px}}
+@media(max-width:600px){#hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+#retour{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;text-decoration:none;font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;flex:none}
+#panne{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;background:#0c0e12;text-align:center}#panne p{max-width:300px;margin:0}#panne a{background:#15803d;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:600}#panne small{color:#9aa3b2;max-width:300px;overflow-wrap:anywhere}
+@media(max-width:780px){
+ #top{height:auto;flex-wrap:nowrap;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;gap:8px}
+ #top .brand,#top .ttl,#top .sep,#top .cta .eye{display:none}
+ #top .grow{display:block}#top .seg button{min-height:40px;padding:0 11px}
+ #top .cta{padding:0 12px;min-height:44px;white-space:nowrap}
+ #tools,#game,#toast{top:calc(72px + env(safe-area-inset-top))}
+ #zones{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .touring #zones,.touring #tools,.touring #lay{display:none!important}
+ #lay{top:calc(72px + env(safe-area-inset-top))!important;left:8px!important;right:70px!important;width:auto!important;padding:8px 10px}#lay small{display:none}#lay .lb button{min-height:40px;font-size:15px}#lay td{padding:1px 0}
+ #pop{max-width:none!important;width:calc(100vw - 28px)!important;box-sizing:border-box}
+ #tour{bottom:calc(10px + env(safe-area-inset-bottom))!important}#tour h2{font-size:26px!important}
+}
+@media(max-width:380px){#top .cta{padding:0 9px}#top .cta .bc{font-size:16px}#retour{padding:0 10px}#top .seg button{padding:0 8px}}
+@media(max-height:700px){#tph{display:none!important}
+}
+@media(max-width:1100px){#zl{justify-content:flex-start}#zl button{flex:none;font-size:17px;padding:0 14px}#zones>em{padding:0 14px;font-size:17px}#tph{max-height:24vh;object-fit:cover}#pop .x{width:40px;height:40px;font-size:24px;right:0;top:0}#pop{padding-right:42px}}
+@media(pointer:coarse){#hint,#help{display:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><img src="assets/logo-qlio.png" alt="QLIO"><span class="bc" style="font-size:24px">Chargement de l'usine 4.0</span><div class="bar"><i></i></div></div>
+<div id="ui">
+ <div id="top">
+  <div class="brand"><img src="assets/logo-qlio.png" alt="Logo QLIO"><div><b class="bc">BUT QLIO</b><small>IUT d'Évry</small></div></div>
+  <div class="sep"></div>
+  <div class="ttl"><span class="eye">Usine pédagogique</span><span class="bc">Usine 4.0 · visite 3D</span></div>
+  <div class="grow"></div>
+  <div class="seg" role="group" aria-label="Vues">
+   <button id="m-top"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Dessus</span></button>
+   <button id="m-iso" class="on"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><span>Vue 3/4</span></button>
+   <button id="m-walk"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v6M6 12l3-4 4 1 3 3 3 1M10 14l-2 8"/></svg><span>Balade</span></button>
+  </div>
+  <button id="m-game" class="cta" hidden><span class="eye">Défi 5S</span><span class="bc">Chasse aux anomalies</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button id="m-tour" class="cta"><span class="eye">En 17 étapes</span><span class="bc">Visite guidée</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>
+ <div id="tools">
+  <button id="t-lab" class="on" title="Noms des zones" aria-label="Noms des zones"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span>Noms</span></button>
+  <button id="t-flux" title="Flux physiques" aria-label="Flux physiques"><svg viewBox="0 0 24 24"><path d="M3 17h6l3-10h9M17 3l4 4-4 4"/></svg><span>Flux</span></button>
+  <button id="t-anim" class="on" title="Animation des AIV" aria-label="Animation des AIV"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="8" rx="2"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M12 9V5M9 5h6"/></svg><span>AIV</span></button>
+  <button id="t-inf" title="Nouvelle ligne d'assemblage (projet)" aria-label="Afficher la nouvelle ligne d'assemblage"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 12h6M18 9l3 3-3 3M6 7V4M12 7V4"/></svg><span>Ligne</span><em class="new">NEW</em></button>
+  <button id="t-bd" title="Style bande dessinée" aria-label="Style bande dessinée"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>BD</span></button>
+ </div>
+ <div id="zones"><em><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Aller à</em><div id="zl"></div></div>
+ <div id="hint"><span><kbd>Glisser</kbd> tourner</span><span><kbd>Clic droit</kbd> déplacer</span><span><kbd>Molette</kbd> zoom</span><span><kbd>Double-clic</kbd> pivoter ici</span></div>
+ <div id="help"><span><kbd>Clic au sol</kbd> aller</span><span><kbd>Glisser</kbd> regarder</span><span><kbd>ZQSD</kbd> / <kbd>molette</kbd> avancer</span><span><kbd>Maj</kbd> courir</span><span><kbd>Flèches à l’écran</kbd> se déplacer</span></div>
+ <div id="cross"></div><div id="tip"></div><div id="hs"></div><div id="lay"><b>Lean Lab · implantation</b><small>Véhicules pédagogiques</small>
+<div class="lb"><button data-k="U" class="on">U</button><button data-k="I">Ligne</button><button data-k="L">L</button><button data-k="T">2 îlots</button></div>
+<table id="lkpi"></table><small style="margin-top:6px">Valeurs estimées : à mesurer par les étudiants.</small></div>
+<div id="pop" hidden><button class="x" aria-label="Fermer">×</button><b></b><p></p></div>
+ <section id="tour"><img id="tph" alt="" hidden><div class="in"><small class="eye"></small><h2 class="bc"></h2><p></p><div class="bar"><i></i></div><div id="dots"></div><div class="row"><button id="tr-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button id="tr-play">Pause</button><button id="tr-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button id="tr-x" class="push">Quitter</button></div></div></section>
+ <section id="game"><div class="row"><div class="stat"><span class="eye">Anomalies</span><b class="bc n"></b></div><div class="stat"><span class="eye">Chrono</span><b class="bc t"></b></div><button id="g-hint">Indice −50</button><button id="g-x">Quitter</button></div><div class="end" hidden><span class="eye">Score final</span><b class="bc"></b><p></p><button id="g-again" style="background:var(--y);color:#111;border-color:var(--y)">Rejouer</button></div></section>
+ <div id="toast"></div>
+ <div id="pad"><button class="rot" data-k="tl" aria-label="Tourner à gauche" title="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><button data-k="f" aria-label="Avancer" title="Avancer"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="rot" data-k="tr" aria-label="Tourner à droite" title="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button><button data-k="l" aria-label="Pas à gauche" title="Pas à gauche"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button data-k="r" aria-label="Pas à droite" title="Pas à droite"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button data-k="b" aria-label="Reculer" title="Reculer"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
+</div>
+<script>
+// Niveau de detail, et message clair au lieu d'un ecran noir si le telephone coupe la 3D
+window.NIV=/leger/.test(location.search)?2:1;
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+window.panne=m=>{if(document.getElementById('panne'))return;const d=document.createElement('div');d.id='panne';d.innerHTML='<b class="bc" style="font-size:24px">La 3D ne démarre pas</b><p>Cet appareil ou ce navigateur ne peut pas afficher la visite, ou la connexion a été coupée.</p><small></small>';d.querySelector('small').textContent=m||'';document.body.append(d)};
+window.coupure=()=>{if(NIV<2)location.replace(location.pathname+'?leger');else panne('3D coupée par le navigateur')};
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')return;const m=e.message||'Fichier non chargé';if(/WebGL/i.test(m)&&NIV<2)return coupure();panne(m)},true);
+addEventListener('unhandledrejection',e=>panne(String(e.reason&&e.reason.message||e.reason)));
+addEventListener('DOMContentLoaded',()=>['m-top','m-iso','m-walk','m-tour','t-inf'].forEach((i) => document.getElementById(i)?.addEventListener('click', () => document.querySelector('#pop .x')?.click())));
+</script>
+<script src="vehicule-essais.js"></script>
+<script src="visite.js"></script>
+<script src="pont.js"></script>
+</body>
+</html>

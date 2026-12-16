@@ -1,0 +1,1 @@
+"use strict";if(!/complet/.test(location.search)&&(screen.width<900||matchMedia("(pointer: coarse)").matches&&innerWidth>0&&innerWidth<900))location.replace("https://qlio-iut-evry.github.io/decouvrir-qlio/");

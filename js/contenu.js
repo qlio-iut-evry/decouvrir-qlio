@@ -1034,7 +1034,7 @@ const QUIZ_QLIO = [
   {
     e: '📐🏭',
     q: 'Quelle surface pour l\'usine pédagogique de l\'IUT ?',
-    r: ['Environ 300 m²', '3 m²', '30 000 m²', 'Elle tient dans un placard'],
+    r: ['430 m²', '4 m²', '43 000 m²', 'Elle tient dans un placard'],
     ok: 0
   },
   {
