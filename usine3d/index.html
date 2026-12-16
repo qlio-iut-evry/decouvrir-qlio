@@ -118,7 +118,7 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 </style>
 <style>
 #retour{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;text-decoration:none;font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;flex:none}
-#load a{color:#fff}#load p{max-width:300px;text-align:center;margin:0}
+#panne{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;background:#0c0e12;text-align:center}#panne p{max-width:300px;margin:0}#panne a{background:#15803d;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:600}#panne small{color:#9aa3b2;max-width:300px;overflow-wrap:anywhere}
 @media(max-width:780px){
  #top{height:auto;flex-wrap:nowrap;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;gap:8px}
  #top .brand,#top .ttl,#top .sep,#top .cta .eye{display:none}
@@ -169,19 +169,23 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
  <div id="pad"><button class="rot" data-k="tl" aria-label="Tourner à gauche" title="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><button data-k="f" aria-label="Avancer" title="Avancer"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="rot" data-k="tr" aria-label="Tourner à droite" title="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button><button data-k="l" aria-label="Pas à gauche" title="Pas à gauche"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button data-k="r" aria-label="Pas à droite" title="Pas à droite"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button data-k="b" aria-label="Reculer" title="Reculer"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
 </div>
 <script>
-// Telephone sans 3D : message clair au lieu d'un chargement sans fin
-addEventListener('error',e=>{const l=document.getElementById('load');if(l&&!(e.target&&e.target.tagName==='IMG'))l.innerHTML='<b class="bc" style="font-size:24px">La 3D ne démarre pas</b><p>Ce téléphone ou ce navigateur ne peut pas afficher la visite, ou la connexion a été coupée.</p><a href="../#visite">Retour à l\'application</a>'},true);
+// Niveau de detail, et message clair au lieu d'un ecran noir si le telephone coupe la 3D
+window.NIV=/leger/.test(location.search)?2:1;
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+window.panne=m=>{if(document.getElementById('panne'))return;const d=document.createElement('div');d.id='panne';d.innerHTML='<b class="bc" style="font-size:24px">La 3D ne démarre pas</b><p>Ce téléphone ou ce navigateur ne peut pas afficher la visite, ou la connexion a été coupée.</p><a href="../#visite">Retour à l\'application</a><small></small>';d.querySelector('small').textContent=m||'';document.body.append(d)};
+window.coupure=()=>{if(NIV<2)location.replace(location.pathname+'?leger');else panne('3D coupée par le téléphone')};
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')return;const m=e.message||'Fichier non chargé';if(/WebGL/i.test(m)&&NIV<2)return coupure();panne(m)},true);
+addEventListener('unhandledrejection',e=>panne(String(e.reason&&e.reason.message||e.reason)));
 addEventListener('DOMContentLoaded',()=>['m-top','m-iso','m-walk','m-tour'].forEach((i) => document.getElementById(i)?.addEventListener('click', () => document.querySelector('#pop .x')?.click())));
 </script>
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from './lib/three.module.js';
 try{await Promise.race([Promise.all(['800 100px "Barlow Condensed"','600 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(_){}
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {OutlineEffect} from 'three/addons/effects/OutlineEffect.js';
+import {OrbitControls} from './lib/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from './lib/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from './lib/addons/utils/BufferGeometryUtils.js';
+import {RoomEnvironment} from './lib/addons/environments/RoomEnvironment.js';
+import {OutlineEffect} from './lib/addons/effects/OutlineEffect.js';
 {
 // =====================================================================
 // PHOTOS RÉELLES : pour habiller un matériau avec une photo de l'atelier,
@@ -206,10 +210,10 @@ const S=44,CX=552,CY=390;
 const X=p=>(p-CX)/S, Z=p=>(p-CY)/S, M=p=>p/S;
 const WX0=10,WX1=1095,WY0=22,WY1=760; // murs (px)
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const NIV=window.NIV,ECH=NIV>1?.25:.5;const renderer=new THREE.WebGLRenderer({antialias:NIV<2,powerPreference:'default'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,NIV>1?1:1.5));renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();window.coupure()});
 renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=NIV<2;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c0e12);scene.fog=new THREE.Fog(0x0c0e12,45,90);
@@ -219,7 +223,7 @@ scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
 // ---------- matériaux ----------
 const mats={};
 const mat=(c,r=.7,m=0,o={})=>{const k=c+'|'+r+'|'+m+JSON.stringify(o);return mats[k]||(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o}))};
-const cvTex=(w,h,draw,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
+const cvTex=(w,h,draw,rep)=>{const c=document.createElement('canvas'),k=w*h>=2e5?ECH:1;c.width=Math.round(w*k);c.height=Math.round(h*k);const g2=c.getContext('2d');g2.scale(k,k);draw(g2,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(k<1)t.onUpdate=()=>{t.onUpdate=null;c.width=c.height=1};if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
 // béton ciré
 // béton ciré d'atelier : variations de teinte à grande échelle, auréoles, granulat fin, rayures, joints de sciage
 const concreteDraw=(g,w,h)=>{g.fillStyle='#a3a29c';g.fillRect(0,0,w,h);
@@ -1110,7 +1114,7 @@ zoneDefs.forEach(([n,s,x0,y0,x1,y1])=>{if(/CTRL|Magasin|Prison/.test(n))label(n+
 // éclairage studio : ciel froid / sol chaud, lumière principale chaude à ombres nettes 4K, contre-jour froid sans ombre
 scene.add(new THREE.HemisphereLight(0xe4ecff,0x8c8274,.5));
 const sun=new THREE.DirectionalLight(0xfff0dc,2.1);sun.position.set(-9,20,-8);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-15,right:15,top:11,bottom:-11,near:4,far:45});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.00025;sun.shadow.normalBias=.03;sun.shadow.radius=2;scene.add(sun);
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:11,bottom:-11,near:4,far:45});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00025;sun.shadow.normalBias=.06;sun.shadow.radius=2;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xcfe0ff,.45);fill.position.set(12,9,14);scene.add(fill);
 
 // collisions
@@ -1352,7 +1356,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);
   persp.position.set(walker.x,1.65+Math.sin(bob)*.018*Math.min(1,sp),walker.z);persp.rotation.set(walker.pitch,walker.yaw,0,'YXZ')}
  else if(mode==='iso')orbit.update();else orbitT.update();
  tourTick(dt);gameTick();CUT.uCut.value=0;// découpe désactivée (gênait la lecture des zones)CUT.uCam.value.copy(persp.position);CUT.uTgt.value.copy(orbit.target);CUT.uMargin.value=tour.on?(tour.m||1.6):2.2;
- {const off=tour.on&&innerWidth>900&&mode==='iso'?Math.min(260,innerWidth*.17):0;if(off!==loopOff){loopOff=off;if(off)persp.setViewOffset(innerWidth,innerHeight,-off,0,innerWidth,innerHeight);else persp.clearViewOffset()}}const offY=tour.on&&innerWidth<781&&mode==='iso'?Math.round(innerHeight*.2):0;if(offY!==window.__offY){window.__offY=offY;if(offY)persp.setViewOffset(innerWidth,innerHeight,0,offY,innerWidth,innerHeight);else if(!loopOff)persp.clearViewOffset()}if((fr++&3)===0)updTip();if(anim&&(fr%6===0))renderer.shadowMap.needsUpdate=true;if(BD.on)BD.fx.render(scene,cam);else renderer.render(scene,cam);updHs();requestAnimationFrame(loop)}
+ {const off=tour.on&&innerWidth>900&&mode==='iso'?Math.min(260,innerWidth*.17):0;if(off!==loopOff){loopOff=off;if(off)persp.setViewOffset(innerWidth,innerHeight,-off,0,innerWidth,innerHeight);else persp.clearViewOffset()}}const offY=tour.on&&innerWidth<781&&mode==='iso'?Math.round(innerHeight*.2):0;if(offY!==window.__offY){window.__offY=offY;if(offY)persp.setViewOffset(innerWidth,innerHeight,0,offY,innerWidth,innerHeight);else if(!loopOff)persp.clearViewOffset()}if((fr++&3)===0)updTip();if(anim&&(fr%20===0))renderer.shadowMap.needsUpdate=true;if(BD.on)BD.fx.render(scene,cam);else renderer.render(scene,cam);updHs();requestAnimationFrame(loop)}
 setMode('iso');persp.position.set(cx-4,17,cz+19);orbit.target.set(cx+.5,0,cz-.5);if(recul>1)persp.position.sub(orbit.target).multiplyScalar(recul).add(orbit.target);tween=null;
 document.getElementById('load').remove();
 window.__ready=true;window.__anom=()=>{const a=A.find(a=>!a.found);const v=a.g.position.clone();v.y=.3;v.project(cam);return[(v.x+1)*innerWidth/2,(1-v.y)*innerHeight/2]};
