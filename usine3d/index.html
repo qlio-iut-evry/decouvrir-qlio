@@ -58,7 +58,7 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 #zl button{flex:0 1 auto;min-width:0;white-space:nowrap;gap:7px;min-height:42px;padding:0 clamp(8px,1vw,16px);background:rgba(255,255,255,.04);border:1px solid #2a2f3a;border-radius:22px;color:var(--ink);font:700 clamp(13px,1.35vw,17px)/1 "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase}
 #zl button:hover{background:var(--card2);border-color:var(--c)}
 #zl button.on{background:var(--c);border-color:var(--c);color:#111}#zl button.on i{background:#111}
-#zl button i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+#zl button i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
 /* aide, viseur, pavé */
 #hint,#help{position:absolute;left:14px;bottom:82px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 100px)}
 #hint span,#help span{background:var(--glass);border:1px solid #1e222b;border-radius:8px;padding:5px 9px;font-size:12.5px;color:var(--mute)}
@@ -81,6 +81,14 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 #hs button{position:absolute;left:0;top:0;display:block;box-sizing:border-box;width:13px;height:13px;min-width:0;min-height:0;flex:none;gap:0;margin:-6.5px 0 0 -6.5px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,204,0,.5);box-shadow:0 0 0 3px rgba(255,204,0,.15),0 1px 3px rgba(0,0,0,.3);pointer-events:auto;cursor:pointer;transition:background .15s,transform .15s,opacity .2s}
 #hs button::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#fff}
 #hs button:hover,#hs button.on{background:#ffcc00;box-shadow:0 0 0 5px rgba(255,204,0,.3)}
+#lay{position:absolute;left:14px;top:84px;z-index:4;width:250px;background:rgba(14,16,20,.9);backdrop-filter:blur(8px);border:1px solid #2a2f3a;border-left:3px solid #2f9e6e;border-radius:10px;padding:10px 12px;color:#fff;display:none}
+#lay.show{display:block}body.touring #lay{left:auto;right:70px}#lay b{font:700 16px/1.1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+#lay img{width:100%;border-radius:6px;margin:8px 0 2px;background:#fff}#lay small{display:block;font:11px Inter,sans-serif;color:#9aa3ad}
+#lay .lb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}#lay .lb button{padding:6px 0;border:1px solid #3a4150;border-radius:6px;background:#1b2029;color:#d6dae2;font:700 13px "Barlow Condensed";cursor:pointer;justify-content:center}
+#lay .lb button.on{background:#2f9e6e;border-color:#2f9e6e;color:#fff}#lay table{width:100%;border-collapse:collapse;font:12px Inter,sans-serif}#lay td{padding:3px 0;border-bottom:1px solid #242a35;color:#c9ced8}#lay td+td{text-align:right;color:#fff;font-weight:600}
+#zl button:has(em.new){flex:none}#zl em.new{font:800 10px/1 Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#fff;background:#e5332a;padding:3px 5px;border-radius:4px;margin-left:0;box-shadow:0 0 8px rgba(229,51,42,.8);animation:nblink 1s ease-in-out infinite}
+@keyframes nblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.9)}}
+#t-inf{position:relative}#t-inf em.new{position:absolute;top:-6px;left:-14px;font:800 9px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;color:#fff;background:#e5332a;padding:3px 4px;border-radius:4px;box-shadow:0 0 8px rgba(229,51,42,.8);animation:nblink 1s ease-in-out infinite;pointer-events:none}
 #pop{position:absolute;left:0;top:0;z-index:5;width:270px;background:rgba(14,16,20,.92);backdrop-filter:blur(8px);border:1px solid #2a2f3a;border-left:3px solid #ffcc00;border-radius:10px;padding:12px 30px 12px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #pop b{display:block;font:700 17px/1.1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
 #pop p{margin:6px 0 0;font:400 13px/1.45 Inter,sans-serif;color:#d6dae2}
@@ -126,7 +134,9 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
  #top .cta{padding:0 12px;min-height:44px;white-space:nowrap}
  #tools,#game,#toast{top:calc(72px + env(safe-area-inset-top))}
  #zones{bottom:calc(10px + env(safe-area-inset-bottom))}
- .touring #zones,.touring #tools{display:none!important}
+ .touring #zones,.touring #tools,.touring #lay{display:none!important}
+ #lay{top:calc(72px + env(safe-area-inset-top))!important;left:8px!important;right:70px!important;width:auto!important;padding:8px 10px}#lay small{display:none}#lay .lb button{min-height:40px;font-size:15px}#lay td{padding:1px 0}
+ #pop{max-width:none!important;width:calc(100vw - 28px)!important;box-sizing:border-box}
  #tour{bottom:calc(10px + env(safe-area-inset-bottom))!important}#tour h2{font-size:26px!important}
 }
 @media(max-width:380px){#top .cta{padding:0 9px}#top .cta .bc{font-size:16px}#retour{padding:0 10px}#top .seg button{padding:0 8px}}
@@ -151,18 +161,22 @@ button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
    <button id="m-walk"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v6M6 12l3-4 4 1 3 3 3 1M10 14l-2 8"/></svg><span>Balade</span></button>
   </div>
   <button id="m-game" class="cta" hidden><span class="eye">Défi 5S</span><span class="bc">Chasse aux anomalies</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-  <button id="m-tour" class="cta"><span class="eye">En 14 étapes</span><span class="bc">Visite guidée</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button id="m-tour" class="cta"><span class="eye">En 17 étapes</span><span class="bc">Visite guidée</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
  </div>
  <div id="tools">
   <button id="t-lab" class="on" title="Noms des zones" aria-label="Noms des zones"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span>Noms</span></button>
-  <button id="t-flux" class="on" title="Flux physiques" aria-label="Flux physiques"><svg viewBox="0 0 24 24"><path d="M3 17h6l3-10h9M17 3l4 4-4 4"/></svg><span>Flux</span></button>
+  <button id="t-flux" title="Flux physiques" aria-label="Flux physiques"><svg viewBox="0 0 24 24"><path d="M3 17h6l3-10h9M17 3l4 4-4 4"/></svg><span>Flux</span></button>
   <button id="t-anim" class="on" title="Animation des AIV" aria-label="Animation des AIV"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="8" rx="2"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M12 9V5M9 5h6"/></svg><span>AIV</span></button>
+  <button id="t-inf" title="Nouvelle ligne d'assemblage (projet)" aria-label="Afficher la nouvelle ligne d'assemblage"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 12h6M18 9l3 3-3 3M6 7V4M12 7V4"/></svg><span>Ligne</span><em class="new">NEW</em></button>
   <button id="t-bd" title="Style bande dessinée" aria-label="Style bande dessinée"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>BD</span></button>
  </div>
  <div id="zones"><em><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Aller à</em><div id="zl"></div></div>
  <div id="hint"><span><kbd>Glisser</kbd> tourner</span><span><kbd>Clic droit</kbd> déplacer</span><span><kbd>Molette</kbd> zoom</span><span><kbd>Double-clic</kbd> pivoter ici</span></div>
  <div id="help"><span><kbd>Clic au sol</kbd> aller</span><span><kbd>Glisser</kbd> regarder</span><span><kbd>ZQSD</kbd> / <kbd>molette</kbd> avancer</span><span><kbd>Maj</kbd> courir</span><span><kbd>Flèches à l’écran</kbd> se déplacer</span></div>
- <div id="cross"></div><div id="tip"></div><div id="hs"></div><div id="pop" hidden><button class="x" aria-label="Fermer">×</button><b></b><p></p></div>
+ <div id="cross"></div><div id="tip"></div><div id="hs"></div><div id="lay"><b>Lean Lab · implantation</b><small>Véhicules pédagogiques</small>
+<div class="lb"><button data-k="U" class="on">U</button><button data-k="I">Ligne</button><button data-k="L">L</button><button data-k="T">2 îlots</button></div>
+<table id="lkpi"></table><small style="margin-top:6px">Valeurs estimées : à mesurer par les étudiants.</small></div>
+<div id="pop" hidden><button class="x" aria-label="Fermer">×</button><b></b><p></p></div>
  <section id="tour"><img id="tph" alt="" hidden><div class="in"><small class="eye"></small><h2 class="bc"></h2><p></p><div class="bar"><i></i></div><div id="dots"></div><div class="row"><button id="tr-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button id="tr-play">Pause</button><button id="tr-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button id="tr-x" class="push">Quitter</button></div></div></section>
  <section id="game"><div class="row"><div class="stat"><span class="eye">Anomalies</span><b class="bc n"></b></div><div class="stat"><span class="eye">Chrono</span><b class="bc t"></b></div><button id="g-hint">Indice −50</button><button id="g-x">Quitter</button></div><div class="end" hidden><span class="eye">Score final</span><b class="bc"></b><p></p><button id="g-again" style="background:var(--y);color:#111;border-color:var(--y)">Rejouer</button></div></section>
  <div id="toast"></div>
@@ -176,7 +190,7 @@ window.panne=m=>{if(document.getElementById('panne'))return;const d=document.cre
 window.coupure=()=>{if(NIV<2)location.replace(location.pathname+'?leger');else panne('3D coupée par le téléphone')};
 addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')return;const m=e.message||'Fichier non chargé';if(/WebGL/i.test(m)&&NIV<2)return coupure();panne(m)},true);
 addEventListener('unhandledrejection',e=>panne(String(e.reason&&e.reason.message||e.reason)));
-addEventListener('DOMContentLoaded',()=>['m-top','m-iso','m-walk','m-tour'].forEach((i) => document.getElementById(i)?.addEventListener('click', () => document.querySelector('#pop .x')?.click())));
+addEventListener('DOMContentLoaded',()=>['m-top','m-iso','m-walk','m-tour','t-inf'].forEach((i) => document.getElementById(i)?.addEventListener('click', () => document.querySelector('#pop .x')?.click())));
 </script>
 <script type="module">
 import * as THREE from './lib/three.module.js';
@@ -1043,7 +1057,118 @@ function board(px,py,r,t,kind,t2,kind2){const g=grp(px,py,r);const mk=(t,kind)=>
  [1,-1].forEach(sd=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.9),sd>0?new THREE.MeshStandardMaterial({map:tx,roughness:.3}):tb?new THREE.MeshStandardMaterial({map:tb,roughness:.3}):WB_BACK);p.position.set(0,1.38,sd*.017);if(sd<0)p.rotation.y=Math.PI;g.add(p)});return g}
 // répartition : 5S côté production (allée centrale), Ishikawa face au contrôle qualité, 5S à l'entrée de l'entrepôt
 // 2 tableaux recto/verso (5S / Ishikawa), posés en biais au centre de l'atelier pour donner du mouvement
-board(300,300,-Math.PI/2+.5,'Tableau 5S · Production','5S','Ishikawa · Analyse des causes','Ishikawa');board(380,365,-Math.PI/2-.45,'Ishikawa · Analyse des causes','Ishikawa','Tableau 5S · Production','5S');board(533,35,0,'Tableau 5S · Entrepôt','5S');
+const boardsG=new THREE.Group();world.add(boardsG);{const n0=world.children.length;board(300,300,-Math.PI/2+.5,'Tableau 5S · Production','5S','Ishikawa · Analyse des causes','Ishikawa');board(380,365,-Math.PI/2-.45,'Ishikawa · Analyse des causes','Ishikawa','Tableau 5S · Production','5S');board(533,35,0,'Tableau 5S · Entrepôt','5S');
+world.children.slice(n0).filter(o=>o!==boardsG).forEach(o=>boardsG.add(o))}
+// ---------- Nouvelle ligne d'assemblage (projet) : cellule en U à 3 postes, modules ----------
+// Implantation reprise du plan (mm) : racks R1-R3, tables T1-T3, 9 convoyeurs à rouleaux 810×630, 6 plateaux, 3 potences. Grand axe du plan orienté nord-sud.
+const infG=new THREE.Group();infG.visible=false;world.add(infG);const infTurns=[],INF={cur:'U',t:1};const LAYK={U:['En U',30,3,6,8,37],I:['En ligne',30,3,6,14,34],L:['En L',30,3,6,11,33],T:['2 îlots',32,3,8,16,35]};;
+{const n0=world.children.length;
+ const C={x:387,y:393};const g=new THREE.Group();g.position.set(X(C.x),0,Z(C.y));g.rotation.y=-Math.PI/2;infG.add(g);
+ const P=(px,py)=>[(px-1380)/1000,(py-1835)/1000];// mm du plan -> m local
+ const AL=mat(0x1c2b4a,.38,.55),AD=mat(0x243659,.4,.5),BK=mat(0x1b1c1e,.5,.2),RL=mat(0xd8dde2,.2,.9),PL=new THREE.MeshStandardMaterial({map:cvTex(512,400,(c,w,h)=>{c.fillStyle='#b9bec4';c.fillRect(0,0,w,h);for(let i=0;i<w;i+=7)c.fillStyle=`rgba(255,255,255,${.03+(i*37%11)/200})`,c.fillRect(i,0,3,h);c.fillStyle='#3a3f45';for(let x=20;x<w-10;x+=26)for(let y=20;y<h-10;y+=26){c.beginPath();c.arc(x,y,5,0,7);c.fill()}}),roughness:.35,metalness:.75}),WH=mat(0xf2f3f4,.6,.05),LED=mat(0xffffff,.3,0,{emissive:0xffffff,emissiveIntensity:1.2});
+ const caster=(p,x,z)=>{cyl(.03,.03,.025,BK,x,.03,z,p,12).rotation.z=Math.PI/2;box(.04,.04,.04,AD,x,.07,z,p,false)};
+ // sol : zone de la cellule
+ {const[x0,z0]=P(-2100,-820),[x1,z1]=P(4860,4490);const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mat(0x2f9e6e,.6,0,{transparent:true,opacity:.16,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.012,(z0+z1)/2);g.add(m);
+  [[x0,(z0+z1)/2,.06,z1-z0],[x1,(z0+z1)/2,.06,z1-z0],[(x0+x1)/2,z0,x1-x0,.06],[(x0+x1)/2,z1,x1-x0,.06]].forEach(([a,b,w,d])=>{const t=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(0x2f9e6e,.5));t.rotation.x=-Math.PI/2;t.position.set(a,.014,b);g.add(t)})}
+ // registre des modules mobiles (implantations U / I / L / 2 îlots)
+ const MOD={};const reg=(id,m,x,z,ry=0)=>{m.position.set(x,m.position.y,z);m.rotation.y=ry;MOD[id]=m;g.add(m);return m};
+ const TOP=mat(0x161718,.42,.25);// plateaux noirs
+ // convoyeur à rouleaux 810×630 (plan de roulement ≈ 1 m), construit dans l'axe x
+ const conv=(id,x,z,ry)=>{const W=.81,D=.63,m=new THREE.Group();reg(id,m,x,z,ry);
+  [-1,1].forEach(a=>box(W,.08,.04,AL,0,.96,a*(D/2-.02),m));
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.04,.9,.04,AL,a*(W/2-.05),.48,b*(D/2-.05),m);caster(m,a*(W/2-.05),b*(D/2-.05))});
+  box(W-.1,.04,.04,AL,0,.25,0,m);
+  for(let i=0;i<10;i++){const r=cyl(.022,.022,D-.07,RL,0,.985,0,m,10);r.rotation.x=Math.PI/2;r.position.x=-W/2+.05+i*(W-.1)/9}return m};
+ const H=Math.PI/2;
+ [0,1,2].forEach(i=>{conv('c'+i,.025+.81*i,-1.52,0);conv('c'+(i+3),2.365,-.8+.81*i,H);conv('c'+(i+6),.025+.81*i,1.54,0)});
+ // 2 modules d'angle à plateau tournant (630×630)
+ const turn=(id,x,z)=>{const m=new THREE.Group();reg(id,m,x,z);const W=.63;
+  [-1,1].forEach(a=>{box(W,.08,.04,AL,0,.96,a*(W/2-.02),m);box(.04,.08,W,AL,a*(W/2-.02),.96,0,m)});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.04,.9,.04,AL,a*(W/2-.05),.48,b*(W/2-.05),m);caster(m,a*(W/2-.05),b*(W/2-.05))});box(W-.1,.04,.04,AL,0,.25,0,m);
+  cyl(.06,.08,.06,BK,0,.93,0,m,20);const tt=new THREE.Group();tt.position.y=.975;m.add(tt);cyl(.29,.29,.02,TOP,0,0,0,tt,40);
+  for(let i=0;i<9;i++){const r=cyl(.02,.02,.5,RL,0,.022,-.24+i*.06,tt,10);r.rotation.z=Math.PI/2}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.29,.012,8,40),mat(0xf2c200,.5));ring.rotation.x=Math.PI/2;ring.position.y=.012;tt.add(ring);infTurns.push(tt)};
+ turn('t0',2.365,-1.52);turn('t1',2.365,1.54);
+ // plateaux porte-pièce alu percés, montages de préhension + sauterelles, kit en cours (enfants du convoyeur)
+ const tray=(cid,full)=>{const m=new THREE.Group();m.position.y=1.007;MOD[cid].add(m);const w=770,d=590;rbox(w/1000,.02,d/1000,PL,0,0,0,m,.01);
+  [-1,1].forEach(a=>box(.02,.025,.14,BK,a*(w/2000-.02),.025,0,m));
+  {const S=mat(0x1c2b4a,.4,.5),RD=mat(0xd32f2f,.45),ST=mat(0x9aa3ad,.25,.9);
+   [[-.3,-.16],[-.3,.16]].forEach(([x2,z2])=>{box(.06,.05,.06,S,x2,.035,z2,m);box(.07,.012,.03,ST,x2,.065,z2,m)});
+   [[.3,-.18],[.3,.18]].forEach(([x2,z2],k)=>{box(.05,.02,.07,ST,x2,.02,z2,m);box(.012,.05,.012,ST,x2,.05,z2,m);const lv=new THREE.Group();lv.position.set(x2,.075,z2);lv.rotation.z=k?.5:-.5;m.add(lv);box(.1,.012,.012,ST,0,0,0,lv);const hd=cyl(.012,.012,.05,RD,.06,0,0,lv,10);hd.rotation.z=Math.PI/2})}
+  if(full){const F=mat(0xb8bec4,.3,.8),Y=mat(0xf2c200,.5),K=BK;box(.5,.04,.04,F,0,.035,-.08,m);box(.5,.04,.04,F,0,.035,.12,m);box(.04,.04,.24,F,-.2,.075,.02,m);box(.04,.04,.24,F,.2,.075,.02,m);
+   rbox(.16,.04,.24,Y,-.05,.12,.02,m,.02);[[-.24,-.16],[.24,-.16],[-.24,.2],[.24,.2]].forEach(([a,b])=>{const w2=cyl(.07,.07,.04,K,a,.08,b,m,18);w2.rotation.x=Math.PI/2})}};
+ tray('c1',true);tray('c0',false);tray('c4',true);tray('c3',false);tray('c7',true);tray('c8',false);
+ // écran d'indicateurs du poste (2e écran)
+ const kpiTex=k=>cvTex(512,330,(c,w,h)=>{c.fillStyle='#0d1420';c.fillRect(0,0,w,h);c.fillStyle='#ffcc00';c.fillRect(0,0,w,40);c.fillStyle='#111';c.font='bold 24px Barlow Condensed,Arial';c.fillText('INDICATEURS · POSTE P'+(k+1),14,29);
+  const v=[['Takt',600,'s'],['Cycle',[540,575,560][k],'s'],['OK 1er coup',[96,92,98][k],'%'],['TRS',[82,78,85][k],'%']];
+  v.forEach(([n,x,u],i)=>{const y=58+i*64;c.fillStyle='#9fb0c8';c.font='18px Inter,Arial';c.fillText(n,14,y+18);c.fillStyle='#fff';c.font='bold 30px Barlow Condensed,Arial';c.fillText(x+' '+u,14,y+50);
+   const r=i<2?x/650:x/100,ok=i===1?x<=600:x>=85;c.fillStyle='#1f2a3c';c.fillRect(170,y+14,320,26);c.fillStyle=ok?'#2fb36e':'#e8a020';c.fillRect(170,y+14,320*r,26);if(i<2){c.fillStyle='#ff5a4f';c.fillRect(170+320*600/650,y+8,3,38)}});
+  c.fillStyle='#2fb36e';c.beginPath();c.arc(w-26,20,9,0,7);c.fill()});
+ // potences de poste bleu nuit : 2 montants 1,755 m, LED, tablette noire inclinée, écran MES/DIOTA + écran KPI
+ const cim=screenTex('OF MES'),dio=screenTex('GAMME RA');
+ const pot=(id,x,z,ry,tx,k)=>{const m=new THREE.Group();reg(id,m,x,z,ry);const L=.8;
+  [-1,1].forEach(a=>{box(.045,1.755,.045,AL,a*L/2,.8775,0,m);box(.05,.04,.5,AL,a*L/2,.05,0,m);caster(m,a*L/2,.22);caster(m,a*L/2,-.22)});
+  box(L+.05,.045,.045,AL,0,1.755,0,m);box(L-.04,.025,.06,AD,0,1.73,.05,m);box(L-.1,.006,.05,LED,0,1.715,.05,m,false);
+  const sh=new THREE.Group();sh.position.set(0,1.12,.14);sh.rotation.x=.35;m.add(sh);box(.675,.015,.553*.6,TOP,0,0,0,sh);box(.675,.04,.012,AL,0,.02,.165,sh);
+  for(let q=0;q<4;q++)bin(sh,.14,.08,.2,[mat(0x1f63c6,.5),mat(0xd32f2f,.5),mat(0x1f63c6,.5),mat(0xf2c200,.5)][q],-.24+q*.16,.045,0);
+  box(.45,.02,.02,AD,0,1.35,.05,m);box(.45,.02,.02,AD,0,1.47,.05,m);
+  [[-.2,tx],[.2,kpiTex(k)]].forEach(([sx,t])=>{const sc=new THREE.Group();sc.position.set(sx,1.5,.08);sc.rotation.x=-.15;sc.rotation.y=-sx*.5;m.add(sc);box(.36,.24,.025,BK,0,0,0,sc);const sm=new THREE.Mesh(new THREE.PlaneGeometry(.33,.21),emis(t,.8));sm.position.z=.013;sc.add(sm)})};
+ pot('p0',.835,-2.215,0,cim,0);pot('p1',3.04,.01,-H,dio,1);pot('p2',.835,2.215,Math.PI,dio,2);
+ // racks de flux à 3 étagères inclinées (FIFO)
+ const rack=(id,x,z)=>{const m=new THREE.Group();reg(id,m,x,z);const W=.9,D=1.107;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.04,1.35,.04,AL,a*(W/2-.02),.675,b*(D/2-.02),m);caster(m,a*(W/2-.05),b*(D/2-.05))});
+  [.35,.75,1.15].forEach((y,k)=>{const s2=new THREE.Group();s2.position.set(0,y,0);s2.rotation.z=-.16;m.add(s2);box(W-.04,.02,D-.04,TOP,0,0,0,s2);
+   for(let i=0;i<4;i++)bin(s2,.28,.12,.24,[mat(0x1f63c6,.5),mat(0xd32f2f,.5),mat(0xf2c200,.5)][k],0,.07,-D/2+.16+i*.26)})};
+ rack('r0',-2.93,-1.282);rack('r1',-2.93,.018);rack('r2',-2.93,1.318);
+ // tables mobiles 1000×1000 à plateau noir (T1 lancement OF, T2 pré-montage, T3 contrôle final)
+ const tab=(id,x,z,k)=>{const m=new THREE.Group();reg(id,m,x,z);rbox(1,.03,1,TOP,0,.975,0,m,.01);
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.04,.95,.04,AL,a*.46,.48,b*.46,m);caster(m,a*.46,b*.46)});box(.92,.03,.92,AD,0,.25,0,m);
+  if(k===0){box(.3,.004,.21,mat(0xf8f8f4,.8),-.15,.993,.1,m,false);rbox(.12,.1,.16,mat(0x3a3f45,.5),.25,1.04,-.2,m,.02)}
+  if(k===1){[[-.25,-.2],[.2,.15]].forEach(([a,b])=>cyl(.12,.12,.06,mat(0x2a2c30,.6),a,1.02,b,m,22))}
+  if(k===2){box(.4,.25,.3,mat(0xb88a55,.85),.1,1.115,0,m)}};
+ tab('b0',-.98,-1.535,0);tab('b1',-.98,.01,1);tab('b2',-.98,1.555,2);
+ // 3 opérateurs·rices (2 opératrices, 1 opérateur)
+ [['o0',553,.835,-.935,Math.PI],['o1',600,1.77,.01,H],['o2',559,.835,.955,0]].forEach(([id,px,x,z,r])=>{const pp=person(px,390,0,M_.hv,null);pp.parent.remove(pp);reg(id,pp,x,z,r)});
+ // implantations : [x,z,ry] par module (absent = masqué)
+ const U={};Object.keys(MOD).forEach(k=>U[k]=[MOD[k].position.x,MOD[k].position.z,MOD[k].rotation.y]);
+ const I={c0:[-2.43,-.2,0],c1:[-1.62,-.2,0],c2:[-.81,-.2,0],c3:[0,-.2,H],c4:[.81,-.2,H],c7:[1.62,-.2,0],c8:[2.43,-.2,0],
+  p0:[-1.62,-.895,0],p1:[.81,-.895,0],p2:[1.62+.0,-.895,0],o0:[-1.62,.385,Math.PI],o1:[.81,.385,Math.PI],o2:[1.62,.385,Math.PI],
+  r0:[-1.5,-2.0,H],r1:[-.1,-2.0,H],r2:[2.6,-1.5,0],b0:[-2.2,1.6,0],b1:[-.6,1.6,0],b2:[1.0,1.6,0]};
+ I.p2=[2.43,-.895,0];I.o2=[2.43,.385,Math.PI];I.p1=[.81,-.895,0];
+ const L={c0:[-2.6,-1.6,0],c1:[-1.79,-1.6,0],c2:[-.98,-1.6,0],c3:[-.17,-1.6,H],c4:[.64,-1.6,H],t0:[1.36,-1.6,0],c5:[1.36,-.88,H],c7:[1.36,-.07,H],c8:[1.36,.74,H],
+  p0:[-1.79,-2.295,0],p1:[.64,-2.295,0],p2:[2.055,-.07,-H],o0:[-1.79,-1.015,Math.PI],o1:[.64,-1.015,Math.PI],o2:[.765,-.07,H],
+  r0:[-2.93,.0,0],r1:[-2.93,1.3,0],r2:[2.9,1.6,0],b0:[-1.5,.4,0],b1:[-.3,.4,0],b2:[-.3,1.7,0]};
+ const T={c0:[-2.0,-1.5,0],c1:[-1.19,-1.5,0],c2:[-.38,-1.5,0],c3:[-1.6,1.3,H],c4:[-.79,1.3,H],c6:[.02,1.3,0],c7:[.83,1.3,0],c8:[1.64,1.3,0],
+  p0:[-1.19,-2.195,0],p1:[-.79,1.995,Math.PI],p2:[.83,1.995,Math.PI],o0:[-1.19,-.915,Math.PI],o1:[-.79,.715,0],o2:[.83,.715,0],
+  r0:[2.95,-1.9,0],r1:[2.95,-.75,0],r2:[2.95,.4,0],b0:[.6,-.9,0],b1:[1.8,-.9,0],b2:[-2.5,-.2,0]};
+ INF.LAY={U,I,L,T};INF.MOD=MOD;
+ world.children.slice(n0).filter(o=>o!==infG).forEach(o=>infG.attach(o));
+ Object.values(INF.MOD).forEach(m=>{m.userData.p0=[m.position.x,m.position.z,m.rotation.y,1];m.userData.p1=m.userData.p0.slice()});
+ infG.traverse(o=>{const i=solids.indexOf(o);if(i>=0)solids.splice(i,1)});
+}
+const infLab=label('Lean Lab · ligne modulable',387,393,1.6,"Ligne d'assemblage Lean de véhicules pédagogiques, entièrement modulable (modules sur roulettes). Les étudiants y testent plusieurs configurations, relèvent les indicateurs de performance qu'ils ont eux-mêmes définis (temps de cycle, en-cours, TRS, qualité) et appliquent les principes du Lean manufacturing : flux pièce à pièce, équilibrage, 5S, standardisation.");infLab.hide=true;
+
+// ---------- Zone ACE : véhicule sur banc de test (modèle CAO allégé) ----------
+{const hx=800,hy=600,g=grp(hx,hy,0,true);const AL=mat(0x1c2b4a,.38,.55),TP=mat(0x161718,.42,.25),YL=mat(0xf2c200,.5);
+ // banc bleu nuit 1,6 × 0,9 m, plateau noir à 0,95 m
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.045,.93,.045,AL,a*.76,.465,b*.41,g);cyl(.035,.035,.03,mat(0x1b1c1e,.5),a*.76,.02,b*.41,g,12)});
+ [-1,1].forEach(a=>{box(1.55,.045,.045,AL,0,.3,a*.41,g);box(.045,.045,.8,AL,a*.76,.3,0,g)});
+ rbox(1.62,.03,.92,TP,0,.945,0,g,.01);box(1.4,.004,.04,YL,0,.962,-.4,g,false);box(1.4,.004,.04,YL,0,.962,.4,g,false);
+ // bras de mesure + capteur
+ box(.04,.7,.04,AL,.7,1.31,-.38,g);const arm=box(.5,.03,.03,AL,.47,1.64,-.38,g);cyl(.02,.02,.08,mat(0xd32f2f,.4),.23,1.6,-.38,g,12);
+ const tb=new THREE.Group();tb.position.set(-.62,1.15,-.35);tb.rotation.x=-.5;g.add(tb);box(.26,.18,.02,mat(0x1b1c1e,.5),0,0,0,tb);
+ const car=new THREE.Group();car.position.set(0,.962,0);car.rotation.y=Math.PI/2;g.add(car);
+ // 2e kart posé au sol, prêt pour les essais
+ const car2=new THREE.Group();car2.position.set(1.75,0,-.2);car2.rotation.y=.5;g.add(car2);
+ const HM={"mn":[-0.36507686972618103,2.4637789465487003e-05,-0.6860289573669434],"mx":[0.36450040340423584,0.584604799747467,0.7452222108840942],"g":[{"c":[0.8,0.75,0.75],"nv":4383,"nt":9257,"i32":false,"o":0},{"c":[0.8,0.8,0.8],"nv":2715,"nt":5808,"i32":false,"o":81844},{"c":[0.35,0.35,0.35],"nv":14808,"nt":35418,"i32":false,"o":132984},{"c":[0.7,0.0,0.0],"nv":13726,"nt":29599,"i32":false,"o":434340},{"c":[0.8,0.8,0.95],"nv":2805,"nt":5978,"i32":false,"o":694292},{"c":[0.9,0.9,0.95],"nv":5077,"nt":11476,"i32":false,"o":746992},{"c":[0.95,0.95,0.95],"nv":1520,"nt":5247,"i32":false,"o":846312},{"c":[0.7,0.7,0.7],"nv":367,"nt":851,"i32":false,"o":886916},{"c":[1.0,1.0,1.0],"nv":1501,"nt":3739,"i32":false,"o":894228},{"c":[0.25,0.25,0.25],"nv":548,"nt":1155,"i32":false,"o":925672},{"c":[0.0,0.0,0.0],"nv":13377,"nt":27349,"i32":false,"o":935892},{"c":[0.85,0.65,0.15],"nv":178,"nt":256,"i32":false,"o":1180252},{"c":[0.15,0.15,0.15],"nv":3856,"nt":7726,"i32":false,"o":1182856},{"c":[0.25,0.0,0.25],"nv":419,"nt":1066,"i32":false,"o":1252348},{"c":[0.3,0.3,0.3],"nv":783,"nt":1653,"i32":false,"o":1261260},{"c":[0.7,0.6,0.55],"nv":89,"nt":194,"i32":false,"o":1275880},{"c":[0.6,0.6,0.6],"nv":133,"nt":278,"i32":false,"o":1277580},{"c":[0.75,0.2,0.2],"nv":157,"nt":333,"i32":false,"o":1280048},{"c":[0.45,0.45,0.5],"nv":109,"nt":240,"i32":false,"o":1282992},{"c":[1.0,0.0,0.0],"nv":294,"nt":505,"i32":false,"o":1285088},{"c":[0.1,0.1,0.1],"nv":1380,"nt":3046,"i32":false,"o":1289884},{"c":[0.9,0.9,0.9],"nv":313,"nt":632,"i32":false,"o":1316440},{"c":[0.05,0.05,0.05],"nv":125,"nt":263,"i32":false,"o":1322112},{"c":[1.0,0.1,0.1],"nv":168,"nt":251,"i32":false,"o":1324444},{"c":[0.0,0.5,1.0],"nv":95,"nt":190,"i32":false,"o":1326960},{"c":[0.85,0.85,0.85],"nv":116,"nt":244,"i32":false,"o":1328672},{"c":[0.2,0.2,0.2],"nv":175,"nt":406,"i32":false,"o":1330832},{"c":[0.45,0.15,0.15],"nv":344,"nt":756,"i32":false,"o":1334320},{"c":[0.65,0.7,0.75],"nv":94,"nt":188,"i32":false,"o":1340920},{"c":[0.95,0.9,0.6],"nv":124,"nt":262,"i32":false,"o":1342612}]};
+ fetch('models/vehicule-essais.txt').then(r=>r.text()).then(t=>{const bs=atob(t.trim()),buf=new ArrayBuffer(bs.length),u8=new Uint8Array(buf);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);const mn=HM.mn,mx=HM.mx;
+  HM.g.forEach(q=>{const u=new Uint16Array(buf,q.o,q.nv*3),pos=new Float32Array(q.nv*3);for(let i=0;i<q.nv*3;i++){const k=i%3;pos[i]=mn[k]+u[i]/65535*(mx[k]-mn[k])}
+   const io=q.o+((q.nv*6+3)&~3),idx=q.i32?new Uint32Array(buf,io,q.nt*3):new Uint16Array(buf,io,q.nt*3);
+   const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));ge.setIndex(new THREE.BufferAttribute(idx.slice(),1));ge.computeVertexNormals();
+   const c=q.c,lum=c[0]+c[1]+c[2],red=c[0]>.5&&c[1]<.3,blu=c[2]>c[0]+.2;const pm=red?{color:0xd0181c,roughness:.42,metalness:.05}:blu?{color:0x9fb6ff,roughness:.5,metalness:.1}:lum>1.9?{color:0xd9dde2,roughness:.3,metalness:.75}:lum>1.2?{color:0x9aa0a6,roughness:.4,metalness:.5}:lum>.6?{color:0x2b2c2f,roughness:.7,metalness:.05}:{color:0x141416,roughness:.85,metalness:0};const mt=new THREE.MeshStandardMaterial({...pm,side:THREE.DoubleSide});[car,car2].forEach(cc=>{const me=new THREE.Mesh(ge,mt);me.castShadow=true;me.receiveShadow=true;cc.add(me)})});
+  renderer.shadowMap.needsUpdate=true}).catch(e=>console.warn('vehicule',e));
+}
+label('Véhicule · banc de test',800,600,1.9,"Véhicule pédagogique posé à hauteur d'homme sur un banc : support d'essais, de mesures et de contrôle pour les projets qualité et data de la zone ACE.");
 
 // ---------- AIV (robots mobiles) ----------
 const aivs=[];
@@ -1084,13 +1209,14 @@ function aiv(py,x0){const g=new THREE.Group();world.add(g);const L=.7,Wd=.5,body
  g.position.set(X(x0),0,Z(py));aivs.push({g,z:Z(py),a:X(600),b:X(1020),t:Math.random(),ry:0});return g}
 aiv(135,693);aiv(240,693);
 // circuit des AIV Omron dans les allées : entrepôt (2 allées) → contrôle → production → bureau prof → retour, jamais en zone ACE
-const AIV_PATH=[[1020,135],[700,135],[480,170],[255,200],[255,480],[480,440],[480,250],[700,240],[1020,240],[1055,188],[1020,135]].map(([x,y])=>new THREE.Vector2(X(x),Z(y)));
-const AIV_L=[0];for(let i=1;i<AIV_PATH.length;i++)AIV_L.push(AIV_L[i-1]+AIV_PATH[i].distanceTo(AIV_PATH[i-1]));const AIV_TOT=AIV_L[AIV_L.length-1];
+let AIV_PATH=[[1020,135],[700,135],[480,170],[255,200],[255,480],[480,440],[480,250],[700,240],[1020,240],[1055,188],[1020,135]].map(([x,y])=>new THREE.Vector2(X(x),Z(y)));
+let AIV_L,AIV_TOT;const AIV_P0=AIV_PATH,AIV_P1=[[1020,135],[700,135],[480,170],[255,200],[255,226],[540,232],[700,240],[1020,240],[1055,188],[1020,135]].map(([x,y])=>new THREE.Vector2(X(x),Z(y)));
+function setAivPath(P){AIV_PATH=P;AIV_L=[0];for(let i=1;i<P.length;i++)AIV_L.push(AIV_L[i-1]+P[i].distanceTo(P[i-1]));AIV_TOT=AIV_L[AIV_L.length-1]}setAivPath(AIV_P0);
 function aivAt(d){d=((d%AIV_TOT)+AIV_TOT)%AIV_TOT;let i=1;while(AIV_L[i]<d)i++;const a=AIV_PATH[i-1],b=AIV_PATH[i],k=(d-AIV_L[i-1])/(AIV_L[i]-AIV_L[i-1]);return{x:a.x+(b.x-a.x)*k,z:a.y+(b.y-a.y)*k,h:Math.atan2(-(b.y-a.y),b.x-a.x)}}
 aivs.forEach((v,i)=>{v.d=i*AIV_TOT/aivs.length;const q=aivAt(v.d);v.g.position.set(q.x,0,q.z);v.ry=q.h;v.g.rotation.y=q.h});
 
 // ---------- flux (lignes au sol) ----------
-const fluxG=new THREE.Group();world.add(fluxG);
+const fluxG=new THREE.Group();fluxG.visible=false;world.add(fluxG);
 function flux(pts,color,dashed,y=.03){const m=new THREE.MeshBasicMaterial({color});for(let i=0;i<pts.length-1;i++){const a=new THREE.Vector3(X(pts[i][0]),y,Z(pts[i][1])),b=new THREE.Vector3(X(pts[i+1][0]),y,Z(pts[i+1][1]));
  const L=a.distanceTo(b),dir=b.clone().sub(a).normalize(),ang=Math.atan2(dir.x,dir.z);const step=dashed?.5:L,seg=dashed?.3:L;
  for(let s=0;s<L-.01;s+=step){const l=Math.min(seg,L-s);const q=new THREE.Mesh(new THREE.PlaneGeometry(.12,l),m);q.rotation.set(-Math.PI/2,0,ang);q.position.copy(a).addScaledVector(dir,s+l/2);fluxG.add(q)}
@@ -1122,7 +1248,7 @@ const boxes=[];world.updateMatrixWorld(true);
 solids.forEach(g=>{const b=new THREE.Box3().setFromObject(g);if(b.max.y>.3)boxes.push(b)});
 wallDefs.forEach(([x,z,w,d])=>boxes.push(new THREE.Box3(new THREE.Vector3(x-w/2,0,z-d/2),new THREE.Vector3(x+w/2,3,z+d/2))));
 {// fusion statique par matériau : moins d'appels de dessin
- const skip=new Set([walls,ceil,fluxG,...aivs.map(a=>a.g)]);const buckets=new Map(),dead=[];
+ const skip=new Set([walls,ceil,fluxG,infG,boardsG,...aivs.map(a=>a.g)]);const buckets=new Map(),dead=[];
  world.traverse(o=>{if(!o.isMesh)return;for(let p=o;p;p=p.parent)if(skip.has(p))return;
   const k=o.material.uuid+(o.castShadow?'s':'');if(!buckets.has(k))buckets.set(k,{m:o.material,c:o.castShadow,g:[]});
   let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const a of Object.keys(g.attributes))if(!['position','normal','uv'].includes(a))g.deleteAttribute(a);
@@ -1168,6 +1294,15 @@ function setMode(m){mode=m;document.body.classList.toggle('walk',m==='walk');['t
 document.getElementById('m-top').onclick=()=>setMode('top');
 document.getElementById('m-iso').onclick=()=>setMode('iso');
 document.getElementById('m-walk').onclick=()=>setMode('walk');
+document.getElementById('t-inf').onclick=e=>{const on=!infG.visible;infG.visible=on;boardsG.visible=!on;infLab.hide=!on;pois.filter(p=>/^Tableau 5S \/ Ishikawa|^Ishikawa \/ 5S/.test(p.t)).forEach(p=>p.hide=on);e.currentTarget.classList.toggle('on',on);layShow();if(on)infLayout(INF.cur,true);setAivPath(on?AIV_P1:AIV_P0);renderer.shadowMap.needsUpdate=true;
+ if(on){if(mode==='top')setMode('iso');flyTo(new THREE.Vector3(X(387)+6.5,7.5,Z(393)+6.5),new THREE.Vector3(X(387),.6,Z(393)))}};
+
+window.infLayout=function(k,grow){if(!INF.LAY[k])return;INF.cur=k;INF.t=0;const Lt=INF.LAY[k];Object.entries(INF.MOD).forEach(([id,m])=>{const u=m.userData;u.p0=[m.position.x,m.position.z,m.rotation.y,m.scale.x<.01?0:1];const t=Lt[id];u.p1=t?[t[0],t[1],t[2],1]:[m.position.x,m.position.z,m.rotation.y,0];if(grow&&t){u.p0=[t[0],t[1],t[2],0];m.scale.setScalar(.001)}if(t&&u.p0[3]===0){u.p0[0]=t[0];u.p0[1]=t[1];u.p0[2]=t[2]}});
+ document.querySelectorAll('#lay .lb button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const v=LAYK[k];
+ document.getElementById('lkpi').innerHTML=`<tr><td>Temps de cycle véhicule</td><td>≈ ${v[1]} min</td></tr><tr><td>Opérateurs</td><td>${v[2]}</td></tr><tr><td>En-cours (plateaux)</td><td>${v[3]}</td></tr><tr><td>Déplacements / cycle</td><td>≈ ${v[4]} m</td></tr><tr><td>Surface au sol</td><td>≈ ${v[5]} m²</td></tr>`}
+document.querySelectorAll('#lay .lb button').forEach(b=>b.onclick=()=>infLayout(b.dataset.k));
+infLayout('U');
+function layShow(){document.getElementById('lay').classList.toggle('show',infG.visible)}
 const tog=(id,o)=>{const b=document.getElementById(id);b.onclick=()=>{o.visible=!o.visible;b.classList.toggle('on',o.visible)}};
 tog('t-lab',labels);tog('t-flux',fluxG);let anim=true;document.getElementById('t-anim').onclick=e=>{anim=!anim;e.target.classList.toggle('on',anim)};
 
@@ -1197,6 +1332,9 @@ zoneDefs.forEach(([n,s,x0,y0,x1,y1])=>{const b=document.createElement('button');
   const cand=[[0,1],[1,0],[-1,0],[0,-1]].map(([a,c])=>[x+a*(M(x1-x0)/2+.9),z+c*(M(y1-y0)/2+.9)]).find(([a,c])=>!hit(a,c)&&Math.abs(a-cx)<W/2-.4&&Math.abs(c-cz)<D/2-.4)||[x,z];
   walker.x=cand[0];walker.z=cand[1];walker.yaw=walker.tyaw=Math.atan2(-(x-cand[0]),-(z-cand[1]));walker.pitch=walker.tpitch=-.15;walker.vx=walker.vz=0}
  else{if(mode==='top')setMode('iso');const v=zoneView(n,x0,y0,x1,y1);flyTo(v[0],v[1])}}});
+{const b=document.createElement('button'),ic=document.createElement('i');b.style.setProperty('--c','#2f9e6e');ic.style.setProperty('--c','#2f9e6e');const nw=document.createElement('em');nw.className='new';nw.textContent='NEW';b.append(ic,'Lean Lab',nw);b.title='Lean Lab · ligne d’assemblage modulable';zl.append(b);
+ b.onclick=()=>{zl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(!infG.visible)document.getElementById('t-inf').click();showZone('Lean Lab','ligne modulable');
+  if(mode==='walk'){walker.x=X(387)+3.2;walker.z=Z(393);walker.yaw=walker.tyaw=Math.PI/2;walker.pitch=walker.tpitch=-.2;walker.vx=walker.vz=0}else{if(mode==='top')setMode('iso');flyTo(new THREE.Vector3(X(387)+6.5,7.5,Z(393)+6.5),new THREE.Vector3(X(387),.6,Z(393)))}}}
 
 // déplacement
 const keys={};
@@ -1236,7 +1374,10 @@ const TOUR=[
  {c:'5.0 · Assemblage',t:'Assemblage en réalité augmentée DIOTA',ph:'photos/assemblage.jpg',x:"Au poste d'assemblage, la solution DIOTA superpose la gamme au produit réel en réalité augmentée : chaque étape, chaque vis, chaque couple de serrage s'affiche au bon endroit. L'opérateur est guidé, les erreurs sont évitées, et la formation devient immédiate.",v:av(160,690,6.5,.85),z:'Assemblage'},
  {c:'4.0 · Qualité',t:'Contrôle et traçabilité',ph:'photos/controle.jpg',x:"Le palpeur 3D mesure les pièces et les résultats sont enregistrés dans le MES. Toute pièce non conforme part en prison avec une alerte. La qualité est pilotée par la donnée.",v:av(325,86,6.5,.8),z:'Contrôle (CTRL)'},
  {c:'4.0 · Données',t:'ACE · Analytics Center of Excellence',ph:'photos/ace-niryo.jpg',x:"Les données du MES et de BEXT sont analysées ici : gouvernance des données, tableaux de bord de BI, optimisation des performances. Les cobots Niryo permettent aussi de s'initier à la robotique collaborative.",v:av(900,560,14,.95),z:'ACE'},
- {c:'5.0 · Humain',t:'Le point qualité et le lean',ph:'photos/point-qualite.jpg',x:"Les tableaux PDCA, 5S et Ishikawa rappellent que la technologie ne remplace pas l'équipe : on y résout les problèmes ensemble, au plus près du terrain.",v:av(575,680,9,.8)},
+ {c:'5.0 · Humain',t:'Le point qualité et le lean',r:[520,640,630,735],ph:'photos/point-qualite.jpg',x:"Les tableaux PDCA, 5S et Ishikawa rappellent que la technologie ne remplace pas l'équipe : on y résout les problèmes ensemble, au plus près du terrain.",v:av(575,680,9,.8)},
+ {c:'Lean · Aujourd’hui',t:'La zone centrale aujourd’hui',r:[275,245,499,541],x:"Au cœur de l’usine, la zone centrale accueille aujourd’hui les tableaux 5S et Ishikawa des projets d’amélioration continue. C’est ici que va s’installer la prochaine grande nouveauté de l’usine…",v:[new THREE.Vector3(X(387)+6.5,7.5,Z(393)+6.5),new THREE.Vector3(X(387),.6,Z(393))]},
+ {c:'Lean · Nouveau',t:'Le Lean Lab arrive',r:[275,245,499,541],inf:1,lay:'U',x:"Une ligne d’assemblage Lean de véhicules pédagogiques prend place : modules sur roulettes, plateaux tournants, potences avec écrans MES / DIOTA et indicateurs. Les étudiants y appliquent les principes du Lean : flux pièce à pièce, équilibrage, 5S, standardisation.",v:[new THREE.Vector3(X(387)+6.5,7.5,Z(393)+6.5),new THREE.Vector3(X(387),.6,Z(393))]},
+ {c:'Lean · Modulable',t:'Une ligne, plusieurs implantations',r:[275,245,499,541],inf:1,cyc:1,dur:14,x:"Tout est mobile : en quelques minutes, la ligne passe en ligne droite, en L, en 2 îlots ou en U. Pour chaque configuration, les étudiants mesurent les indicateurs qu’ils ont définis (temps de cycle, en-cours, déplacements, surface) et choisissent la meilleure.",v:[new THREE.Vector3(X(387)+4,9.5,Z(393)+5.5),new THREE.Vector3(X(387),.4,Z(393))]},
  {c:'Industrie 5.0',t:"L'humain au centre",x:"L'industrie 5.0 ajoute trois priorités au numérique. L'humain d'abord : réalité augmentée, cobots, stockeur ergonomique. La durabilité : moins de rebuts et de déplacements. La résilience : des données en temps réel pour réagir vite. C'est ce que les étudiants QLIO apprennent ici.",v:view(552,390,22,.4,.8)},
  {c:'Fin de visite',t:'À vous de jouer',x:"Prenez les commandes : vue de dessus, vue 3/4 ou balade à hauteur d'homme pour explorer l'usine à votre rythme.",v:view(552,390,24,.25,.85)}];
 // halo lumineux : nappe de lumière au sol qui épouse la zone + rideau lumineux qui s'estompe vers le haut
@@ -1255,18 +1396,18 @@ function hlSpot(x,z,r=1){ring.position.set(x,0,z);ring.visible=true;hlF.visible=
 function hlTick(){if(!ring.visible)return;const k=.75+.25*Math.sin(clock.elapsedTime*2.2);floorGlow.opacity=k;curtain.opacity=.3+.2*k;spotM.opacity=k}
 const dots=TOUR.map((s,k)=>{const b=document.createElement('button');b.title=s.t;b.setAttribute('aria-label','Étape '+(k+1)+' : '+s.t);b.onclick=()=>tourShow(k);document.getElementById('dots').append(b);return b});
 const tour={on:false,i:0,t:0,play:true,dur:11};const tb=document.getElementById('tour');
-function tourShow(i){tour.i=(i+TOUR.length)%TOUR.length;tour.t=0;const s=TOUR[tour.i];if(mode!=='iso')setMode('iso');flyTo(s.v[0].clone(),s.v[1].clone(),.45);{const z=s.z&&zr(s.z);tour.m=z?Math.min(4,Math.max(1.6,Math.min(M(z[4]-z[2]),M(z[5]-z[3]))*.45)):1.6}
+function tourShow(i){if(typeof closePop==='function')closePop();tour.i=(i+TOUR.length)%TOUR.length;tour.t=0;const s=TOUR[tour.i];clearInterval(INF.cyc);const wasOn=infG.visible;if(!!s.inf!==infG.visible)document.getElementById('t-inf').click();if(s.inf&&s.lay)infLayout(s.lay,!wasOn);if(s.cyc){let j=0;const q=['I','L','T','U'];infLayout(q[j++]);INF.cyc=setInterval(()=>infLayout(q[j++%4]),3300)}if(mode!=='iso')setMode('iso');flyTo(s.v[0].clone(),s.v[1].clone(),.45);{const z=s.z&&zr(s.z);tour.m=z?Math.min(4,Math.max(1.6,Math.min(M(z[4]-z[2]),M(z[5]-z[3]))*.45)):1.6}
  tb.querySelector('h2').textContent=s.t;{const im=document.getElementById('tph');if(s.ph){im.src=s.ph;im.alt=s.t;im.hidden=false}else im.hidden=true}tb.querySelector('p').textContent=s.x;tb.querySelector('small').textContent=`${String(tour.i+1).padStart(2,'0')} · ${s.c}`;dots.forEach((d,k)=>{d.className=k===tour.i?'on':k<tour.i?'done':''});
  const z=s.z&&zr(s.z);if(z)hlZone(X((z[2]+z[4])/2),Z((z[3]+z[5])/2),M(z[4]-z[2]),M(z[5]-z[3]));else if(s.r)hlZone(X((s.r[0]+s.r[2])/2),Z((s.r[1]+s.r[3])/2),M(s.r[2]-s.r[0]),M(s.r[3]-s.r[1]));else ring.visible=false}
 function tourStart(){gameStop();tour.on=true;tour.play=true;document.body.classList.add('touring');document.getElementById('m-tour').classList.add('on');tourShow(0);updPlay()}
-function tourStop(){tour.on=false;ring.visible=false;document.body.classList.remove('touring');document.getElementById('m-tour').classList.remove('on')}
+function tourStop(){clearInterval(INF.cyc);tour.on=false;ring.visible=false;document.body.classList.remove('touring');document.getElementById('m-tour').classList.remove('on')}
 const updPlay=()=>{const b=document.getElementById('tr-play');b.textContent=tour.play?'Pause':'Lecture';tb.querySelector('.bar i').style.animationPlayState=''};
 document.getElementById('m-tour').onclick=()=>tour.on?tourStop():tourStart();
 document.getElementById('tr-prev').onclick=()=>tourShow(tour.i-1);document.getElementById('tr-next').onclick=()=>tourShow(tour.i+1);
 document.getElementById('tr-play').onclick=()=>{tour.play=!tour.play;updPlay()};document.getElementById('tr-x').onclick=tourStop;
 cvs.addEventListener('pointerdown',()=>{if(tour.on&&tour.play){tour.play=false;updPlay()}});
 function tourTick(dt){hlTick();if(!tour.on)return;
- if(tour.play){tour.t+=dt;if(tour.t>tour.dur+(tour.i===TOUR.length-1?10:0))tourShow(tour.i+1)}
+ if(tour.play){tour.t+=dt;if(tour.t>(TOUR[tour.i].dur||tour.dur)+(tour.i===TOUR.length-1?10:0))tourShow(tour.i+1)}
  tb.querySelector('.bar i').style.width=Math.min(100,tour.t/tour.dur*100)+'%'}
 
 // =====================================================================
@@ -1323,7 +1464,7 @@ const clock=new THREE.Clock();let bob=0,fr=0,loopOff=0;const tip=document.getEle
 
 // points d'info cliquables
 const hsEl=document.getElementById('hs'),pop=document.getElementById('pop');let popP=null;
-const ZD={'Préparation des bruts':'Débit à la scie des barres brutes et préparation de la matière avant fabrication.','Impression 3D':'Fabrication additive (Prusa CORE One) : prototypes, gabarits et outillages.','Production':'Presse, centre d’usinage et tour CNC. Les OF sont lancés automatiquement par le MES CIMAG sur les postes.','Assemblage':'Postes ASS1 et ASS2, guidés par la réalité augmentée DIOTA.','Entrepôt':'Géré par le logiciel BEXT (stock et emplacements en temps réel). Palettiers, transpalette et robots Omron qui approvisionnent les postes.','ACE':'Analytics Center of Excellence : gouvernance des données, outils de BI, optimisation des performances. Robots Niryo, point qualité, supervision.','Prison':'Pièces non conformes bloquées en attente de décision qualité.','Contrôle (CTRL)':'Contrôle qualité des pièces : mesure, comparaison au plan, enregistrement.','Magasin':'Poste de réception et stockeur vertical Kardex : contrôle, saisie MES, étiquetage, rangement.'};
+const ZD={'Lean Lab':"Ligne d'assemblage Lean de véhicules pédagogiques, entièrement modulable (modules sur roulettes). Les étudiants y testent plusieurs configurations, relèvent les indicateurs de performance qu'ils ont eux-mêmes définis (temps de cycle, en-cours, TRS, qualité) et appliquent les principes du Lean manufacturing : flux pièce à pièce, équilibrage, 5S, standardisation.",'Préparation des bruts':'Débit à la scie des barres brutes et préparation de la matière avant fabrication.','Impression 3D':'Fabrication additive (Prusa CORE One) : prototypes, gabarits et outillages.','Production':'Presse, centre d’usinage et tour CNC. Les OF sont lancés automatiquement par le MES CIMAG sur les postes.','Assemblage':'Postes ASS1 et ASS2, guidés par la réalité augmentée DIOTA.','Entrepôt':'Géré par le logiciel BEXT (stock et emplacements en temps réel). Palettiers, transpalette et robots Omron qui approvisionnent les postes.','ACE':'Analytics Center of Excellence : gouvernance des données, outils de BI, optimisation des performances. Robots Niryo, point qualité, supervision.','Prison':'Pièces non conformes bloquées en attente de décision qualité.','Contrôle (CTRL)':'Contrôle qualité des pièces : mesure, comparaison au plan, enregistrement.','Magasin':'Poste de réception et stockeur vertical Kardex : contrôle, saisie MES, étiquetage, rangement.'};
 const ZP=zoneDefs.map(([n,s2,x0,y0,x1,y1])=>({t:n+(s2?' · '+s2:''),d:ZD[n]||'',v:new THREE.Vector3(X(n==='ACE'?720:(x0+x1)/2),.15,Z(n==='ACE'?560:n==='Entrepôt'?320:(y0+y1)/2))}));
 [].forEach(p=>{if(!p.d)return;const b=document.createElement('button');b.title=p.t;b.setAttribute('aria-label',p.t);b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(popP===p){closePop();return}popP=p;pop.querySelector('b').textContent=p.t;pop.querySelector('p').textContent=p.d;pop.hidden=false;hsEl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on')};p.hb=b;hsEl.appendChild(b)});
 function showZone(n,sf){if(!ZD[n])return;popP={z:1};pop.querySelector('b').textContent=n+(sf?' · '+sf:'');pop.querySelector('p').textContent=ZD[n];pop.hidden=false;pop.style.transform='';pop.style.left='14px';pop.style.bottom='124px';pop.style.top='auto'}
@@ -1335,11 +1476,13 @@ function updHs(){hsEl.style.display='none';return;const W2=innerWidth/2,H2=inner
   if(popP===p){pop.hidden=false;const px=Math.min(innerWidth-284,Math.max(8,sx-135)),py=Math.max(76,sy-pop.offsetHeight-18);pop.style.transform=`translate(${px|0}px,${py|0}px)`}}}
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 function updTip(){let best=null,bd=1e9;const W2=innerWidth/2,H2=innerHeight/2;
- for(const p of pois){if(p.aiv&&aivs[0]){p.v.x=aivs[0].g.position.x;p.v.z=aivs[0].g.position.z}pv.copy(p.v).project(cam);if(pv.z>1)continue;const sx=(pv.x+1)*W2,sy=(1-pv.y)*H2;
+ for(const p of pois){if(p.hide)continue;if(p.aiv&&aivs[0]){p.v.x=aivs[0].g.position.x;p.v.z=aivs[0].g.position.z}pv.copy(p.v).project(cam);if(pv.z>1)continue;const sx=(pv.x+1)*W2,sy=(1-pv.y)*H2;
   const dd=mode==='walk'?Math.hypot(sx-W2,sy-H2)+cam.position.distanceTo(p.v)*12:Math.hypot(sx-mx,sy-my);
   if(dd<bd&&(mode!=='walk'||cam.position.distanceTo(p.v)<7)){bd=dd;best=[p.t,sx,sy,p.d]}}
  if(best&&bd<(mode==='walk'?160:50)){tip.innerHTML='<b></b>'+(best[3]?'<span></span>':'');tip.firstChild.textContent=best[0];if(best[3])tip.lastChild.textContent=best[3];tip.style.transform=`translate(${best[1]|0}px,${(best[2]|0)-12}px) translate(-50%,-100%)`;tip.style.opacity=1}else tip.style.opacity=0}
 function loop(){const dt=Math.min(clock.getDelta(),.05);
+ if(INF.t<1){INF.t=Math.min(1,INF.t+dt/1.6);const e=INF.t<.5?2*INF.t*INF.t:1-Math.pow(-2*INF.t+2,2)/2;Object.values(INF.MOD).forEach(m=>{const a=m.userData.p0,b=m.userData.p1;m.position.x=a[0]+(b[0]-a[0])*e;m.position.z=a[1]+(b[1]-a[1])*e;m.rotation.y=a[2]+(b[2]-a[2])*e;const sc=Math.max(.001,a[3]+(b[3]-a[3])*e);m.scale.setScalar(sc);m.visible=sc>.01});renderer.shadowMap.needsUpdate=true}
+ if(anim&&infG.visible)infTurns.forEach((t,i)=>{t.rotation.y=(Math.sin(clock.elapsedTime*.35+i*1.6)*.5+.5)*Math.PI/2});
  if(anim){aivs.forEach(v=>{v.d+=dt*.7;const q=aivAt(v.d);v.g.position.set(q.x,0,q.z);let df=q.h-v.ry;df=Math.atan2(Math.sin(df),Math.cos(df));v.ry+=df*Math.min(1,dt*4);v.g.rotation.y=v.ry});discM.emissiveIntensity=1+.8*Math.sin(clock.elapsedTime*4)}
  if(tween){tween.k=Math.min(1,tween.k+dt*tween.sp);const e=tween.k<.5?4*tween.k**3:1-(-2*tween.k+2)**3/2;persp.position.lerpVectors(tween.p0,tween.p1,e);orbit.target.lerpVectors(tween.t0,tween.t1,e);if(tween.k>=1)tween=null}
  if(mode==='walk'){let f=(keys.KeyW||keys.ArrowUp||pad.f?1:0)-(keys.KeyS||keys.ArrowDown||pad.b?1:0);const st=(keys.KeyD||pad.r?1:0)-(keys.KeyA||pad.l?1:0);

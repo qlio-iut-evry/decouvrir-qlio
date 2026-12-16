@@ -565,12 +565,18 @@ const PARETO_DATA = [
 ];
 
 const USINE_HOTSPOTS = [
-  { x: 22, y: 20, t: 'Centre d\'usinage et tour CN', d: 'Machines-outils à commande numérique pour fabriquer de vraies pièces.' },
-  { x: 47, y: 18, t: 'Stockeur rotatif', d: 'Stockage automatisé vertical : l\'article vient à l\'opérateur, et non l\'inverse.' },
-  { x: 20, y: 52, t: 'Convoyeur et postes d\'assemblage', d: 'Ligne de production pour expérimenter flux tiré, Kanban et équilibrage de poste.' },
-  { x: 70, y: 48, t: 'Entrepôt (environ 600 articles)', d: 'Réception, stockage, préparation de commandes et expédition, piloté par un WMS.' },
-  { x: 45, y: 82, t: 'Salle de pilotage', d: 'ERP, WMS, MES, simulation de flux : les systèmes d\'information de l\'usine.' },
-  { x: 88, y: 25, t: 'Robot AIV et réalité augmentée', d: 'Un robot mobile autonome approvisionne les postes ; la RA guide les opérateurs.' }
+  { x: 57.3, y: 57.6, t: 'Pilotage · MES CIMAG', d: 'Tout part d\'ici. La commande est saisie dans le MES CIMAG, qui lance les ordres de fabrication sur les bons postes et suit l\'avancement en temps réel.' },
+  { x: 68, y: 30.5, t: 'Entrepôt · BEXT', d: 'Environ 600 articles réels. Le logiciel BEXT connaît le stock et l\'emplacement de chaque article : chaque mouvement est scanné et tracé.' },
+  { x: 40.4, y: 26.7, t: 'Magasin · Kardex', d: 'Les livraisons sont contrôlées puis rangées dans le stockeur vertical Kardex : c\'est le produit qui vient à l\'opérateur, à hauteur de travail.' },
+  { x: 51, y: 33.3, t: 'Robots mobiles Omron', d: 'Ces robots autonomes (AIV) livrent les bacs aux postes, sans rail ni bande au sol. Ils se repèrent avec leur lidar et partagent les allées avec les personnes.' },
+  { x: 16.7, y: 29.8, t: 'Préparation des bruts', d: 'Débit des barres brutes à la scie et préparation de la matière avant fabrication.' },
+  { x: 12, y: 58.6, t: 'Production', d: 'Presse, centre d\'usinage et tour à commande numérique. L\'état des machines remonte au MES : on suit le TRS et les arrêts en direct.' },
+  { x: 13.7, y: 37.5, t: 'Impression 3D', d: 'Du fichier numérique à la pièce : prototypes, gabarits et outillages fabriqués à la demande.' },
+  { x: 29.9, y: 28.3, t: 'Contrôle qualité', d: 'Les pièces sont mesurées et comparées au plan. Les résultats sont enregistrés dans le MES.' },
+  { x: 67.1, y: 21.7, t: 'Prison', d: 'Les pièces non conformes sont bloquées ici, en attente d\'une décision qualité. Elles ne peuvent plus partir chez le client.' },
+  { x: 10.4, y: 85.7, t: 'Assemblage · DIOTA', d: 'La réalité augmentée DIOTA affiche chaque étape de montage directement sur le produit : l\'opérateur est guidé et les erreurs sont évitées.' },
+  { x: 71.2, y: 52.8, t: 'ACE · Analytics Center of Excellence', d: 'On y analyse les données du MES et de BEXT : tableaux de bord, indicateurs, optimisation. On s\'y initie aussi à la robotique avec les cobots Niryo.' },
+  { x: 35.2, y: 51, t: 'Lean Lab', neuf: true, d: 'Une ligne d\'assemblage modulable, sur roulettes. Les étudiants testent plusieurs implantations, mesurent leurs propres indicateurs et appliquent le Lean.' }
 ];
 
 const APPS_MAISON = [
@@ -754,7 +760,7 @@ const EVRY = {
   usine: [
     ['cog', 'Centre d\'usinage et tour à commande numérique'],
     ['scan-search', 'Postes de contrôle et d\'assemblage'],
-    ['refresh-cw', 'Stockeur rotatif et convoyeur'],
+    ['refresh-cw', 'Stockeur vertical Kardex et Lean Lab modulable'],
     ['boxes', 'Entrepôt d\'environ 600 articles réels'],
     ['cpu', 'ERP, WMS et MES connectés'],
     ['glasses', 'Réalité augmentée et réalité virtuelle'],
