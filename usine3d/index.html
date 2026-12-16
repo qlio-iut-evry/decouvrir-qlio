@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" href="../img/icone-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Usine 4.0 QLIO Évry, visite 3D</title>
+<style>
+@font-face{font-family:Barlow Condensed;font-weight:700;src:url(assets/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow Condensed;font-weight:800;src:url(assets/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow Condensed;font-weight:800;src:url(assets/barlow-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+:root{color-scheme:dark;--bg:#0c0e12;--bar:#0f1116;--card:#15181f;--card2:#1c2029;--line:#2a2f3a;--ink:#f3f4f6;--mute:#9aa3b2;--y:#ffcc00;--blue:#3073f4;--green:#12a972;--orange:#f26b1d;--red:#e5484d;--glass:rgba(17,19,25,.86);--r:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{display:block;touch-action:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bc{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.eye{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+[hidden]{display:none!important}
+button{font:600 14px/1 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:var(--card2);border-color:#3a4150}
+button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* barre du haut */
+#top{position:absolute;inset:0 0 auto;height:68px;background:var(--bar);border-bottom:1px solid #1e222b;display:flex;align-items:center;gap:14px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:40px;width:auto;background:#fff;border-radius:9px;padding:4px 6px}
+.brand b{display:block;font-size:20px}.brand small{display:block;font:600 10px/1.3 Inter;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.sep{width:1px;height:34px;background:var(--line)}
+.ttl{display:flex;flex-direction:column;gap:4px}.ttl .bc{font-size:22px}
+.grow{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;min-height:38px;border-radius:9px;color:var(--mute)}
+.seg button:hover{color:var(--ink);background:var(--card2)}
+.seg button.on{background:var(--ink);color:#0c0e12}
+.cta{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:48px;padding:0 40px 0 14px;position:relative;text-align:left}
+.cta .eye{font-size:10px}.cta .bc{font-size:18px;font-weight:700;text-transform:none}
+.cta svg{position:absolute;right:12px;top:50%;margin-top:-9px}
+#m-tour{background:var(--y);border-color:var(--y);color:#111}#m-tour .eye{color:#5c4a00}#m-tour:hover{background:#ffd633}
+#m-tour.on,#m-game.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--y)}
+#m-game .eye{color:var(--orange)}
+/* outils à droite */
+#tools{position:absolute;right:14px;top:84px;display:flex;flex-direction:column;gap:6px}
+#tools button{width:44px;padding:0;justify-content:center;background:var(--glass);backdrop-filter:blur(8px);color:var(--mute)}
+#tools button.on{color:var(--y);border-color:#5c4a00}
+#tools button span{display:none}
+/* bandeau zones */
+#zones{position:absolute;left:14px;right:14px;bottom:14px;height:64px;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,204,0,.35);display:flex;align-items:stretch;background:var(--glass);backdrop-filter:blur(8px);border:1px solid #1e222b;border-radius:var(--r);overflow:hidden}
+#zones>em{flex:none;display:flex;align-items:center;gap:8px;padding:0 20px;background:var(--y);color:#111;font:800 20px/1 "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;font-style:normal}
+#zl{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+#zl button{flex:0 1 auto;min-width:0;white-space:nowrap;gap:7px;min-height:42px;padding:0 clamp(8px,1vw,16px);background:rgba(255,255,255,.04);border:1px solid #2a2f3a;border-radius:22px;color:var(--ink);font:700 clamp(13px,1.35vw,17px)/1 "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase}
+#zl button:hover{background:var(--card2);border-color:var(--c)}
+#zl button.on{background:var(--c);border-color:var(--c);color:#111}#zl button.on i{background:#111}
+#zl button i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+/* aide, viseur, pavé */
+#hint,#help{position:absolute;left:14px;bottom:82px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 100px)}
+#hint span,#help span{background:var(--glass);border:1px solid #1e222b;border-radius:8px;padding:5px 9px;font-size:12.5px;color:var(--mute)}
+#hint kbd,#help kbd{font:600 12px Inter;color:var(--ink)}
+#help{display:none}.walk #help{display:flex;animation:hfade .8s 6s forwards}@keyframes hfade{to{opacity:0;visibility:hidden}}.walk #hint{display:none}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;display:none;pointer-events:none!important}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #0007}#cross:before{left:10px;top:3px;width:2px;height:16px}#cross:after{top:10px;left:3px;height:2px;width:16px}
+.walk #cross{display:block}
+#pad{position:absolute;right:18px;bottom:86px;display:none;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);place-items:center;padding:6px;border-radius:50%;background:rgba(14,16,20,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);touch-action:none;user-select:none;opacity:.75;transition:opacity .2s}
+#pad:hover{opacity:1}
+#pad button{width:34px;height:34px;padding:0;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;color:rgba(255,255,255,.85);touch-action:none;cursor:pointer;transition:background .15s,color .15s}
+#pad button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#pad button:hover{background:rgba(255,255,255,.1)}
+#pad button.on{background:#ffcc00;color:#111}
+#pad .rot{width:28px;height:28px}#pad .rot svg{width:15px;height:15px}
+.walk #pad{display:grid}
+.locked #top,.locked #zones,.locked #tools{opacity:.35}
+#tip{position:absolute;left:0;top:0;pointer-events:none!important;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--y);color:#fff;font:700 15px/1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .15s;max-width:280px}
+#hs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#hs button{position:absolute;left:0;top:0;display:block;box-sizing:border-box;width:13px;height:13px;min-width:0;min-height:0;flex:none;gap:0;margin:-6.5px 0 0 -6.5px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,204,0,.5);box-shadow:0 0 0 3px rgba(255,204,0,.15),0 1px 3px rgba(0,0,0,.3);pointer-events:auto;cursor:pointer;transition:background .15s,transform .15s,opacity .2s}
+#hs button::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#fff}
+#hs button:hover,#hs button.on{background:#ffcc00;box-shadow:0 0 0 5px rgba(255,204,0,.3)}
+#pop{position:absolute;left:0;top:0;z-index:5;width:270px;background:rgba(14,16,20,.92);backdrop-filter:blur(8px);border:1px solid #2a2f3a;border-left:3px solid #ffcc00;border-radius:10px;padding:12px 30px 12px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#pop b{display:block;font:700 17px/1.1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+#pop p{margin:6px 0 0;font:400 13px/1.45 Inter,sans-serif;color:#d6dae2}
+#pop .x{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:0;border:0;background:none;color:#9aa3ad;font-size:18px;cursor:pointer;justify-content:center}
+#tip b{display:block;font-weight:700}#tip span{display:block;margin-top:5px;font:400 12.5px/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#d6dae2;white-space:normal;width:max-content;max-width:260px}
+/* visite guidée */
+#tour{position:absolute;left:14px;bottom:82px;width:min(460px,calc(100% - 28px));background:var(--glass);backdrop-filter:blur(10px);border:1px solid #1e222b;border-radius:var(--r);overflow:hidden;display:none}
+#tour:before{content:"";display:block;height:3px;background:var(--y)}
+.touring #tour{display:block}.touring #hint{display:none}
+#tph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #1e222b}
+@media(max-height:760px){#tph{aspect-ratio:21/9}}
+#tour .in{padding:14px 16px 14px}
+#dots{display:flex;gap:4px;margin:-4px 0 12px}#dots button{flex:1;min-height:20px;padding:0;border:0;background:transparent;position:relative}#dots button:after{content:'';position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:#2f3541}#dots button.done:after{background:#8a7300}#dots button.on:after{background:var(--y)}
+#tour h2{margin:6px 0 6px;font-size:30px}
+#tour p{margin:0 0 14px;font-size:15px;color:#d5d9e0}
+.bar{height:3px;background:#262b35;border-radius:2px;margin-bottom:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--y)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .push{margin-left:auto}
+/* jeu */
+#game{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(10px);border:1px solid #1e222b;border-radius:var(--r);padding:8px;display:none;max-width:calc(100% - 28px)}
+.gaming #game{display:block}
+.stat{display:flex;flex-direction:column;gap:3px;padding:0 12px}.stat b{font-size:28px;color:var(--y)}.stat:first-child{border-right:1px solid var(--line)}
+.end{padding:16px 10px 6px;text-align:center}.end b{font-size:56px;color:var(--y);display:block}.end p{margin:8px auto 12px;max-width:420px;color:#d5d9e0}
+#toast{position:absolute;left:50%;top:84px;transform:translate(-50%,-8px);background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;max-width:min(480px,calc(100% - 28px));opacity:0;transition:.2s;pointer-events:none!important}
+.gaming #toast{top:170px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.ok{border-left-color:var(--green)}#toast b{font:800 20px/1.05 "Barlow Condensed";text-transform:uppercase}#toast p{margin:4px 0 0;font-size:14.5px;color:#d5d9e0}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:var(--bg)}
+#load img{height:64px;background:#fff;border-radius:12px;padding:6px 10px}
+#load .bar{width:200px}#load .bar i{width:40%;animation:ld 1.2s ease-in-out infinite alternate}
+@keyframes ld{to{margin-left:60%}}
+@media(max-width:1100px){.cta{padding-right:14px}.cta svg,.cta .eye{display:none}.ttl{display:none}.sep{display:none}}
+@media(max-width:780px){#top{height:auto;flex-wrap:wrap;padding:8px;gap:8px}.brand small{display:none}.seg button span{display:none}.grow{display:none}#tools,#game,#toast{top:120px}}
+@media(max-width:600px){#hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+#retour{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:#15803d;color:#fff;text-decoration:none;font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;flex:none}
+#load a{color:#fff}#load p{max-width:300px;text-align:center;margin:0}
+@media(max-width:780px){
+ #top{height:auto;flex-wrap:nowrap;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;gap:8px}
+ #top .brand,#top .ttl,#top .sep,#top .cta .eye{display:none}
+ #top .grow{display:block}#top .seg button{min-height:40px;padding:0 11px}
+ #top .cta{padding:0 12px;min-height:44px;white-space:nowrap}
+ #tools,#game,#toast{top:calc(72px + env(safe-area-inset-top))}
+ #zones{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .touring #zones,.touring #tools{display:none!important}
+ #tour{bottom:calc(10px + env(safe-area-inset-bottom))!important}#tour h2{font-size:26px!important}
+}
+@media(max-width:380px){#top .cta{padding:0 9px}#top .cta .bc{font-size:16px}#retour{padding:0 10px}#top .seg button{padding:0 8px}}
+@media(max-height:700px){#tph{display:none!important}
+}
+@media(max-width:1100px){#zl{justify-content:flex-start}#zl button{flex:none;font-size:17px;padding:0 14px}#zones>em{padding:0 14px;font-size:17px}#tph{max-height:24vh;object-fit:cover}#pop .x{width:40px;height:40px;font-size:24px;right:0;top:0}#pop{padding-right:42px}}
+@media(pointer:coarse){#hint,#help{display:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><img src="assets/logo-qlio.png" alt="QLIO"><span class="bc" style="font-size:24px">Chargement de l'usine 4.0</span><div class="bar"><i></i></div></div>
+<div id="ui">
+ <div id="top">
+  <a id="retour" href="../#visite" aria-label="Retour à l'application"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</a>
+  <div class="brand"><img src="assets/logo-qlio.png" alt="Logo QLIO"><div><b class="bc">BUT QLIO</b><small>IUT d'Évry · Porte ouverte</small></div></div>
+  <div class="sep"></div>
+  <div class="ttl"><span class="eye">Usine pédagogique</span><span class="bc">Usine 4.0 · visite 3D</span></div>
+  <div class="grow"></div>
+  <div class="seg" role="group" aria-label="Vues">
+   <button id="m-top"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Dessus</span></button>
+   <button id="m-iso" class="on"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><span>Vue 3/4</span></button>
+   <button id="m-walk"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 2v6M6 12l3-4 4 1 3 3 3 1M10 14l-2 8"/></svg><span>Balade</span></button>
+  </div>
+  <button id="m-game" class="cta" hidden><span class="eye">Défi 5S</span><span class="bc">Chasse aux anomalies</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button id="m-tour" class="cta"><span class="eye">En 14 étapes</span><span class="bc">Visite guidée</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>
+ <div id="tools">
+  <button id="t-lab" class="on" title="Noms des zones" aria-label="Noms des zones"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span>Noms</span></button>
+  <button id="t-flux" class="on" title="Flux physiques" aria-label="Flux physiques"><svg viewBox="0 0 24 24"><path d="M3 17h6l3-10h9M17 3l4 4-4 4"/></svg><span>Flux</span></button>
+  <button id="t-anim" class="on" title="Animation des AIV" aria-label="Animation des AIV"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="8" rx="2"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M12 9V5M9 5h6"/></svg><span>AIV</span></button>
+  <button id="t-bd" title="Style bande dessinée" aria-label="Style bande dessinée"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>BD</span></button>
+ </div>
+ <div id="zones"><em><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Aller à</em><div id="zl"></div></div>
+ <div id="hint"><span><kbd>Glisser</kbd> tourner</span><span><kbd>Clic droit</kbd> déplacer</span><span><kbd>Molette</kbd> zoom</span><span><kbd>Double-clic</kbd> pivoter ici</span></div>
+ <div id="help"><span><kbd>Clic au sol</kbd> aller</span><span><kbd>Glisser</kbd> regarder</span><span><kbd>ZQSD</kbd> / <kbd>molette</kbd> avancer</span><span><kbd>Maj</kbd> courir</span><span><kbd>Flèches à l’écran</kbd> se déplacer</span></div>
+ <div id="cross"></div><div id="tip"></div><div id="hs"></div><div id="pop" hidden><button class="x" aria-label="Fermer">×</button><b></b><p></p></div>
+ <section id="tour"><img id="tph" alt="" hidden><div class="in"><small class="eye"></small><h2 class="bc"></h2><p></p><div class="bar"><i></i></div><div id="dots"></div><div class="row"><button id="tr-prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button id="tr-play">Pause</button><button id="tr-next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button id="tr-x" class="push">Quitter</button></div></div></section>
+ <section id="game"><div class="row"><div class="stat"><span class="eye">Anomalies</span><b class="bc n"></b></div><div class="stat"><span class="eye">Chrono</span><b class="bc t"></b></div><button id="g-hint">Indice −50</button><button id="g-x">Quitter</button></div><div class="end" hidden><span class="eye">Score final</span><b class="bc"></b><p></p><button id="g-again" style="background:var(--y);color:#111;border-color:var(--y)">Rejouer</button></div></section>
+ <div id="toast"></div>
+ <div id="pad"><button class="rot" data-k="tl" aria-label="Tourner à gauche" title="Tourner à gauche"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><button data-k="f" aria-label="Avancer" title="Avancer"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="rot" data-k="tr" aria-label="Tourner à droite" title="Tourner à droite"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button><button data-k="l" aria-label="Pas à gauche" title="Pas à gauche"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><button data-k="r" aria-label="Pas à droite" title="Pas à droite"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><i></i><button data-k="b" aria-label="Reculer" title="Reculer"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i></i></div>
+</div>
+<script>
+// Telephone sans 3D : message clair au lieu d'un chargement sans fin
+addEventListener('error',e=>{const l=document.getElementById('load');if(l&&!(e.target&&e.target.tagName==='IMG'))l.innerHTML='<b class="bc" style="font-size:24px">La 3D ne démarre pas</b><p>Ce téléphone ou ce navigateur ne peut pas afficher la visite, ou la connexion a été coupée.</p><a href="../#visite">Retour à l\'application</a>'},true);
+addEventListener('DOMContentLoaded',()=>['m-top','m-iso','m-walk','m-tour'].forEach((i) => document.getElementById(i)?.addEventListener('click', () => document.querySelector('#pop .x')?.click())));
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+try{await Promise.race([Promise.all(['800 100px "Barlow Condensed"','600 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(_){}
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {OutlineEffect} from 'three/addons/effects/OutlineEffect.js';
+{
+// =====================================================================
+// PHOTOS RÉELLES : pour habiller un matériau avec une photo de l'atelier,
+// publier l'image à côté de la page (ex. photos/sol.jpg) et renseigner src.
+// repeat = nombre de répétitions de l'image sur la surface (sols, murs).
+// =====================================================================
+const PHOTOS={
+ floor:{src:null,repeat:[6,4]},   // sol béton
+ wall:{src:null,repeat:[8,1]},    // murs
+ cu:{src:null},                   // centre d'usinage
+ cnc:{src:null},                  // tour CNC
+ scie:{src:null},                 // scie
+ stockeur:{src:null},             // stockeur vertical du magasin
+ presse:{src:null},               // presse mécanique
+ rack:{src:null},                 // montants des palettiers
+ card:{src:null},                 // cartons
+ tableVerte:{src:null},           // plateaux des tables vertes
+ desk:{src:null}                  // plateaux des bureaux
+};
+// ---------- plan → mètres (44 px = 1 m) ----------
+const S=44,CX=552,CY=390;
+const X=p=>(p-CX)/S, Z=p=>(p-CY)/S, M=p=>p/S;
+const WX0=10,WX1=1095,WY0=22,WY1=760; // murs (px)
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c0e12);scene.fog=new THREE.Fog(0x0c0e12,45,90);
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+
+// ---------- matériaux ----------
+const mats={};
+const mat=(c,r=.7,m=0,o={})=>{const k=c+'|'+r+'|'+m+JSON.stringify(o);return mats[k]||(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o}))};
+const cvTex=(w,h,draw,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
+// béton ciré
+// béton ciré d'atelier : variations de teinte à grande échelle, auréoles, granulat fin, rayures, joints de sciage
+const concreteDraw=(g,w,h)=>{g.fillStyle='#a3a29c';g.fillRect(0,0,w,h);
+ for(let i=0;i<60;i++){const x=Math.random()*w,y=Math.random()*h,r=40+Math.random()*160,v=Math.random()<.5?0:255,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${v},${v},${v},${.03+Math.random()*.05})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+ for(let i=0;i<26000;i++){const v=120+Math.random()*70|0;g.fillStyle=`rgba(${v},${v},${v-3},${.12+Math.random()*.15})`;const s=Math.random()*2.2+.6;g.fillRect(Math.random()*w,Math.random()*h,s,s)}
+ g.lineWidth=1;for(let i=0;i<70;i++){g.strokeStyle=`rgba(${Math.random()<.5?70:230},${Math.random()<.5?70:230},${70},.07)`;g.beginPath();const x=Math.random()*w,y=Math.random()*h,a=Math.random()*6.3,l=20+Math.random()*90;g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a)*l/2+8,y+Math.sin(a)*l/2,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+ g.strokeStyle='rgba(55,55,52,.45)';g.lineWidth=3;g.strokeRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.strokeRect(2,2,w-4,h-4)};
+const concrete=cvTex(1024,1024,concreteDraw,[6,4]);
+const concreteBump=(()=>{const t=cvTex(1024,1024,concreteDraw,[6,4]);t.colorSpace=THREE.NoColorSpace;return t})();
+const plaster=cvTex(512,256,(g,w,h)=>{g.fillStyle='#e7e5df';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=215+Math.random()*30|0;g.fillStyle=`rgba(${v},${v},${v-4},.2)`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+ g.fillStyle='rgba(0,0,0,.05)';g.fillRect(0,h*.86,w,h*.14);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,h*.86,w,2);for(let x=0;x<w;x+=w/2){g.fillStyle='rgba(0,0,0,.06)';g.fillRect(x,0,2,h)}},[8,1]);
+const wood=cvTex(128,64,(g,w,h)=>{g.fillStyle='#c79a5b';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.strokeStyle=`rgba(110,70,30,${.1+Math.random()*.2})`;g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.lineTo(w,y+Math.random()*6-3);g.stroke()}});
+const card=cvTex(128,128,(g,w,h)=>{g.fillStyle='#b98d58';g.fillRect(0,0,w,h);g.fillStyle='#d8c39a';g.fillRect(0,h*.45,w,h*.1);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(w*.1,h*.12,w*.3,h*.12)});
+const stc={};let cimagT=null;const CIMAG=new Set();const screenTex=(t,c='#0d1b2e')=>CIMAG.has(t)?(cimagT||(cimagT=(()=>{const x=null;x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;return x})())):stc[t]||(stc[t]=cvTex(1024,576,(g,w,h)=>{g.scale(2,2);w/=2;h/=2;
+ // écran « industrie 4.0 » : bandeau, KPI, courbe temps réel, jauge TRS, barres, mini jumeau numérique — mise en page variée selon le titre
+ let sd=0;for(const ch of t)sd=(sd*31+ch.charCodeAt(0))%9973;const R=()=>((sd=(sd*9301+49297)%233280)/233280),V=sd%3;
+ g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#0f2a47';g.fillRect(0,0,w,30);g.fillStyle='#ffcc00';g.fillRect(0,0,6,30);
+ g.fillStyle='#fff';g.font='bold 18px sans-serif';g.fillText(t,14,21);g.fillStyle='#4cc38a';g.beginPath();g.arc(w-16,15,5,0,7);g.fill();g.fillStyle='#9fb0c8';g.font='12px sans-serif';g.fillText('EN LIGNE',w-82,19);
+ const card=(x,y,cw,ch)=>{g.fillStyle='#132842';g.fillRect(x,y,cw,ch)};
+ const kpi=(x,y,l,v,col)=>{card(x,y,116,54);g.fillStyle='#9fb0c8';g.font='11px sans-serif';g.fillText(l,x+8,y+16);g.fillStyle=col;g.font='bold 24px sans-serif';g.fillText(v,x+8,y+44)};
+ const line=(x,y,cw,ch,col,n=28)=>{card(x,y,cw,ch);g.strokeStyle='#22406a';g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.moveTo(x,y+k*ch/4);g.lineTo(x+cw,y+k*ch/4);g.stroke()}
+  g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();let v=.5;for(let k=0;k<n;k++){v=Math.min(.9,Math.max(.1,v+(R()-.48)*.25));const px=x+6+k*(cw-12)/(n-1),py=y+ch-8-v*(ch-16);k?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();
+  g.strokeStyle='#e5484d';g.setLineDash([5,4]);g.lineWidth=1.5;g.beginPath();g.moveTo(x,y+ch*.22);g.lineTo(x+cw,y+ch*.22);g.stroke();g.setLineDash([])};
+ const gauge=(x,y,r,p,l)=>{card(x-r-10,y-r-14,2*r+20,r+44);g.lineWidth=10;g.strokeStyle='#22406a';g.beginPath();g.arc(x,y+6,r,Math.PI,0);g.stroke();g.strokeStyle=p>.75?'#4cc38a':'#ffb020';g.beginPath();g.arc(x,y+6,r,Math.PI,Math.PI*(1+p));g.stroke();
+  g.fillStyle='#fff';g.font='bold 18px sans-serif';g.fillText(Math.round(p*100)+'%',x-18,y+4);g.fillStyle='#9fb0c8';g.font='11px sans-serif';g.fillText(l,x-12,y+24)};
+ const bars=(x,y,cw,ch)=>{card(x,y,cw,ch);const n=7;for(let k=0;k<n;k++){const v=.3+R()*.65;g.fillStyle=k===n-1?'#ffcc00':'#4ea1ff';g.fillRect(x+10+k*(cw-20)/n,y+ch-8-v*(ch-20),(cw-20)/n-6,v*(ch-20))}};
+ const twin=(x,y,cw,ch)=>{card(x,y,cw,ch);const ix=x+8,iy=y+8,iw=cw-16,ih=ch-30,sc=Math.min(iw/1085,ih/738),ox=ix+(iw-1085*sc)/2,oy=iy+(ih-738*sc)/2,P=(px,py)=>[ox+(px-10)*sc,oy+(py-22)*sc];
+  g.fillStyle='#0b1626';g.fillRect(ox,oy,1085*sc,738*sc);
+  const ZCOL={'Préparation des bruts':'#ffcc00','Impression 3D':'#ffcc00',Production:'#f26b1d',Assemblage:'#f26b1d','Entrepôt':'#3073f4',ACE:'#12a972',Prison:'#e5484d','Contrôle (CTRL)':'#ffcc00',Magasin:'#3073f4'};
+  (typeof zoneDefs!=='undefined'?zoneDefs:[]).forEach(([n,_,x0,y0,x1,y1])=>{const[a1,b1]=P(x0,y0),[a2,b2]=P(x1,y1);g.globalAlpha=.32;g.fillStyle=ZCOL[n]||'#4ea1ff';
+   if(n==='ACE'){g.beginPath();[[500,352],[1090,352],[1090,745],[968,745],[881,712],[500,712]].forEach(([u,v],i)=>{const[q,r]=P(u,v);i?g.lineTo(q,r):g.moveTo(q,r)});g.closePath();g.fill();g.globalAlpha=.9;g.strokeStyle=ZCOL[n];g.lineWidth=1;g.stroke()}
+   else{g.fillRect(a1,b1,a2-a1,b2-b1);g.globalAlpha=.9;g.strokeStyle=ZCOL[n]||'#4ea1ff';g.lineWidth=1;g.strokeRect(a1,b1,a2-a1,b2-b1)}g.globalAlpha=1});
+  // palettiers, Kardex, supervision
+  g.fillStyle='#5b8def';[[709,58,1090,104],[709,160,1090,215],[709,270,1090,320]].forEach(([u0,v0,u1,v1])=>{const[q0,r0]=P(u0,v0),[q1,r1]=P(u1,v1);g.globalAlpha=.55;g.fillRect(q0,r0,q1-q0,r1-r0);g.globalAlpha=1});
+  {const[q0,r0]=P(393,58),[q1,r1]=P(483,126);g.fillStyle='#2f86a8';g.fillRect(q0,r0,q1-q0,r1-r0)}{const[q0,r0]=P(597,428),[q1,r1]=P(643,668);g.fillStyle='#c98a4b';g.fillRect(q0,r0,q1-q0,r1-r0)}
+  g.strokeStyle='#4ea1ff';g.lineWidth=1.5;g.strokeRect(ox,oy,1085*sc,738*sc);
+  // trajet des robots Omron + positions
+  g.setLineDash([3,3]);g.strokeStyle='#9fb0c8';g.lineWidth=1;g.beginPath();[[1020,135],[700,135],[480,170],[255,200],[255,480],[480,440],[480,250],[700,240],[1020,240],[1055,188],[1020,135]].forEach(([u,v],i)=>{const[q,r]=P(u,v);i?g.lineTo(q,r):g.moveTo(q,r)});g.stroke();g.setLineDash([]);
+  [[700,135],[255,420]].forEach(([u,v])=>{const[q,r]=P(u,v);g.fillStyle='#fff';g.beginPath();g.arc(q,r,3.5,0,7);g.fill();g.strokeStyle='#4cc38a';g.lineWidth=1.5;g.beginPath();g.arc(q,r,6,0,7);g.stroke()});
+  g.fillStyle='#9fb0c8';g.font='11px sans-serif';g.fillText('Jumeau numérique · usine 4.0',x+10,y+ch-10)};
+ const trs=Math.round(68+R()*25),q=(95+R()*4.8).toFixed(1);
+ kpi(10,38,'TRS',trs+' %','#ffb020');kpi(134,38,'Qualité',q+' %','#4cc38a');kpi(258,38,'OF en cours',String(3+Math.floor(R()*12)),'#fff');kpi(382,38,'Alertes',String(Math.floor(R()*3)),'#e5484d');
+ if(V===0){line(10,100,330,180,'#4ea1ff');gauge(426,160,52,trs/100,'TRS');bars(352,218,150,62)}
+ else if(V===1){twin(10,100,240,180);line(258,100,244,86,'#4cc38a');bars(258,194,244,86)}
+ else{bars(10,100,240,86);line(10,194,240,86,'#ffb020');gauge(380,170,62,q/100,'Qualité');}
+}));
+const nm=(c,r,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});// matériau propre (remplaçable par photo)
+const M_={
+ floor:new THREE.MeshStandardMaterial({map:concrete,bumpMap:concreteBump,bumpScale:.6,roughness:.48,metalness:0,envMapIntensity:.6}),
+ wall:new THREE.MeshStandardMaterial({map:plaster,roughness:.92}),steel:mat(0x9aa0a6,.35,.8),dark:mat(0x2a2c2e,.5,.3),black:mat(0x151515,.5),
+ desk:new THREE.MeshStandardMaterial({map:cvTex(256,256,(g,w,h)=>{g.fillStyle='#d1a66a';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.strokeStyle=`rgba(${150+Math.random()*40|0},${100+Math.random()*30|0},50,${.12+Math.random()*.18})`;g.lineWidth=1+Math.random()*2;g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.bezierCurveTo(w*.3,y+Math.random()*10-5,w*.6,y+Math.random()*10-5,w,y+Math.random()*8-4);g.stroke()}}),roughness:.6}),leg:mat(0xc3c8cd,.3,.85),blue:mat(0x1f5fbf,.45,.3),orange:mat(0xe8641b,.45,.3),
+ wood:new THREE.MeshStandardMaterial({map:wood,roughness:.85}),card:new THREE.MeshStandardMaterial({map:card,roughness:.9}),
+ film:mat(0xdfe8ee,.15,0,{transparent:true,opacity:.35}),glass:mat(0xbcd7e6,.05,0,{transparent:true,opacity:.25}),
+ yellow:mat(0xf2c200,.45,.2),cu:nm(0xdedcd4,.45,.1),cuDoor:nm(0xc8232b,.4,.15),cnc:nm(0xe7e0c8,.45,.1),cncBase:nm(0x3f7db0,.4,.25),scie:nm(0x1f5aa8,.45,.25),stockeur:nm(0xe4e6e5,.5,.1),presse:nm(0x1f5fbf,.45,.3),rack:nm(0x1f5fbf,.45,.3),tableVerte:nm(0x8fd88a,.6),green:mat(0x6cc26a,.6),teal:mat(0x0f6b6b,.45,.3),white:mat(0xf4f4f2,.4),skin:mat(0xe0b18f,.7)
+};
+{const ld=new THREE.TextureLoader();for(const[k,o]of Object.entries(PHOTOS)){if(!o.src||!M_[k])continue;
+ ld.load(o.src,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(o.repeat){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...o.repeat)}const m=M_[k];m.map=t;m.color.set(0xffffff);m.needsUpdate=true})}}
+
+const world=new THREE.Group();scene.add(world);
+const solids=[]; // boîtes de collision
+function box(w,h,d,m,x,y,z,p=world,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;p.add(o);return o}
+function cyl(rt,rb,h,m,x,y,z,p=world,seg=20){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
+function grp(px,py,rot=0,solid=true){const g=new THREE.Group();g.position.set(X(px),0,Z(py));g.rotation.y=rot;world.add(g);if(solid)solids.push(g);return g}
+// rectangle plan (px) → groupe centré
+function rect(x0,y0,x1,y1,solid=true){const g=grp((x0+x1)/2,(y0+y1)/2,0,solid);return [g,M(x1-x0),M(y1-y0)]}
+
+// ---------- bâtiment ----------
+const W=M(WX1-WX0),D=M(WY1-WY0),cx=X((WX0+WX1)/2),cz=Z((WY0+WY1)/2);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),M_.floor);floor.rotation.x=-Math.PI/2;floor.position.set(cx,0,cz);floor.receiveShadow=true;world.add(floor);
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x161a21,.95));outside.rotation.x=-Math.PI/2;outside.position.y=-.02;scene.add(outside);
+const WH=3.4,walls=new THREE.Group();world.add(walls);
+const wallDefs=[[cx,Z(WY0),W+.2,.2],[cx,Z(WY1),W+.2,.2],[X(WX0),cz,.2,D],[X(WX1),cz,.2,D]];
+wallDefs.forEach(([x,z,w,d],i)=>{const o=box(w,WH,d,M_.wall,x,WH/2,z,walls);if(i<2){// bandeau de fenêtres
+ const gl=box(w-.6,1.1,.22,M_.glass,x,2.2,z,walls,false);}});
+const ceil=new THREE.Group();world.add(ceil);
+{const c=new THREE.Mesh(new THREE.PlaneGeometry(W,D),mat(0xcfd0cd,.9,0,{side:THREE.DoubleSide,emissive:0x8a8b88}));c.rotation.x=Math.PI/2;c.position.set(cx,WH,cz);ceil.add(c);
+ for(let i=0;i<6;i++)for(let j=0;j<4;j++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.2,.04,.3),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:1.4}));l.position.set(X(WX0)+W*(i+.5)/6,WH-.03,Z(WY0)+D*(j+.5)/4);ceil.add(l)}}
+// porte sur le mur bas
+box(1.8,2.2,.25,mat(0x3d6e8f,.4,.3),X(820),1.1,Z(WY1),walls);
+
+// ---------- zones au sol ----------
+const zoneDefs=[
+ ['Préparation des bruts','8,4 m²',28,35,240,133],['Impression 3D','9,9 m²',28,143,197,255],
+ ['Production','35 m²',35,278,243,615],['Assemblage','12,3 m²',37,625,287,718],
+ ['Entrepôt','89,8 m²',500,45,1090,348],['ACE','108,2 m²',500,352,1090,712],['Prison','3,6 m²',870,45,980,105],
+ ['Contrôle (CTRL)','',258,58,392,114],['Magasin','',393,58,528,140]];
+const zoneG=new THREE.Group();world.add(zoneG);
+const tape=mat(0xffcc00,.5);
+zoneDefs.forEach(([n,s,x0,y0,x1,y1],i)=>{
+ const w=M(x1-x0),d=M(y1-y0),x=X((x0+x1)/2),z=Z((y0+y1)/2);
+ const col=n==='Prison'?0xd8b04a:n==='ACE'?0x7fb08a:0x8fc79a;
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(col,.5,0,{transparent:true,opacity:.28,depthWrite:false}));p.rotation.x=-Math.PI/2;p.position.set(x,.005+i*.001,z);p.receiveShadow=true;zoneG.add(p);
+ const t=.06;if(n!=='ACE')[[x,z-d/2,w,t],[x,z+d/2,w,t],[x-w/2,z,t,d],[x+w/2,z,t,d]].forEach(([a,b,ww,dd])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(ww,dd),n==='Prison'?mat(0xd63b2f,.5):tape);m.rotation.x=-Math.PI/2;m.position.set(a,.012,b);zoneG.add(m)});
+});
+// zone ACE : pas un rectangle parfait, décroché vers le sud au niveau du tableau numérique face aux bureaux élèves (en retrait)
+{const P=[[500,352],[1090,352],[1090,745],[968,745],[881,712],[500,712],[500,352]];
+ const sh=new THREE.Shape([[881,712],[1090,712],[1090,745],[968,745]].map(([a,b])=>new THREE.Vector2(X(a),-Z(b))));const f=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(0x7fb08a,.5,0,{transparent:true,opacity:.28,depthWrite:false}));f.rotation.x=-Math.PI/2;f.position.y=.0115;zoneG.add(f);
+ for(let i=0;i<P.length-1;i++){const ax=X(P[i][0]),az=Z(P[i][1]),bx=X(P[i+1][0]),bz=Z(P[i+1][1]),L=Math.hypot(bx-ax,bz-az);const m=new THREE.Mesh(new THREE.PlaneGeometry(L+.06,.06),tape);m.rotation.set(-Math.PI/2,0,-Math.atan2(bz-az,bx-ax));m.position.set((ax+bx)/2,.012,(az+bz)/2);zoneG.add(m)}}
+
+// ---------- étiquettes ----------
+const labels=new THREE.Group();scene.add(labels);
+const pois=[];
+function label(txt,px,py,h=1.6,d){const o={t:txt,d:d||DESC[txt]||Object.entries(DESC).find(([k])=>txt.startsWith(k))?.[1]||'',v:new THREE.Vector3(X(px),h,Z(py))};pois.push(o);return o}
+const DESC={
+'Opérateur':'Produit sur son poste : suit la fiche de poste, saisit les quantités dans le MES.',
+'Magasinier':'Réceptionne, range et prépare les composants pour les lignes.',
+'Superviseur':'Pilote l’atelier en temps réel depuis la supervision (MES, indicateurs, planning).',
+'Point qualité':'Revue PDCA par ligne : problèmes, causes, actions, suivi.',
+'Flux':'Chemin physique des pièces entre les postes : sert à analyser et réduire les déplacements.',
+'Prison':'Zone des pièces non conformes, bloquées en attente de décision qualité.',
+'Contrôle':'Contrôle qualité des pièces : mesure, comparaison au plan, enregistrement.',
+'Magasin':'Stockage des composants, servis automatiquement par le stockeur vertical.',
+'Scie':'Débit des barres brutes à longueur avant usinage.',
+'Imprimantes 3D':'Fabrication additive de prototypes, gabarits et outillages.',
+'Presse':'Emboutissage, poinçonnage ou sertissage de pièces.',
+'Centre d':'Usinage CNC 3 axes : fraisage et perçage des pièces.',
+'Tour CNC':'Tournage CNC des pièces cylindriques.',
+'Stockeur vertical':'Stockeur automatique : le bon plateau se présente devant l’opérateur, gain de place et de temps.',
+'ASS':'Poste d’assemblage guidé par la réalité augmentée DIOTA : la gamme s’affiche sur le produit.',
+'Palettiers':'Stockage sur 3 m de hauteur, géré par le logiciel d’entrepôt BEXT : emplacements et stock en temps réel.',
+'Robot mobile':'Robot autonome Omron (AIV) : approvisionnement des postes, sans guidage au sol, navigation lidar.',
+'Transpalette':'Transpalette électrique pour déplacer les palettes.',
+'Supervision':'Poste de pilotage du MES CIMAG : lancement automatique des OF, suivi temps réel, TRS, planning.',
+'Bureau prof':'Poste de l’enseignant.',
+'Imprimante laser':'Impression des fiches de poste, OF et documents qualité.',
+'Table haute':'Point de rencontre debout pour les réunions courtes.',
+'Armoire haute':'Rangement du matériel pédagogique.',
+'Tables 120':'Tables de travail des étudiants en projet.',
+'Tablette tactile':'Consultation du MES et des instructions au poste.',
+'Poste réception':'Contrôle du bon de livraison, saisie MES, étiquetage, puis rangement dans le Kardex.',
+'Niryo':'Bras robotisé collaboratif 6 axes : initiation à la robotique et au pick & place.',
+'Zone ACE':'Analytics Center of Excellence (Centre d’excellence analytique) : la cellule qui gère la gouvernance des données, les outils de BI et l’optimisation des performances.',
+'Écran prof':'Tableau numérique interactif pour les cours et les débriefings.',
+'Tableau 5S':'Méthode 5S : trier, ranger, nettoyer, standardiser, maintenir.',
+'Ishikawa':'Diagramme cause-effet (5M) pour chercher l’origine d’un problème.',
+'Cartographie':'Cartographie des processus de l’usine : pilotage, réalisation, support.',
+'Tableaux Lean':'Management visuel : qualité, lean, logistique, indicateurs.',
+'Tableaux MSP':'Maîtrise statistique des procédés, maintenance (TPM) et supply chain.',
+'Sécurité':'Règles de sécurité et d’ergonomie de l’atelier.',
+'Amélioration continue':'Suivi des chantiers d’amélioration continue.',
+'Palettes':'Palettes Europe de composants en attente de réception.',
+'Poste MES':'Poste de travail équipé d’un écran MES : ordres de fabrication, instructions, déclarations.'};
+function floorText(txt,sub,x0,y0,x1,y1){const w=M(x1-x0),d=M(y1-y0),c=document.createElement('canvas'),g=c.getContext('2d');
+ c.width=1024;c.height=256;g.font='800 110px \"Barlow Condensed\", sans-serif';const tw=g.measureText(txt).width;const k=Math.min(1,980/tw);
+ g.fillStyle='rgba(25,40,30,.8)';g.textAlign='center';g.textBaseline='middle';g.font=`800 ${110*k|0}px \"Barlow Condensed\", sans-serif`;g.fillText(txt.toUpperCase(),512,sub?95:128);
+ if(sub){g.font='600 64px \"Barlow Condensed\", sans-serif';g.fillText(sub,512,195)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const lw=Math.min(w*.8,6),lh=lw/4;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(lw,lh),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:.85}));
+ m.rotation.x=-Math.PI/2;if(d>w*1.4&&w<4)m.rotation.z=Math.PI/2;m.position.set(X((x0+x1)/2),.02,Z((y0+y1)/2));labels.add(m)}
+
+// ---------- mobilier & machines ----------
+// petit matériel de bureau : bannettes, classeurs, dossiers, mug, pot à crayons, calculatrice
+const DK={tray:mat(0x2b2d31,.5),pap:mat(0xf7f7f2,.9),bind:[mat(0x1f63c6,.5),mat(0xd32f2f,.5),mat(0x12a972,.5),mat(0xf2c200,.5),mat(0x5b6578,.5)],fold:mat(0xe8c872,.8),mug:mat(0xf4f4f2,.3),pen:mat(0x1a1b1e,.5)};
+function deskDeco(g,w,d,vert,seed){const y=.763,R=k=>((Math.sin(seed*12.9898+k*78.233)*43758.5453)%1+1)%1;
+ const P=vert?(a,b)=>[b,a]:(a,b)=>[a,b];const L=vert?d:w,D=vert?w:d;
+ // bannettes empilées (3 niveaux) avec feuilles
+ {const[x,z]=P(L/2-.2,-D/2+.2);for(let k=0;k<3;k++){box(.26,.008,.34,DK.tray,x,y+.005+k*.07,z,g);box(.26,.05,.008,DK.tray,x,y+.03+k*.07,z-.165,g);box(.21,.004+k*.006,.29,DK.pap,x,y+.012+k*.07,z,g,false)}
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(.01,.21,.01,DK.tray,x+a*.12,y+.105,z+b*.16,g,false))}
+ // classeurs debout
+ {const[x,z]=P(-L/2+.22,-D/2+.16);for(let k=0;k<4;k++){const b=box(.05,.3,.26,DK.bind[(k+Math.floor(R(1)*5))%5],x-.08+k*.055,y+.15,z,g);if(vert)b.rotation.y=Math.PI/2}}
+ // pochettes / dossiers posés
+ {const[x,z]=P(-L/2+.4,D/2-.22);const f=box(.32,.012,.24,DK.fold,x,y+.007,z,g);f.rotation.y=R(2)-.5;const f2=box(.3,.006,.22,DK.pap,x+.02,y+.016,z+.01,g,false);f2.rotation.y=R(3)-.5}
+ // mug + pot à crayons + calculatrice
+ {const[x,z]=P(L/2-.25,D/2-.2);cyl(.04,.035,.1,DK.mug,x,y+.05,z,g,14);const[x2,z2]=P(L/2-.12,D/2-.32);cyl(.035,.035,.1,DK.pen,x2,y+.05,z2,g,12);
+  for(let k=0;k<3;k++)cyl(.004,.004,.14,DK.bind[k],x2+(k-1)*.012,y+.12,z2,g,5);const[x3,z3]=P(L/2-.42,D/2-.2);box(.08,.012,.14,mat(0x2b2d31,.5),x3,y+.007,z3,g)}}
+function desk(x0,y0,x1,y1,pc=1,top=M_.desk,face,deco=true,T=['MES / ERP']){const[g,w,d]=rect(x0,y0,x1,y1);const vert=face===undefined&&d>w,dd=vert?w:d;
+ rbox(w,.035,d,top,0,.745,0,g,.012);rbox(w-.01,.012,d-.01,mat(0x2b2b2b,.6),0,.722,0,g,.005);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>rbox(.045,.72,.045,M_.leg,a*(w/2-.05),.36,b*(d/2-.05),g,.01));[-1,1].forEach(b=>box(w-.1,.045,.045,M_.leg,0,.12,b*(d/2-.05),g));box(.045,.045,d-.1,M_.leg,-(w/2-.05),.12,0,g);box(.045,.045,d-.1,M_.leg,(w/2-.05),.12,0,g);
+ for(let i=0;i<pc;i++){const o=new THREE.Group();g.add(o);const off=(i-(pc-1)/2)*(vert?d/pc:w/pc);if(vert){o.position.z=off;o.rotation.y=Math.PI/2}else o.position.x=off;
+  // bras Ergotron : pince en bord arrière, colonne, bras articulé, écran
+  const bz=-dd/2+.06;box(.07,.05,.09,M_.dark,0,.75,bz,o);cyl(.017,.017,.36,M_.dark,0,.93,bz,o,10);
+  const a1=box(.05,.03,.2,M_.dark,.04,1.08,bz+.1,o);a1.rotation.y=.35;box(.05,.03,.16,M_.dark,.02,1.06,bz+.24,o);
+  const mz=bz+.33;box(.55,.34,.03,M_.black,0,1.08,mz,o);box(.08,.08,.03,M_.dark,0,1.08,mz-.025,o);const tx=screenTex(T[i%T.length]);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.52,.31),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5}));sc.position.set(0,1.08,mz+.016);o.add(sc);
+  box(.42,.015,.14,M_.dark,0,.765,mz+.3,o);if(deco)box(.06,.02,.1,mat(0x2b2d31,.5),.3,.77,mz+.3,o)}
+ if(pc&&deco)deskDeco(g,w,d,vert,x0+y0);
+ return g}
+// bac à bec ouvert (type bac de stockage) : fond, 2 flancs, dos haut, façade basse avec bec, parois fines
+function bin(p,w,h,d,m,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);p.add(g);const t=.008;
+ box(w,t,d,m,0,-h/2+t/2,0,g);box(w,h,t,m,0,0,-d/2+t/2,g);[-1,1].forEach(a=>{const f=box(t,h,d,m,a*(w/2-t/2),0,0,g)});
+ box(w,h*.45,t,m,0,-h/2+h*.225,d/2-t/2,g);const lip=box(w,t,.04,m,0,-h/2+h*.45,d/2+.012,g);lip.rotation.x=-.5;return g}
+// bac ouvert sur le dessus (creux) : fond + 4 parois fines, y = centre
+function tub(p,w,h,d,m,x,y,z){const t=.008;box(w,t,d,m,x,y-h/2+t/2,z,p);[-1,1].forEach(a=>{box(t,h,d,m,x+a*(w/2-t/2),y,z,p);box(w,h,t,m,x,y,z+a*(d/2-t/2),p)})}
+// Fiche suiveuse (A4) : en-tête, n° OF, gamme, cases de validation
+const FS_M=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.9,map:cvTex(210,297,(c,w,h)=>{c.fillStyle='#fdfdfb';c.fillRect(0,0,w,h);c.fillStyle='#1f63c6';c.fillRect(0,0,w,34);c.fillStyle='#fff';c.font='bold 15px sans-serif';c.fillText('FICHE SUIVEUSE',12,23);
+ c.fillStyle='#1a1a19';c.font='bold 12px sans-serif';c.fillText('OF n° 24-0137',12,54);c.font='11px sans-serif';c.fillText('Pièce : support moteur',12,72);c.strokeStyle='#777';c.lineWidth=1;
+ for(let r=0;r<8;r++){c.strokeRect(10,88+r*22,w-20,22);c.strokeRect(w-40,88+r*22,30,22);c.fillStyle='#999';c.fillRect(16,96+r*22,90-(r%3)*15,5)}
+ c.fillStyle='#1a1a19';c.fillRect(12,h-34,90,22);c.fillStyle='#fff';for(let i=0;i<20;i++)c.fillRect(14+i*4.4,h-32,i%3?1.5:2.5,18)})});
+// agrément des établis de prod : bannette, plan technique, outils, bobines de filament
+const PLAN_M=new THREE.MeshStandardMaterial({roughness:.9,map:cvTex(297,210,(c,w,h)=>{c.fillStyle='#f6f7f4';c.fillRect(0,0,w,h);c.strokeStyle='#1a1a19';c.lineWidth=1.5;c.strokeRect(6,6,w-12,h-12);
+ c.strokeRect(w-110,h-40,104,34);c.font='9px sans-serif';c.fillStyle='#1a1a19';c.fillText('QLIO · Support moteur',w-106,h-26);c.fillText('Éch. 1:2  A3',w-106,h-12);
+ c.lineWidth=2;c.strokeRect(30,40,110,70);c.beginPath();c.arc(85,75,18,0,7);c.stroke();c.strokeRect(170,40,60,70);c.setLineDash([4,3]);c.lineWidth=1;c.beginPath();c.moveTo(200,30);c.lineTo(200,120);c.moveTo(20,75);c.lineTo(150,75);c.stroke();c.setLineDash([]);
+ c.strokeStyle='#1f63c6';[[30,125,140,125],[170,125,230,125],[245,40,245,110]].forEach(([a,b,e,f])=>{c.beginPath();c.moveTo(a,b);c.lineTo(e,f);c.stroke()});c.fillStyle='#1f63c6';c.fillText('110',78,138);c.fillText('60',192,138);c.fillText('70',250,78)})});
+function spool(p,x,z,col,y=.763){const g=new THREE.Group();g.position.set(x,y+.035,z);g.rotation.x=Math.PI/2;p.add(g);cyl(.1,.1,.012,mat(0x1a1b1e,.5),0,-.032,0,g,20);cyl(.1,.1,.012,mat(0x1a1b1e,.5),0,.032,0,g,20);cyl(.085,.085,.055,mat(col,.4),0,0,0,g,20);return g}
+function prodDeco(g,w,d,er,o){const y=.763,S=mat(0xd8dde2,.25,.9),K=mat(0x1a1b1e,.5),RD=mat(0xd32f2f,.5);
+ // bannette 2 niveaux avec fiches
+ {const x=-er*(w/2-.2),z=-d/2+.2;for(let k=0;k<2;k++){box(.26,.008,.34,DK.tray,x,y+.005+k*.07,z,g);box(.26,.05,.008,DK.tray,x,y+.03+k*.07,z-.165,g);box(.21,.01,.29,DK.pap,x,y+.014+k*.07,z,g,false)}}
+ // plan A3 posé
+ if(!o.noPlan){const pl=new THREE.Mesh(new THREE.PlaneGeometry(.42,.297),PLAN_M);pl.rotation.set(-Math.PI/2,0,er*.12);pl.position.set(-er*(w/2-.42),y+.003,.16);g.add(pl)}
+ // outils : clé plate, tournevis, pied à coulisse, maillet
+ {const x=er*(w/2-.18),z=.22;const k1=box(.2,.006,.025,S,x,y+.004,z,g);k1.rotation.y=.3;const sd=new THREE.Group();sd.position.set(x-er*.02,y+.012,z-.12);sd.rotation.y=-.4;g.add(sd);
+  cyl(.012,.012,.09,RD,0,0,0,sd,8).rotation.z=Math.PI/2;cyl(.004,.004,.1,S,.09,0,0,sd,6).rotation.z=Math.PI/2;
+  const pc=box(.22,.005,.02,S,x-er*.05,y+.004,z+.1,g);pc.rotation.y=-.15;box(.04,.012,.04,K,x-er*.11,y+.007,z+.11,g)}
+ // bobines de filament
+ (o.spools||[]).forEach((c,k)=>spool(g,-er*(w/2-.55)+k*er*.0,-d/2+.25+k*.0,c))}
+// Bureau de poste : plateau gris, cadre alu à l'arrière avec 2 bacs (fiches suiveuses / rebuts), bras Ergotron + écran MES CIMAG
+function poste(x0,y0,x1,y1,er=1,opt={}){const g=desk(x0,y0,x1,y1,0,mat(0x8f9398,.6,.1)),w=M(x1-x0),d=M(y1-y0),AL=mat(0xc9ccd0,.35,.6),B=-d/2+.04,bl=mat(0x1f63c6,.5),rd=mat(0xd32f2f,.5);
+ [-1,1].forEach(a=>box(.04,1.05,.04,AL,a*(w/2-.03),.76+.525,B,g));[1.0,1.78].forEach(y=>box(w-.04,.035,.035,AL,0,y,B,g));
+ // barre transversale avant + bras latéraux : support des bacs
+ box(w-.04,.035,.035,AL,0,1.0,B+.26,g);[-1,1].forEach(a=>box(.035,.035,.26,AL,a*(w/2-.03),1.0,B+.13,g));
+ // 2 bacs par poste : bleu = fiches suiveuses, rouge = rebuts (côté opposé à l'écran)
+ [[bl,-.08],[rd,.2]].forEach(([m,o],k)=>{const x=-er*(w/2-.3)+er*o-er*.06;bin(g,.22,.15,.24,m,x,1.06,B+.13);
+  if(!k)for(let f=0;f<3;f++){const sh=new THREE.Mesh(new THREE.PlaneGeometry(.2,.28),FS_M);sh.position.set(x+(f-1)*.006,1.2-f*.008,B+.06+f*.05);sh.rotation.set(-.32,(f-1)*.04,0);g.add(sh)}});
+ const X=er*(w/2-.22);box(.08,.03,.1,M_.dark,X,.78,B+.07,g);cyl(.018,.018,.42,M_.dark,X,.99,B+.07,g,10);
+ const a1=box(.3,.035,.05,M_.dark,X-er*.12,1.2,B+.15,g);a1.rotation.y=er*.55;const a2=box(.22,.035,.05,M_.dark,X-er*.26,1.2,B+.3,g);a2.rotation.y=-er*.4;
+ const sc=new THREE.Group();sc.position.set(X-er*.33,1.22,B+.38);g.add(sc);box(.55,.34,.03,M_.black,0,0,0,sc);box(.06,.06,.04,M_.dark,0,0,-.03,sc);
+ const tx=screenTex('MES CIMAG');const pl=new THREE.Mesh(new THREE.PlaneGeometry(.52,.31),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5}));pl.position.z=.016;sc.add(pl);
+ box(.42,.015,.14,M_.dark,0,.765,.1,g);afm(g,0,d/2+.4,Math.min(w-.1,1.4),.7);if(!opt.noDeco)prodDeco(g,w,d,er,opt);return g}
+// Fauteuil haut ACE : coque polypropylène vert anis, vérin noir, repose-pieds annulaire chromé, piètement 5 branches alu sur roulettes
+const ACM={g:mat(0x8cc63f,.45,.05),k:mat(0x151618,.5,.2),c:mat(0xd8dde2,.15,1)};
+function aceChair(px,py,r=0){const g=grp(px,py,r,false);
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5,l=box(.3,.03,.045,ACM.c,Math.cos(a)*.15,.07,-Math.sin(a)*.15,g);l.rotation.y=a;cyl(.022,.022,.03,ACM.k,Math.cos(a)*.3,.025,-Math.sin(a)*.3,g,10)}
+ cyl(.03,.03,.36,ACM.k,0,.26,0,g,12);const ring=new THREE.Mesh(new THREE.TorusGeometry(.2,.01,6,28),ACM.c);ring.rotation.x=Math.PI/2;ring.position.y=.24;g.add(ring);
+ [0,1,2].forEach(k=>{const b=box(.2,.012,.012,ACM.c,0,.24,0,g);b.rotation.y=k*Math.PI/3});
+ const seat=rbox(.42,.035,.4,ACM.g,0,.48,-.02,g,.015);const bk=new THREE.Group();bk.position.set(0,.5,.19);bk.rotation.x=.1;g.add(bk);rbox(.4,.36,.035,ACM.g,0,.27,0,bk,.012);box(.06,.2,.03,ACM.k,0,.04,-.005,bk,false);box(.05,.025,.2,ACM.k,0,-.06,-.1,bk,false);return g}
+// Assis-debout d'atelier : piètement 5 branches noir, fût noir, vérin chromé, assise inclinée en polyuréthane avec petit dossier
+function chair(px,py,r=0,h=.54){const g=grp(px,py,r,false),B=mat(0x151618,.55,.1),C=mat(0xd8dde2,.12,1),PU=mat(0x1b1c1e,.7,0);
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5,l=rbox(.3,.035,.05,B,Math.cos(a)*.15,.06,-Math.sin(a)*.15,g);l.rotation.y=a;l.rotation.z=0;cyl(.022,.022,.025,B,Math.cos(a)*.3,.013,-Math.sin(a)*.3,g,10)}
+ cyl(.04,.045,.06,B,0,.07,0,g,14);const cl=h-.32;cyl(.028,.028,cl,B,0,.1+cl/2,0,g,14);cyl(.014,.014,.22,C,0,h-.13,0,g,10);
+ const s=new THREE.Group();s.position.set(0,h,0);s.rotation.x=.22;g.add(s);
+ const seat=new THREE.Mesh(new THREE.CylinderGeometry(.19,.18,.06,24),PU);seat.scale.set(1.05,1,.9);seat.castShadow=true;s.add(seat);
+ const back=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.11,24,1,true,Math.PI*.62,Math.PI*.76),mat(0x1b1c1e,.7,0,{side:THREE.DoubleSide}));back.position.set(0,.07,0);back.castShadow=true;s.add(back);
+ rbox(.08,.02,.03,B,.12,-.05,.0,s);return g}
+// Opérateur : chaussures de sécurité, pantalon de travail avec genouillères, veste + gilet HV à bandes réfléchissantes, gants, lunettes, casque
+const PM={navy:mat(0x26324a,.8),shoe:mat(0x17181a,.6),knee:mat(0x3b4659,.7),glove:mat(0x6b7280,.7),refl:mat(0xdfe3e6,.25,.6,{emissive:0x666666,emissiveIntensity:.35}),eye:mat(0x1a1b1e,.4),glass:mat(0x334155,.15,.3,{transparent:true,opacity:.6}),hair:mat(0x3a2a1e,.8)};
+function person(px,py,r,vest,name){const g=grp(px,py,r,false);const lab=vest===M_.white,mag=name==='Magasinier';
+ // tenue de l'atelier (illustration) : blouse bleue (grise pour le magasinier) à empiècement rouge, pantalon marine à bandes réfléchissantes, chaussures de sécurité marron
+ const coat=lab?mat(0xf4f6f7,.6):mag?mat(0x8e959c,.75):mat(0x3e6fb0,.75),yoke=lab?mat(0x23395d,.7):mat(0xc8312c,.65),pant=mat(0x2a3550,.8),boot=mat(0x6b4a2e,.7),sole=mat(0x2a2420,.8),
+  skin=[mat(0xe8b896,.7),mat(0xc68a62,.7),mat(0x8d5a3b,.7)][(px+py)%3],hair=[mat(0x3a2a1e,.85),mat(0x1c1714,.85),mat(0x6b4a2e,.85)][(px*3+py)%3],glove=lab?skin:mat(0x2d3a4f,.7);
+ const cap=(rad,len,m,x,y,z,pp=g)=>{const o=new THREE.Mesh(new THREE.CapsuleGeometry(rad,len,6,14),m);o.position.set(x,y,z);o.castShadow=true;pp.add(o);return o};
+ const sph=(rad,m,x,y,z,pp=g,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(rad,18,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;pp.add(o);return o};
+ // jambes, genouillères implicites, bandes réfléchissantes, chaussures
+ [-.085,.085].forEach(a=>{rbox(.11,.075,.24,boot,a,.05,.035,g,.03);box(.115,.015,.25,sole,a,.008,.035,g);cap(.062,.6,pant,a,.44,0);
+  const rf=cyl(.064,.064,.025,PM.refl,a,.2,0,g,14);});
+ // bassin et blouse (longue, évasée en bas), empiècement d'épaules rouge
+ cap(.165,.12,pant,0,.86,0).scale.set(1,1,.7);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,.62,20),coat);body.position.y=1.08;body.scale.z=.68;body.castShadow=true;g.add(body);
+ sph(.17,coat,0,1.36,0,g,1.05,.55,.7);const yk=sph(.175,yoke,0,1.38,0,g,1.06,.42,.72);
+ box(.012,.5,.008,mat(0x22262c,.5),0,1.12,.138,g,false);[1.24,1.12,1.0].forEach(y=>cyl(.008,.008,.006,mat(0x22262c,.5),.018,y,.14,g,8).rotation.x=Math.PI/2);
+ const badge=box(.07,.035,.004,mat(0xffffff,.4),-.08,1.3,.13,g,false);
+ if(!lab){[-1,1].forEach(a=>box(.09,.08,.008,coat,a*.09,1.0,.135,g,false));}
+ if(lab||mag){}else{// ceinture porte-outils
+  const bl=cyl(.19,.19,.05,mat(0x4a3424,.7),0,.82,0,g,20);bl.scale.z=.72;rbox(.09,.1,.05,mat(0x8a6a44,.7),.14,.77,.08,g,.015)}
+ // bras (épaule rouge), gants, mains
+ const arms=[];[-1,1].forEach(a=>{const sh=new THREE.Group();sh.position.set(a*.21,1.36,0);sh.rotation.set(-.12,0,a*.08);g.add(sh);sph(.06,yoke,0,0,0,sh);cap(.052,.25,coat,0,-.16,0,sh);
+  const el=new THREE.Group();el.position.y=-.3;sh.add(el);cap(.047,.2,coat,0,-.12,0,el);sph(.05,glove,0,-.27,0,el,.9,1.15,.8);arms.push(el)});
+ // cou, tête (mâchoire et menton), oreilles, visage, coupe de cheveux selon le personnage
+ cyl(.042,.048,.08,skin,0,1.47,0,g,14);const H=1.585;sph(.098,skin,0,H+.005,0,g,.9,1.06,.96);sph(.07,skin,0,H-.045,.025,g,1,.8,.95);
+ const WH=mat(0xffffff,.3),IR=mat(0x3b2a20,.3);
+ [-1,1].forEach(a=>{sph(.02,skin,a*.088,H-.005,-.005,g,.5,1,.9);
+  sph(.016,WH,a*.032,H+.008,.08,g,1,.75,.5);sph(.009,IR,a*.032,H+.008,.087,g,1,1,.6);
+  const br=box(.032,.007,.008,hair,a*.033,H+.036,.087,g,false);br.rotation.z=-a*.12});
+ sph(.014,skin,0,H-.012,.096,g,.9,1.1,1.25);
+ const mo=new THREE.Mesh(new THREE.TorusGeometry(.02,.0045,6,14,Math.PI),mat(0x8a3b33,.6));mo.position.set(0,H-.04,.087);mo.rotation.z=Math.PI;g.add(mo);
+ const style=(Math.round(px*7+py*3))%4;
+ // calotte de cheveux : couvre le dessus et l'arrière du crâne, dégage le front
+ const cal=new THREE.Mesh(new THREE.SphereGeometry(.104,24,16,0,Math.PI*2,0,Math.PI*.5),hair);cal.position.set(0,H+.01,-.008);cal.rotation.x=-.62;cal.scale.set(.95,1,1);cal.castShadow=true;g.add(cal);
+ sph(.094,hair,0,H-.01,-.045,g,.93,1,.8);
+ if(style===0){const f=sph(.055,hair,.02,H+.085,.035,g,1.2,.4,.75);f.rotation.z=-.3}// coupe courte avec mèche
+ else if(style===1){cap(.028,.09,hair,0,H-.06,-.1).rotation.x=.4;sph(.022,mat(0xd32f2f,.5),0,H+.01,-.095)}// queue de cheval
+ else if(style===2){for(let i=0;i<9;i++){const a=i/9*Math.PI*2;sph(.04,hair,Math.cos(a)*.07,H+.05+Math.sin(i)*.015,Math.sin(a)*.06-.01)}}// cheveux bouclés
+ else{sph(.04,hair,0,H+.05,-.09);sph(.05,hair,0,H+.075,.0,g,1.1,.5,1.2)}// chignon
+ if(style!==1&&(px+py)%5===0)sph(.06,hair,0,H-.06,.05,g,1.05,.7,.7);// barbe courte
+ // casque (jaune opérateurs/magasinier, blanc superviseur) avec visière, lunettes pour les opérateurs
+ if(false){const hc=lab?M_.white:mat(0xf5c400,.35,.05);const hm=new THREE.Mesh(new THREE.SphereGeometry(.112,20,10,0,Math.PI*2,0,Math.PI/2),hc);hm.position.y=H+.045;hm.scale.set(1,.95,1.08);hm.castShadow=true;g.add(hm);
+ const br=cyl(.128,.128,.012,hc,0,H+.05,.025,g,24);br.scale.z=1.15;box(.018,.02,.2,hc,0,H+.15,0,g,false);}// casques retirés à la demande
+ if(!lab&&!mag)box(.15,.035,.012,PM.glass,0,H+.012,.098,g,false);
+ // accessoire métier
+ const L=arms[0],R=arms[1];L.parent.rotation.x=-.55;R.parent.rotation.x=-.5;L.rotation.x=-.9;R.rotation.x=-.9;
+ if(lab){const tb=rbox(.2,.14,.012,mat(0x1a1b1e,.4),0,-.27,.06,L,.01);tb.rotation.x=1.2;plane(.18,.12,emis(screenTex('Qualité'),.6),0,-.262,.067,L,0,-1.2+Math.PI/2*0)}
+ else if(mag){rbox(.32,.2,.24,M_.card,-.21+.21,1.05,.26,g,.01);L.parent.rotation.x=-.75;R.parent.rotation.x=-.75;L.rotation.x=-.6;R.rotation.x=-.6;box(.04,.1,.03,mat(0x1a1b1e,.5),0,-.3,.03,R)}
+ else{rbox(.17,.24,.012,mat(0x6b4a2e,.7),0,-.27,.05,L,.008).rotation.x=1.1;box(.15,.2,.004,mat(0xfafafa,.8),0,-.262,.052,L,false).rotation.x=1.1;cyl(.008,.008,.13,mat(0x1f63c6,.5),0,-.3,.03,R,8)}
+ if(name)label(name,px,py,1.95);return g}
+M_.hv=mat(0xd6f23a,.6);
+
+// ---------- machines détaillées (références réelles de l'atelier) ----------
+const rbox=(w,h,d,m,x,y,z,p,r=.03)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2-.001,h/2-.001,d/2-.001)),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const emis=(tex,k=.9)=>new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:k,roughness:.3});
+const plane=(w,h,m,x,y,z,p,ry=0,rx=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);p.add(o);return o};
+const cncTex=t=>cvTex(256,192,(g,w,h)=>{g.fillStyle='#0b1220';g.fillRect(0,0,w,h);g.fillStyle='#1d2b45';g.fillRect(0,0,w,26);g.fillStyle='#9fd3ff';g.font='bold 16px monospace';g.fillText(t,8,18);
+ g.font='13px monospace';['N10 G90 G54','N20 T01 M06','N30 S2400 M03','N40 G00 X0 Z2','N50 G01 Z-15 F120','N60 X42.5','N70 M30'].forEach((l,i)=>{g.fillStyle=i===3?'#ffcc00':'#7ee08a';g.fillText(l,8,48+i*19)});
+ g.fillStyle='#24324d';g.fillRect(170,36,78,148);g.fillStyle='#9fd3ff';g.font='11px monospace';['X  42.500','Y   0.000','Z -15.000','S  2400','F   120'].forEach((l,i)=>g.fillText(l,174,56+i*24))});
+function shell(g,W,y0,h,zb,zf,P,T){// cabine creuse : dos, flancs, toit, montants de façade
+ const d=zf-zb,zc=(zb+zf)/2;rbox(W,h,.06,P,0,y0+h/2,zb,g,.02);[-1,1].forEach(s=>rbox(.08,h,d,P,s*(W/2-.04),y0+h/2,zc,g,.02));rbox(W,.1,d,P,0,y0+h-.05,zc,g,.03);
+ box(W,.08,.06,P,0,y0+.04,zf-.03,g)}
+const M2={paint:M_.cnc,dark:mat(0x30343a,.5,.3),inner:mat(0x5d636b,.6,.4),chrome:mat(0xd5d9de,.18,1),red:mat(0xd32f2f,.4),
+ glassD:new THREE.MeshPhysicalMaterial({color:0xcfe3ee,roughness:.05,metalness:0,transparent:true,opacity:.22,clearcoat:1,depthWrite:false}),
+ led:new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:1.6})};
+function stack(p,x,y,z){cyl(.012,.012,.18,M2.dark,x,y+.09,z,p,8);[[0x2ecc71,.22],[0xffb300,.29],[0xe53935,.36]].forEach(([c,h],i)=>cyl(.045,.045,.065,new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i===0?1.4:.15,roughness:.3}),x,y+h,z,p,16))}
+// Tapis anti-fatigue noir à bordure jaune
+const AFM=mat(0x1b1c1e,.95),AFY=mat(0xf2c200,.5);
+function afm(p,x,z,w,d,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;p.add(g);box(w,.014,d,AFM,0,.007,0,g,false);
+ [-1,1].forEach(a=>{box(w,.016,.035,AFY,0,.008,a*(d/2-.017),g,false);box(.035,.016,d,AFY,a*(w/2-.017),.008,0,g,false)});return g}
+function pendant(p,x,y,z,ry,t){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
+ rbox(.46,.62,.09,M2.dark,0,0,0,g,.02);plane(.36,.27,emis(cncTex(t)),0,.12,.046,g);
+ for(let i=0;i<4;i++)for(let j=0;j<5;j++)box(.045,.03,.02,mat(j===4?0x3a7bd5:0x9aa0a6,.5),-.13+j*.065,-.1-i*.045,.05,g,false);
+ cyl(.03,.03,.03,M2.red,.17,-.25,.055,g,16).rotation.x=Math.PI/2;cyl(.025,.025,.03,M2.chrome,.17,-.15,.055,g,16).rotation.x=Math.PI/2;
+ box(.06,.5,.06,M2.dark,0,-.55,-.02,g)}
+// Tour CNC Rosilio TCN310 : bâti bas, carter à porte vitrée coulissante, broche à gauche, tourelle, contre-pointe, pupitre à droite
+function lathe(g,W,D){const P=M_.cnc;
+ rbox(W,.86,D*.86,M_.cncBase,0,.43,-D*.07,g,.04);box(W-.12,.08,D*.8,M2.dark,0,.04,-D*.05,g);
+ const fz=-D*.15+D*.35;rbox(W,.98,D*.7-.5,P,0,1.35,-D*.15-.25,g,.05);shell(g,W,.86,.98,fz-.48,fz,P);box(W+.004,.02,D*.7+.004,M2.dark,0,1.85,-D*.15,g);// face avant du carter
+ // intérieur visible : fond, broche + mandrin, banc incliné, tourelle, contre-pointe, pièce
+ box(W*.86,.78,.02,M2.inner,0,1.33,fz-.42,g);box(W*.86,.02,.42,M2.inner,0,.96,fz-.21,g);
+ const ch=cyl(.17,.17,.16,M2.chrome,-W*.3,1.32,fz-.22,g,24);ch.rotation.z=Math.PI/2;for(let i=0;i<3;i++){const j=box(.05,.06,.05,M2.dark,-W*.3+.09,1.32+Math.cos(i*2.09)*.1,fz-.22+Math.sin(i*2.09)*.1,g);}
+ const pc=cyl(.045,.045,.32,mat(0xbfc5cc,.25,.9),-W*.3+.24,1.32,fz-.22,g,16);pc.rotation.z=Math.PI/2;
+ box(.34,.42,.34,M2.dark,-W*.38-.03,1.32,fz-.22,g);
+ const tu=cyl(.17,.17,.1,M2.inner,W*.02,1.5,fz-.15,g,8);tu.rotation.z=Math.PI/2;box(.08,.08,.2,M2.dark,W*.02,1.36,fz-.15,g);
+ box(.2,.18,.24,M2.inner,W*.28,1.22,fz-.24,g);const tp=cyl(.03,.02,.14,M2.chrome,W*.28-.16,1.29,fz-.24,g,12);tp.rotation.z=Math.PI/2;
+ box(W*.8,.05,.03,M2.led,0,1.74,fz-.05,g,false);
+ // porte coulissante vitrée + cadre
+ box(W*.62,.74,.025,M2.glassD,-W*.1,1.33,fz+.03,g,false);
+ [[W*.21,0,.03,.8],[-W*.41,0,.03,.8],[-W*.1,.38,W*.62,.03],[-W*.1,-.38,W*.62,.03]].forEach(([x,y,w,h])=>box(w,h,.04,M2.dark,x,1.33+y,fz+.035,g));
+ box(.04,.3,.05,M2.chrome,W*.18,1.33,fz+.08,g);box(W*.66,.03,.04,M2.chrome,-W*.1,1.75,fz+.02,g);
+ // bac à copeaux et réservoir
+ box(W*.5,.18,.05,M2.dark,-W*.05,.6,D*.36+.005,g);box(.3,.02,.03,M2.chrome,-W*.05,.6,D*.36+.04,g);
+ rbox(.5,.55,.45,P,W/2-.35,.28,-D/2+.15,g);
+ // pupitre CN intégré en haut à gauche (comme la vraie machine) + plaque ROSILIO rouge
+ box(.6,.8,.07,P,W/2-.33,1.47,fz+.03,g);pendant(g,W/2-.33,1.5,fz+.1,0,'TOUR CN · P0012');
+ plane(.34,.22,emis(cvTex(170,110,(c,w,h)=>{c.fillStyle='#d42a2a';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='bold 26px sans-serif';c.fillText('ROSILIO',14,34);c.lineWidth=9;c.strokeStyle='#fff';c.beginPath();c.moveTo(55,96);c.lineTo(55,50);c.lineTo(100,50);c.quadraticCurveTo(122,62,100,74);c.lineTo(70,74);c.lineTo(118,98);c.stroke()}),.15),W/2-.33,.98,fz+.118,g);plane(.36,.1,emis(cvTex(192,56,(c,w,h)=>{c.fillStyle='#3f7db0';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='italic 800 42px "Barlow Condensed",sans-serif';c.fillText('TCN-310',8,43)}),.1),-W*.2,.72,D*.36+.006,g);stack(g,W/2-.15,1.84,-D*.35);afm(g,0,D*.36+.27,Math.min(W*.8,1.8),.5)}
+// Centre d'usinage vertical Rosilio C250 : cabine, porte vitrée, broche + table + étau, magasin d'outils, pupitre
+function mill(g,W,D){const P=M_.cu;
+ rbox(W,.9,D*.9,P,0,.45,-D*.05,g,.04);box(W-.12,.08,D*.85,M2.dark,0,.04,-D*.03,g);
+ rbox(W,1.12,D*.78-.56,P,0,1.46,-D*.11-.28,g,.05);shell(g,W,.9,1.12,-D*.11+D*.39-.55,-D*.11+D*.39,P);box(W+.004,.02,D*.78+.004,M2.dark,0,2.01,-D*.11,g);
+ rbox(.56,.4,.56,P,-.05,2.2,-D*.25,g,.04);const mo=cyl(.12,.12,.22,M2.dark,-.05,2.5,-D*.25,g,20);
+ const fz=-D*.11+D*.39;
+ box(W*.86,.9,.02,M2.inner,0,1.45,fz-.5,g);box(W*.86,.02,.5,M2.inner,0,.95,fz-.25,g);
+ box(W*.62,.07,.38,M2.chrome,0,1.02,fz-.25,g);box(.24,.1,.14,M2.dark,0,1.11,fz-.25,g);box(.12,.06,.1,mat(0xb0b8c0,.3,.9),0,1.19,fz-.25,g);
+ box(.24,.34,.26,M2.dark,0,1.67,fz-.3,g);cyl(.06,.05,.14,M2.chrome,0,1.44,fz-.27,g,16);cyl(.012,.008,.08,mat(0xffd54f,.3,.8),0,1.33,fz-.27,g,8);
+ const car=cyl(.24,.24,.08,M2.inner,-W*.33,1.62,fz-.3,g,16);car.rotation.z=Math.PI/2;
+ box(W*.8,.04,.03,M2.led,0,1.94,fz-.05,g,false);
+ box(W*.56,.78,.025,M2.glassD,-W*.06,1.47,fz+.03,g,false);
+ [[-W*.35,0,.06,.9],[W*.23,0,.06,.9],[-W*.06,.43,W*.6,.07],[-W*.06,-.43,W*.6,.07]].forEach(([x,y,w,h])=>box(w,h,.05,M_.cuDoor,x,1.47+y,fz+.035,g));
+ rbox(.2,1.1,.05,M_.cuDoor,-W/2+.1,1.46,fz+.03,g,.01);plane(.9,.12,emis(cvTex(512,64,(c,w,h)=>{c.fillStyle='#c8232b';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='800 44px "Barlow Condensed",sans-serif';c.fillText('ROSILIO MACHINES',14,48)}),.15),-W/2+.1,1.46,fz+.058,g,0,0).rotation.z=Math.PI/2;
+ plane(.3,.09,emis(cvTex(192,56,(c,w,h)=>{c.fillStyle='#dedcd4';c.fillRect(0,0,w,h);c.fillStyle='#222';c.font='italic 800 44px "Barlow Condensed",sans-serif';c.fillText('C250',10,44)}),.1),-W*.25,.75,D*.4+.006,g);
+ box(.04,.32,.05,M2.chrome,W*.2,1.47,fz+.08,g);
+ box(W*.5,.22,.05,M2.dark,-W*.08,.55,D*.4+.005,g);box(.3,.02,.03,M2.chrome,-W*.08,.55,D*.4+.04,g);
+ pendant(g,W/2-.2,1.55,fz+.12,-.4,'CU · OP20 FRAISAGE');stack(g,W/2-.15,2.02,-D*.4);afm(g,0,D*.4+.27,Math.min(W*.85,1.8),.5)}
+// Tableau de bord de production (MES CIMAG) sur pied, entre le tour TCN-310 et le CU C250, face à l'allée
+const DASH_TEX=()=>cvTex(1024,512,(c,w,h)=>{c.fillStyle='#0f1724';c.fillRect(0,0,w,h);c.fillStyle='#ffcc00';c.fillRect(0,0,w,52);c.fillStyle='#111';c.font='bold 32px "Barlow Condensed",sans-serif';c.fillText('TABLEAU DE BORD ATELIER · MES CIMAG',20,37);c.font='bold 22px sans-serif';c.fillText('10:53',w-90,36);
+  [['Postes occupés','6 / 8','#4ea1ff'],['Taux qualité','97,4 %','#4cc38a'],['TRS global','78 %','#ffb020'],['OF en cours','12','#ffffff']].forEach(([t,v,col],i)=>{const x=20+i*250;c.fillStyle='#1b2638';c.fillRect(x,68,234,98);c.fillStyle='#9fb0c8';c.font='18px sans-serif';c.fillText(t,x+14,96);c.fillStyle=col;c.font='bold 44px sans-serif';c.fillText(v,x+14,150)});
+  const P=[['Scie',1,82,99],['Impr. 3D',1,91,100],['Presse',0,0,0],['CU C250',1,74,96],['Tour TCN310',1,69,95],['Assemblage 1',1,85,98],['Assemblage 2',0,0,0],['Contrôle',1,88,100]];
+  P.forEach(([n,o,t,q],i)=>{const x=20+(i%4)*250,y=184+Math.floor(i/4)*160;c.fillStyle='#1b2638';c.fillRect(x,y,234,144);c.fillStyle=o?'#4cc38a':'#5b6578';c.fillRect(x,y,8,144);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText(n,x+20,y+32);
+   c.font='bold 15px sans-serif';c.fillStyle=o?'#4cc38a':'#8a94a6';c.fillText(o?'● OCCUPÉ':'○ LIBRE',x+20,y+56);
+   if(o){[['TRS',t,'#ffb020'],['Qualité',q,'#4cc38a']].forEach(([l,v,col],k)=>{const yy=y+78+k*32;c.fillStyle='#9fb0c8';c.font='15px sans-serif';c.fillText(l,x+20,yy+12);c.fillStyle='#2a3850';c.fillRect(x+90,yy,100,14);c.fillStyle=col;c.fillRect(x+90,yy,v,14);c.fillStyle='#fff';c.font='bold 14px sans-serif';c.fillText(v+'%',x+196,yy+12)})}})});
+{const g=grp(88,478,Math.PI/2,false),dw=.85,dh=.425;cyl(.25,.28,.04,M_.dark,0,.02,0,g,20);box(.06,1.55,.06,M_.leg,0,.8,-.02,g);
+ box(dw+.04,dh+.04,.04,mat(0x111214,.5,.2),0,1.75,0,g);plane(dw,dh,emis(DASH_TEX(),.75),0,1.75,.021,g,0)}
+// allées de l'entrepôt : tableaux blancs et écrans numériques fixés sur les racks
+function rackBoard(px,py,r){const g=grp(px,py,r,false);rbox(1.2,.8,.03,mat(0xb9bcc0,.4,.6),0,1.45,0,g,.01);plane(1.16,.76,mat(0xfbfbfa,.3),0,1.45,.017,g,0);
+ [['Réception J',0x1f63c6],['Inventaire',0x12a972],['Écarts stock',0xe5484d]].forEach(([t,c],k)=>{box(.3,.04,.004,mat(c,.5),-.38+k*.38,1.75,.02,g,false);for(let l=0;l<4;l++)box(.26-(l%2)*.06,.012,.003,mat(0x9aa0a6,.6),-.38+k*.38,1.65-l*.07,.02,g,false)});box(.5,.02,.05,mat(0xb9bcc0,.4,.6),0,1.04,.03,g)}
+function rackScreen(px,py,r,t){const g=grp(px,py,r,false);box(.7,.42,.035,M_.black,0,1.6,0,g);box(.1,.1,.03,M_.dark,0,1.6,-.03,g);plane(.66,.38,emis(screenTex(t),.7),0,1.6,.019,g,0)}
+// poteaux de protection jaune/noir aux extrémités des racks
+{const Y=mat(0xf2c200,.45),K=mat(0x1a1b1e,.5);[[709,58],[709,102],[709,163],[709,212],[709,263],[709,312]].forEach(([x,y])=>{const g=grp(x,y,0,false);cyl(.1,.1,.02,K,0,.01,0,g,16);for(let i=0;i<5;i++)cyl(.075,.075,.2,i%2?K:Y,0,.12+i*.2,0,g,16)})}
+// sur les côtés (montants d'extrémité) des racks, face à l'allée principale
+rackScreen(711,80,-Math.PI/2,'Picking · Allée 1');rackBoard(711,187,-Math.PI/2);rackScreen(711,287,-Math.PI/2,'Stocks · Expéditions');
+// Imprimante 3D Prusa CORE One : exosquelette acier noir, porte et flancs transparents, pièces imprimées orange, écran en façade
+const PR={black:mat(0x1d1e21,.55,.35),orange:mat(0xfa6831,.45,.05),glass:new THREE.MeshPhysicalMaterial({color:0xeaf2f6,roughness:.04,transparent:true,opacity:.18,clearcoat:1,depthWrite:false}),
+ sheet:mat(0x2a2a2a,.35,.6),lcd:emis(cvTex(128,64,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);g.fillStyle='#fa6831';g.fillRect(0,0,w,12);g.fillStyle='#eee';g.font='bold 12px sans-serif';g.fillText('Impression 64 %',6,32);g.fillStyle='#fa6831';g.fillRect(6,42,74,7);g.fillStyle='#444';g.fillRect(80,42,40,7)}),.8)};
+function prusa(g,y0){const W=.415,D=.444,H=.555,c=new THREE.Group();c.position.y=y0;g.add(c);
+ box(W,.09,D,PR.black,0,.045,0,c);box(W,.03,D,PR.black,0,H-.015,0,c);box(W,H,.015,PR.black,0,H/2,-D/2+.008,c);
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(.028,H,.028,PR.black,a*(W/2-.014),H/2,b*(D/2-.014),c));
+ [-1,1].forEach(a=>box(.006,H-.12,D-.05,PR.glass,a*(W/2-.003),H/2+.03,0,c,false));box(W-.05,H-.12,.006,PR.glass,0,H/2+.03,D/2-.003,c,false);box(W-.05,.006,D-.05,PR.glass,0,H-.002,0,c,false);
+ box(.02,.14,.025,PR.orange,W/2-.04,H*.55,D/2+.012,c);[.15,.42].forEach(h=>box(.03,.04,.02,PR.orange,-W/2+.02,h,D/2+.008,c));
+ box(.26,.012,.24,PR.sheet,0,.17,0,c);box(.07,.05,.05,mat(0x7a8a99,.5),0.02,.2,.03,c);box(.06,.04,.05,mat(0x3a7bd5,.5),-.06,.195,-.04,c);
+ box(W-.06,.02,.02,M2.chrome,0,.44,0,c);box(.02,.02,D-.08,M2.chrome,-.04,.44,0,c);box(.075,.09,.075,PR.orange,-.04,.4,.02,c);box(.05,.05,.006,PR.black,-.04,.405,.06,c);
+ plane(.09,.045,PR.lcd,-W/2+.09,.045,D/2+.001,c);cyl(.015,.015,.02,PR.orange,-W/2+.17,.045,D/2+.008,c,16).rotation.x=Math.PI/2;
+ const sp=cyl(.1,.1,.065,mat(0x2e7d32,.6),W/2+.06,.36,0,c,24);sp.rotation.z=Math.PI/2;cyl(.035,.035,.07,PR.black,W/2+.06,.36,0,c,12).rotation.z=Math.PI/2;box(.02,.08,.03,PR.black,W/2+.02,.3,0,c)}
+// Stockeur vertical Kardex : colonne gris clair, ouverture de service à hauteur de travail, plateau sorti avec bacs, console tactile
+function kardex(g,W,D,H){const P=M_.stockeur,T=mat(0x3b3f45,.5,.3);const TL=mat(0x2f86a8,.45,.2);[-1,1].forEach(a=>box(.12,H-.1,D+.02,TL,a*(W/2-.05),H/2,0,g));
+ box(W,.12,D,T,0,.06,0,g);rbox(W,H-.24,D,P,0,.12+(H-.24)/2,0,g,.03);box(W+.01,.12,D+.01,T,0,H-.06,0,g);
+ for(let i=1;i<4;i++)box(.01,H-1.9,.005,T,-W/2+i*W/4,1.75+(H-1.9)/2-.1,D/2+.003,g,false);
+ const oy=1.0,ow=W*.76,oh=.5;box(ow,oh,.06,mat(0x15171a,.8),0,oy+oh/2,D/2-.02,g);
+ [-1,1].forEach(s=>box(.05,oh+.12,.09,T,s*(ow/2+.03),oy+oh/2,D/2,g));box(ow+.12,.06,.09,T,0,oy+oh+.06,D/2,g);
+ box(ow+.2,.045,.3,T,0,oy-.02,D/2+.13,g);box(ow*.95,.04,.55,mat(0xa8b0b8,.35,.8),0,oy+.03,D/2+.05,g);
+ const bc=[0x2c5faa,0x2c5faa,0x8a9099,0xd94a2b,0x2c5faa,0x8a9099];for(let i=0;i<6;i++){tub(g,ow*.95/6-.03,.14,.24,mat(bc[i],.6),-ow*.95/2+(i+.5)*ow*.95/6,oy+.12,D/2+.12);tub(g,ow*.95/6-.03,.1,.18,mat(bc[(i+2)%6],.6),-ow*.95/2+(i+.5)*ow*.95/6,oy+.1,D/2-.12)}
+ box(ow,.02,.02,M2.led,0,oy+oh-.02,D/2+.015,g,false);
+ const cs=new THREE.Group();cs.position.set(ow/2+.3,1.42,D/2+.06);cs.rotation.x=-.25;g.add(cs);rbox(.34,.26,.05,T,0,0,0,cs,.015);
+ plane(.29,.2,emis(cvTex(192,128,(c,w,h)=>{c.fillStyle='#f4f6f8';c.fillRect(0,0,w,h);c.fillStyle='#2c5faa';c.fillRect(0,0,w,22);c.fillStyle='#fff';c.font='bold 13px sans-serif';c.fillText('Prélèvement',8,15);c.fillStyle='#222';c.font='bold 26px sans-serif';c.fillText('Plateau 14',8,58);c.font='14px sans-serif';c.fillText('Réf. QL-2207 · Qté 12',8,84);c.fillStyle='#2e7d32';c.fillRect(8,96,80,24);c.fillStyle='#fff';c.fillText('Valider',20,113)}),.7),0,0,.026,cs);
+ cyl(.03,.03,.03,M2.red,-ow/2-.3,1.42,D/2+.02,g,16).rotation.x=Math.PI/2;box(.1,.1,.02,mat(0xffcc00,.5),-ow/2-.3,1.42,D/2+.005,g)
+ // tableau de bord atelier en partie haute
+ const dw=Math.min(1.7,W*.84),dh=dw*.5,dy=H-.2-dh/2-.08;box(dw+.06,dh+.06,.05,mat(0x111214,.5,.2),0,dy,D/2+.02,g);plane(dw,dh,emis(DASH_TEX(),.75),0,dy,D/2+.046,g)}
+
+function giss(px,py,r){const g=grp(px,py,r);g.scale.setScalar(.75);rbox(.62,.85,.46,mat(0x18191b,.5,.3),0,.52,0,g,.03);for(let i=0;i<6;i++)box(.04,.1,.4,mat(0xf26b1d,.45,.2),.315,.2+i*.12,0,g);box(.66,.04,.5,mat(0x111,.7),0,.96,0,g);box(.03,.03,.5,mat(0xf26b1d,.4),.34,.9,0,g);
+ plane(.3,.2,emis(cvTex(192,128,(c,w,h)=>{c.fillStyle='#18191b';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='800 54px "Barlow Condensed",sans-serif';c.fillText('GISS',96,56);c.font='600 30px "Barlow Condensed",sans-serif';c.fillText('OUTILLAGE',96,100)}),.1),0,.6,-.231,g,Math.PI);
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>cyl(.035,.035,.03,M_.black,a*.26,.05,b*.18,g,10).rotation.x=Math.PI/2)}
+// dessertes d'outillage orange : une par poste, au bout de l'établi, tiroirs tournés vers l'allée centrale (est)
+giss(222,68,-Math.PI/2);[[155,182],[205,377],[205,510]].forEach(([x,y])=>giss(x+17,y,-Math.PI/2));
+// Préparation des bruts : scie + poste
+{const[g,w,d]=rect(30,55,125,100);const G=mat(0x9a9ea3,.5,.3);
+ const S=new THREE.Group();S.position.set(w/2-.4,0,0);S.rotation.y=Math.PI/2;g.add(S);
+ // scie à ruban/disque JET MEMAC : socle armoire gris, tête et carter bleus, tournée vers les rouleaux
+ const SB=mat(0x8d9196,.55,.25);box(.6,.82,.55,SB,0,.45,0,S);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(.06,.06,.06,M_.dark,a*.27,.03,b*.245,S));
+ box(.3,.42,.01,mat(0x7a7e83,.5,.2),0,.5,.28,S);box(.66,.12,.6,G,0,.92,0,S);
+ const t=cyl(.24,.26,.06,G,0,1.01,0,S,32);box(.55,.08,.22,G,.05,1.08,.05,S);box(.12,.1,.3,M_.scie,-.05,1.16,.1,S);plane(.18,.05,emis(cvTex(128,36,(c,w,h)=>{c.fillStyle='#1f5aa8';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText('JET',8,26);c.font='bold 14px sans-serif';c.fillText('MEMAC',56,25)}),.15),0,.78,.278,S);
+ const h=new THREE.Group();h.position.set(0,1.3,-.08);h.rotation.z=.35;S.add(h);
+ box(.42,.16,.2,M_.scie,0,0,0,h);const gd=cyl(.2,.2,.07,M_.scie,.05,.02,.12,h,32);gd.rotation.x=Math.PI/2;
+ const mo=cyl(.11,.11,.3,M_.scie,-.32,-.02,-.02,h,20);mo.rotation.z=Math.PI/2;
+ cyl(.015,.015,.4,M_.steel,.0,.3,0,h,8);box(.05,.14,.05,M_.dark,0,.55,0,h);
+ const hw=cyl(.1,.1,.02,M_.dark,.25,1.0,.34,S,20);hw.rotation.x=Math.PI/2;
+ // amenage à rouleaux à gauche de la scie, dans l'axe de coupe
+ box(w-.75,.04,.18,M_.steel,-.4,.92,0,g);for(let i=0;i<5;i++){const r=cyl(.025,.025,.2,M_.steel,-.1-i*.25,.95,0,g,10);r.rotation.x=Math.PI/2}
+ [.05,-.85].forEach(a=>box(.05,.9,.05,M_.steel,a,.45,0,g));box(w-.7,.03,.03,mat(0xc0c4c8,.3,.8),-.45,.99,0,g);
+ box(.25,1.1,.6,M_.dark,-w/2-.2,.55,0,g);afm(g,w/2-.4+.52,0,.42,.9);}
+poste(135,55,205,82);chair(180,100,Math.PI);
+// Impression 3D
+// établi gris type poste de prod (sans potence) : 4 Prusa CORE One, 2 piles de 2, façades vers l'allée
+{const g=desk(40,158,82,232,0,mat(0x8f9398,.6,.1),undefined,false);[-.42,.42].forEach(z=>{const st=new THREE.Group();st.position.set(0,0,z);st.rotation.y=Math.PI/2;g.add(st);prusa(st,.763);prusa(st,.763+.57)});[[0xf26b1d,.12,-.12],[0x1f63c6,.12,.1],[0x12a972,-.15,0],[0xeeeeee,.3,.02]].forEach(([c,x,z])=>spool(g,x,z,c));afm(g,M(42)/2+.4,0,.7,1.4)}
+poste(98,168,155,196,1,{spools:[0xf26b1d]});chair(120,218,Math.PI);
+// Production
+poste(37,285,117,330,-1,{noPlan:true});chair(75,350,Math.PI);
+// Presse à crémaillère (presse à levier d'établi) : bâti en C bleu, crémaillère acier, levier chromé, enclume à rainures en croix
+{const g=grp(97,312,Math.PI/2),P=M_.presse,St=mat(0x8d9399,.35,.85),Cr=mat(0xe2e6ea,.12,1),Bk=mat(0x1a1a1a,.6,.2);
+ const y0=.763,b=new THREE.Group();b.position.y=y0;g.add(b);
+ box(.2,.05,.46,P,0,.025,0,b);box(.06,.05,.12,Bk,0,.026,.17,b,false);
+ rbox(.11,.44,.13,P,0,.27,-.15,b,.02);rbox(.11,.12,.3,P,0,.44,-.04,b,.05);
+ rbox(.12,.14,.13,P,0,.41,.13,b,.015);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([u,v])=>{const k=cyl(.012,.012,.02,Bk,.065,.41+u*.045,.13+v*.04,b,6);k.rotation.z=Math.PI/2});
+ box(.045,.52,.045,St,0,.42,.13,b);for(let i=0;i<10;i++)box(.012,.01,.03,St,-.027,.2+i*.025,.13,b,false);
+ const ax=cyl(.025,.025,.2,Cr,.02,.41,.13,b,16);ax.rotation.z=Math.PI/2;const hb=cyl(.04,.04,.04,St,-.075,.41,.13,b,16);hb.rotation.z=Math.PI/2;
+ const lv=new THREE.Group();lv.position.set(.12,.41,.13);lv.rotation.set(0,0,.55);b.add(lv);cyl(.012,.012,.32,Cr,0,.16,0,lv,12);cyl(.02,.02,.08,Bk,0,.34,0,lv,12);
+ const an=cyl(.085,.085,.03,Bk,0,.065,.13,b,24);box(.17,.006,.025,mat(0x333,.5),0,.081,.13,b,false);box(.025,.006,.17,mat(0x333,.5),0,.081,.13,b,false)}
+poste(125,355,205,400);chair(183,422,Math.PI);
+{const g=grp(74,414,Math.PI/2);mill(g,M(445-383),M(108-40))}
+{const g=grp(130,458,.5);box(.35,.95,.25,M_.yellow,0,.48,0,g)} // pupitre
+poste(125,488,205,533);chair(178,555,Math.PI);
+{const g=grp(71,563,Math.PI/2);lathe(g,M(595-488),M(105-37))}
+person(432,165,Math.PI,M_.hv,'Opérateur 3');person(138,428,-Math.PI/2,M_.hv,'Opérateur 2');person(133,572,-Math.PI/2,M_.hv,'Opérateur 1');
+// Assemblage
+// Postes d'assemblage ergonomiques : piètement C alu, plan gris clair, panneau perforé, 2 étagères inclinées de bacs bleus, rampe électrique, éclairage
+// sous-ensemble mécanique (palier + arbre + engrenage sur platine alu) ; full=false : montage en cours
+function loco(p,x,y,z,ry,full){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);const AL=mat(0xc3c8cd,.3,.8),ST=mat(0x8a9096,.25,.9),DK=mat(0x2b2e33,.4,.6),BR=mat(0xb8873a,.35,.8);
+ rbox(.32,.018,.16,AL,0,.009,0,g,.004);for(const a of[-1,1])for(const b of[-1,1])cyl(.007,.007,.006,DK,a*.14,.021,b*.06,g,10);
+ // deux paliers usinés
+ [-.09,.06].forEach(px=>{rbox(.04,.07,.09,AL,px,.053,0,g,.006);const br=cyl(.026,.026,.044,ST,px,.075,0,g,24);br.rotation.z=Math.PI/2;cyl(.009,.009,.046,DK,px,.075,0,g,12).rotation.z=Math.PI/2;
+  [-1,1].forEach(b=>cyl(.006,.006,.01,DK,px,.093,b*.03,g,10))});
+ if(full){const sh=cyl(.009,.009,.3,ST,0,.075,0,g,14);sh.rotation.z=Math.PI/2;
+  const gr=cyl(.045,.045,.018,BR,.13,.075,0,g,28);gr.rotation.z=Math.PI/2;for(let i=0;i<20;i++){const a=i/20*Math.PI*2;box(.018,.008,.008,BR,.13,.075+Math.cos(a)*.048,Math.sin(a)*.048,g,false).rotation.x=a}
+  cyl(.014,.014,.02,DK,-.155,.075,0,g,6).rotation.z=Math.PI/2}
+ return g}
+// plan technique (A3) et gamme d'assemblage (A4) imprimés pour les établis d'assemblage
+function planTex(k){return cvTex(840,594,(c,w,h)=>{c.fillStyle='#fbfbf7';c.fillRect(0,0,w,h);c.strokeStyle='#1d2433';c.lineWidth=3;c.strokeRect(14,14,w-28,h-28);
+ c.lineWidth=2.2;const R=(x,y,a,b)=>c.strokeRect(x,y,a,b),C=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.stroke()};
+ // vue de face
+ R(70,90,260,150);C(130,165,26);C(270,165,26);c.setLineDash([10,5,2,5]);c.strokeStyle='#c0392b';c.lineWidth=1.2;c.beginPath();c.moveTo(60,165);c.lineTo(340,165);c.moveTo(130,80);c.lineTo(130,250);c.moveTo(270,80);c.lineTo(270,250);c.stroke();c.setLineDash([]);c.strokeStyle='#1d2433';c.lineWidth=2.2;
+ // vue de dessus
+ R(70,300,260,90);[[130,345],[270,345]].forEach(([x,y])=>{c.setLineDash([6,4]);c.beginPath();c.moveTo(x-26,300);c.lineTo(x-26,390);c.moveTo(x+26,300);c.lineTo(x+26,390);c.stroke();c.setLineDash([])});
+ // vue de droite
+ R(400,90,90,150);C(445,120,8);C(445,210,8);
+ // perspective
+ c.beginPath();c.moveTo(560,250);c.lineTo(700,200);c.lineTo(780,240);c.lineTo(640,290);c.closePath();c.stroke();c.beginPath();c.moveTo(560,250);c.lineTo(560,320);c.lineTo(640,360);c.lineTo(780,310);c.lineTo(780,240);c.moveTo(640,290);c.lineTo(640,360);c.stroke();
+ c.beginPath();c.ellipse(640,245,20,10,-.3,0,7);c.stroke();c.beginPath();c.ellipse(710,222,20,10,-.3,0,7);c.stroke();
+ // cotes
+ c.fillStyle='#1d2433';c.font='16px Arial';c.lineWidth=1;const dim=(x1,y1,x2,y2,t,tx,ty)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.fillText(t,tx,ty)};
+ dim(70,62,330,62,'120 ±0,1',170,56);dim(42,90,42,240,'70',14,170);dim(130,270,270,270,'65 H7',178,265);c.fillText('Ø24 H7',150,128);c.fillText('2× Ø8',455,112);c.fillText('Ra 1,6',250,290);
+ // cartouche
+ c.lineWidth=2;R(w-330,h-150,316,136);[h-116,h-82,h-48].forEach(y=>{c.beginPath();c.moveTo(w-330,y);c.lineTo(w-14,y);c.stroke()});c.beginPath();c.moveTo(w-180,h-116);c.lineTo(w-180,h-14);c.stroke();
+ c.font='bold 20px Arial';c.fillText(k?'SUPPORT DE PALIER':'ARBRE + PIGNON',w-320,h-124);c.font='15px Arial';c.fillText('IUT Évry · QLIO',w-320,h-92);c.fillText('Éch. 1:2',w-172,h-92);c.fillText('Mat. : AW 2017',w-320,h-58);c.fillText('Plan n° ASS'+(k+1)+'-0'+(3+k),w-172,h-58);c.fillText('Dessiné : BUT 1',w-320,h-24);c.fillText('Format A3',w-172,h-24)})}
+function gammeTex(k){return cvTex(420,594,(c,w,h)=>{c.fillStyle='#fdfdfb';c.fillRect(0,0,w,h);c.fillStyle='#1f63c6';c.fillRect(0,0,w,64);c.fillStyle='#ffcc00';c.fillRect(0,64,w,6);
+ c.fillStyle='#fff';c.font='bold 26px Arial';c.fillText("GAMME D'ASSEMBLAGE",16,30);c.font='15px Arial';c.fillText('Poste ASS'+(k+1)+' · '+(k?'Support de palier':'Arbre + pignon')+' · Ind. B',16,54);
+ const ops=k?[['10','Poser la platine sur le gabarit','Gabarit G2','1,0'],['20','Monter les 2 paliers','Clé 6 pans 5','1,5'],['30','Serrer à 8 N·m','Clé dynamo.','0,8'],['40','Insérer l’arbre graissé','Graisse','0,7'],['50','Contrôle jeu axial','Comparateur','1,2'],['60','Déclarer dans le MES','Douchette','0,3']]
+  :[['10','Contrôler les composants','Bon de kit','0,5'],['20','Emmancher le roulement','Presse 1 t','1,2'],['30','Monter le pignon + clavette','Maillet','0,9'],['40','Poser le circlip','Pince circlip','0,6'],['50','Vérifier la rotation','Visuel','0,4'],['60','Déclarer dans le MES','Douchette','0,3']];
+ const y0=88;c.fillStyle='#e8eef8';c.fillRect(10,y0,w-20,30);c.fillStyle='#14213d';c.font='bold 14px Arial';c.fillText('Op.',16,y0+20);c.fillText('Description',60,y0+20);c.fillText('Outillage',246,y0+20);c.fillText('min',372,y0+20);
+ ops.forEach((o,i)=>{const y=y0+30+i*66;c.strokeStyle='#c9d1dd';c.lineWidth=1;c.strokeRect(10,y,w-20,66);c.fillStyle='#1f63c6';c.font='bold 18px Arial';c.fillText(o[0],16,y+38);
+  c.fillStyle='#14213d';c.font='14px Arial';const words=o[1].split(' ');let line='',ly=y+26;words.forEach(wd=>{if(c.measureText(line+wd).width>170){c.fillText(line,60,ly);line='';ly+=18}line+=wd+' '});c.fillText(line,60,ly);
+  c.fillStyle='#5b6472';c.fillText(o[2],246,y+38);c.fillStyle='#14213d';c.fillText(o[3],372,y+38);
+  c.strokeStyle='#9aa3ad';c.strokeRect(232,y+48,12,12)});
+ const yb=y0+30+6*66+14;c.fillStyle='#fdecea';c.fillRect(10,yb,w-20,54);c.fillStyle='#c0392b';c.font='bold 15px Arial';c.fillText('⚠ Point clé qualité',18,yb+22);c.fillStyle='#14213d';c.font='13px Arial';c.fillText(k?'Couple de serrage tracé au feutre':'Roulement en butée, sans jeu',18,yb+42)})}
+function locoParts(p,x,y,z){const ST=mat(0x8a9096,.25,.9),DK=mat(0x2b2e33,.4,.6),BR=mat(0xb8873a,.35,.8);
+ const sh=cyl(.009,.009,.3,ST,x,y+.009,z,p,14);sh.rotation.z=Math.PI/2;cyl(.045,.045,.018,BR,x+.22,y+.009,z+.06,p,28);
+ for(let i=0;i<4;i++){cyl(.01,.01,.008,DK,x-.15+i*.03,y+.004,z+.08,p,6);cyl(.004,.004,.03,ST,x-.15+i*.03,y+.004,z+.12,p,8).rotation.z=Math.PI/2}
+ const tr=new THREE.Mesh(new THREE.TorusGeometry(.024,.006,8,20),ST);tr.rotation.x=Math.PI/2;tr.position.set(x+.1,y+.006,z-.06);p.add(tr)}
+[[70,673,152,716],[162,673,240,716]].forEach((r,ri)=>{const[g,w,d]=rect(...r);const AL=mat(0xc9ccd0,.35,.6),AN=mat(0x3a3d42,.5,.3),TOP=mat(0xe3e5e7,.6),PF=mat(0xe9ebed,.55,.2),bl=mat(0x1f63c6,.5),B=d/2-.06;
+ rbox(w,.035,d*.82,TOP,0,.9,-.05,g,.012);box(w,.02,.02,AN,0,.89,-.05-d*.41,g);
+ [-1,1].forEach(a=>{const x=a*(w/2-.15);box(.09,.86,.07,AL,x,.45,-.05,g);box(.08,.04,d*.8,AN,x,.02,-.05,g);box(.06,.04,d*.7,AL,x,.86,-.05,g);
+  box(.05,1.25,.05,AN,a*(w/2-.03),1.5,B,g);box(.05,.05,.5,AN,a*(w/2-.03),2.1,B-.23,g)});
+ box(w*.94,.012,.012,AN,0,.4,-.05,g);box(.42,.16,.5,AN,w/2-.45,.78,-.1,g);box(.4,.12,.01,mat(0x23262a,.4,.2),w/2-.45,.78,-.355,g);
+ box(w-.06,.62,.015,PF,0,1.26,B,g);for(let a=0;a<18;a++)for(let b=0;b<6;b++)box(.008,.008,.002,AN,-w/2+.1+a*(w-.2)/17,1.0+b*.1,B-.009,g,false);
+ for(let k=0;k<5;k++){box(.008,.1,.008,AN,-.35+k*.05,1.08,B-.03,g);box(.025,.025,.04,mat(0xd32f2f,.5),-.35+k*.05,1.02,B-.03,g)}
+ for(let k=0;k<6;k++)box(.006,.16,.006,mat(0xd8dde2,.3,.8),.15+k*.04,1.07,B-.03,g);
+ [1.42,1.68].forEach(y=>{const sh=new THREE.Group();sh.position.set(0,y,B-.17);sh.rotation.x=-.18;g.add(sh);box(w-.08,.012,.32,PF,0,0,0,sh);box(w-.08,.04,.012,PF,0,.02,-.16,sh);
+  const n=Math.floor((w-.12)/.11);for(let i=0;i<n;i++){const x=-(n-1)*.055+i*.11;bin(sh,.1,.08,.26,bl,x,.046,.01)}});
+ box(w-.08,.08,.06,PF,0,1.93,B-.05,g);for(let k=0;k<4;k++)box(.05,.035,.005,AN,-.4+k*.27,1.93,B-.082,g,false);
+ box(w-.04,.05,.05,AN,0,2.12,B-.45,g);box(w*.8,.03,.12,AL,0,2.08,B-.45,g);box(w*.78,.005,.1,mat(0xffffff,.3,0,{emissive:0xffffff,emissiveIntensity:.8}),0,2.064,B-.45,g,false);
+ box(.4,.27,.025,M_.black,-w/2+.35,1.25,B-.3,g);plane(.37,.23,emis(screenTex('OF MES')),-w/2+.35,1.25,B-.315,g,Math.PI);box(.025,.2,.025,AN,-w/2+.35,1.0,B-.3,g);
+ loco(g,-.05,.9175,-.2,.25,ri===0);loco(g,.55,.9175,.0,-.15,true);locoParts(g,-.6,.9175,-.15);
+ {const pl=new THREE.Mesh(new THREE.PlaneGeometry(.42,.297),new THREE.MeshStandardMaterial({map:planTex(ri),roughness:.85}));pl.rotation.set(-Math.PI/2,0,Math.PI+.08);pl.position.set(.5,.9192,-.31);pl.scale.setScalar(.88);pl.receiveShadow=true;g.add(pl);
+  const le=new THREE.Group();le.position.set(-.25,.9175,.1);le.rotation.y=Math.PI+.1;g.add(le);box(.25,.012,.16,mat(0x2b2d31,.5,.2),0,.006,0,le);
+  const st=new THREE.Group();st.position.set(0,.012,.06);st.rotation.x=-1.05;le.add(st);box(.24,.33,.008,mat(0x2b2d31,.5,.2),0,.165,0,st);box(.24,.025,.02,mat(0x2b2d31,.5,.2),0,.012,.012,st);
+  const gm=new THREE.Mesh(new THREE.PlaneGeometry(.21,.297),new THREE.MeshStandardMaterial({map:gammeTex(ri),roughness:.85}));gm.position.set(0,.175,.0045);st.add(gm)}
+  // tablette DIOTA (réalité augmentée) sur support articulé
+  {const tb=new THREE.Group();tb.position.set(.15,.9175,.22);tb.rotation.y=Math.PI-.25;g.add(tb);const K=mat(0x1a1b1e,.45,.2);box(.1,.012,.1,K,0,.006,0,tb);cyl(.012,.012,.2,mat(0xc9ccd0,.3,.7),0,.11,0,tb,10);
+   const h=new THREE.Group();h.position.set(0,.22,0);h.rotation.x=-.35;tb.add(h);rbox(.3,.21,.012,K,0,0,0,h,.01);
+   const dt=screenTex('GAMME RA');const sc=new THREE.Mesh(new THREE.PlaneGeometry(.28,.19),emis(dt,.8));sc.position.z=.0065;h.add(sc)}
+ afm(g,0,-d/2-.4,Math.min(w-.1,1.6),.7)});
+// Contrôle
+{const g0=desk(258,62,302,110,0,mat(0x8f9398,.6,.1),undefined,false);const m=new THREE.Group();m.scale.setScalar(.72);m.position.set(0,.763-.75*.72,-.02);g0.add(m);afm(g0,0,M(48)/2+.4,.9,.6);
+ // Machine à mesurer 3D à palpeur portatif : socle gris, plateau percé, potence + tête caméra, écran tactile incliné
+ const L=mat(0xc4c7ca,.35,.3),D=mat(0x3a3d41,.5,.3),y0=.75;
+ box(.82,.05,.62,L,0,y0+.025,.02,m);box(.56,.012,.42,mat(0x9ea3a8,.4,.6),.1,y0+.056,.06,m);
+ for(let a=0;a<7;a++)for(let b=0;b<5;b++)cyl(.006,.006,.002,D,-.14+a*.08,y0+.063,-.1+b*.08,m,6);
+ box(.2,.42,.14,L,-.24,y0+.26,-.2,m);const col=box(.14,.5,.12,L,-.24,y0+.66,-.24,m);col.rotation.x=.18;
+ const hd=box(.18,.16,.36,L,-.2,y0+.94,-.08,m);hd.rotation.x=-.35;box(.13,.08,.02,D,-.2,y0+.86,.09,m);
+ const sc=new THREE.Group();sc.position.set(-.26,y0+.3,.12);sc.rotation.x=-.3;m.add(sc);box(.3,.26,.04,D,0,0,0,sc);
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(.27,.21),new THREE.MeshStandardMaterial({map:screenTex('Mesure 3D'),emissive:0xffffff,emissiveMap:screenTex('Mesure 3D'),emissiveIntensity:.5}));pl.position.z=.021;sc.add(pl);
+ box(.12,.06,.1,L,.12,y0+.09,.06,m);box(.03,.07,.04,mat(0xd8dde2,.3,.8),.12,y0+.155,.06,m);
+ const pr=new THREE.Group();pr.position.set(.22,y0+.3,.12);pr.rotation.z=.5;m.add(pr);box(.22,.05,.06,D,0,0,0,pr);box(.04,.12,.04,D,.06,-.07,0,pr);cyl(.004,.004,.08,mat(0xd8dde2,.3,.8),-.06,-.06,0,pr,6);
+ [-.07,0,.07].forEach(a=>cyl(.015,.015,.01,mat(0x8a7cff,.3,.2,{emissive:0x5a4cff,emissiveIntensity:.8}),a,.026,0,pr,10));}
+// écrans tournés vers les assis-debout (côté allée)
+poste(303,62,347,110,1,{noDeco:true});poste(347,62,391,110,-1,{noDeco:true});
+chair(325,124,Math.PI);chair(280,124,Math.PI);
+chair(370,124,Math.PI);
+// Métrologie : marbre granit + trusquin digital, cales étalons, pied à coulisse, micromètre, comparateur sur support
+{const y=.763,ST=mat(0xd8dde2,.25,.9),GR=mat(0x2a2c30,.85,.05),g=grp(369,86,0,false);
+ box(.4,.1,.32,GR,.28,y+.05,-.22,g);box(.4,.004,.32,mat(0x1c1d20,.35,.1),.28,y+.102,-.22,g);
+ box(.08,.03,.08,ST,.2,y+.12,-.24,g);box(.025,.36,.025,ST,.2,y+.32,-.26,g);box(.05,.04,.05,mat(0xf2c200,.45),.2,y+.26,-.24,g);box(.06,.012,.012,ST,.2,y+.26,-.2,g);
+ box(.04,.04,.06,mat(0x9ea3a8,.4,.7),.36,y+.122,-.18,g);
+ box(.17,.03,.1,mat(0x3a2a1c,.6),-.36,y+.015,.2,g);for(let i=0;i<6;i++)box(.012,.008,.03,ST,-.43+i*.025,y+.034,.2,g)}
+{const y=.763,ST=mat(0xd8dde2,.25,.9),g=grp(325,86,0,false);
+ const pc=box(.25,.006,.022,ST,-.33,y+.004,.24,g);pc.rotation.y=.2;box(.012,.006,.06,ST,-.44,y+.004,.25,g);box(.05,.012,.03,mat(0x222,.6),-.3,y+.009,.235,g);
+ const mi=new THREE.Group();mi.position.set(.33,y+.01,.24);mi.rotation.y=-.3;g.add(mi);
+ box(.06,.02,.012,mat(0x1f63c6,.5),0,.01,0,mi);cyl(.012,.012,.08,ST,.06,.012,0,mi,10).rotation.z=Math.PI/2;
+ box(.08,.02,.08,mat(0x2a2c30,.6),.36,y+.01,-.0,g);cyl(.008,.008,.18,ST,.36,y+.1,0,g,8);cyl(.025,.025,.012,ST,.36,y+.17,.03,g,16).rotation.x=Math.PI/2}
+{const g=grp(325,72,0,false);tub(g,.22,.12,.18,mat(0x1f63c6,.5),-.12,.82,0);tub(g,.22,.12,.18,mat(0xd32f2f,.5),.12,.82,0)}
+// Magasin : stockeur vertical + comptoir
+{const[g,w,d]=rect(393,58,483,126);kardex(g,w,d,2.95)}
+desk(483,62,527,140,1,M_.tableVerte,undefined,true,['Réception · MES']);
+// Poste de réception : affichages sur le flanc bleu du Kardex + matériel sur le bureau
+{const g=grp(483.6,92,Math.PI/2,false),z=.004;
+ const proc=cvTex(900,700,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#1f63c6';c.fillRect(0,0,w,110);c.fillStyle='#ffcc00';c.fillRect(0,110,w,10);
+  c.fillStyle='#fff';c.font='bold 62px Barlow Condensed, Arial Narrow, sans-serif';c.fillText('POSTE RÉCEPTION',30,78);
+  const st=[['1','Contrôle du bon de livraison','Quantités, références, état des colis'],['2','Contrôle qualité à réception','Échantillonnage, non-conformités → zone prison'],['3','Saisie de l’entrée dans le MES','Scan du code-barres, lot, date'],['4','Étiquetage','Étiquette Zebra sur chaque bac'],['5','Rangement Kardex','Le plateau se présente automatiquement']];
+  st.forEach(([n,t,d],i)=>{const y=160+i*104;c.fillStyle='#1f63c6';c.beginPath();c.arc(70,y+30,34,0,7);c.fill();c.fillStyle='#fff';c.font='bold 40px Arial';c.fillText(n,58,y+44);
+   c.fillStyle='#14213d';c.font='bold 34px Arial';c.fillText(t,124,y+26);c.fillStyle='#5b6472';c.font='26px Arial';c.fillText(d,124,y+62)});});
+ const pm=new THREE.Mesh(new THREE.PlaneGeometry(.9,.7),new THREE.MeshStandardMaterial({map:proc,roughness:.6}));pm.position.set(.12,1.62,z+.012);g.add(pm);
+ box(.94,.74,.01,mat(0xd8dde2,.3,.8),.12,1.62,z+.004,g,false);
+ // écran mural : réceptions du jour
+ const sc=new THREE.Group();sc.position.set(.2,2.35,z+.03);g.add(sc);box(.66,.4,.035,M_.dark,0,0,0,sc,false);
+ const sm=new THREE.Mesh(new THREE.PlaneGeometry(.62,.35),emis(screenTex('Réceptions du jour · 14 / 18 lignes'),.85));sm.position.z=.019;sc.add(sm);
+ // pochette A4 bons de livraison + étiquettes 5S
+ box(.24,.32,.02,mat(0x1a1b1e,.5),-.6,1.45,z+.012,g,false);box(.21,.28,.004,mat(0xf5f5f0,.8),-.6,1.47,z+.024,g,false);
+ const tg=cvTex(256,80,(c,w,h)=>{c.fillStyle='#ffcc00';c.fillRect(0,0,w,h);c.fillStyle='#111';c.font='bold 40px Arial';c.fillText('BL du jour',22,54)});
+ const tm=new THREE.Mesh(new THREE.PlaneGeometry(.24,.075),new THREE.MeshStandardMaterial({map:tg,roughness:.6}));tm.position.set(-.6,1.665,z+.024);g.add(tm);
+ // horloge
+ const ck=cvTex(256,256,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.arc(128,128,124,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=10;c.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.lineWidth=i%3?4:9;c.beginPath();c.moveTo(128+Math.cos(a)*100,128+Math.sin(a)*100);c.lineTo(128+Math.cos(a)*116,128+Math.sin(a)*116);c.stroke()}
+  c.lineWidth=9;c.beginPath();c.moveTo(128,128);c.lineTo(128+60*Math.cos(-.5),128+60*Math.sin(-.5)*-1);c.stroke();c.lineWidth=5;c.beginPath();c.moveTo(128,128);c.lineTo(128,40);c.stroke()});
+ const cm=new THREE.Mesh(new THREE.CircleGeometry(.14,32),new THREE.MeshStandardMaterial({map:ck,roughness:.5}));cm.position.set(-.6,2.3,z+.02);g.add(cm)}
+{const g=grp(505,101,0,false),y=.763;
+ // imprimante d'étiquettes Zebra
+ rbox(.2,.18,.26,mat(0x2b2d31,.45,.2),-.12,y+.09,-.62,g,.03);box(.12,.004,.02,mat(0xf5f5f0,.8),-.12,y+.12,-.48,g,false);box(.11,.03,.003,mat(0xf5f5f0,.8),-.12,y+.105,-.488,g,false);
+ // douchette code-barres sur socle
+ box(.08,.02,.1,M_.dark,.12,y+.01,-.55,g);{const h=new THREE.Group();h.position.set(.12,y+.06,-.55);h.rotation.x=-.5;g.add(h);box(.035,.12,.04,mat(0xffcc00,.5),0,0,0,h);box(.06,.05,.07,mat(0x1a1b1e,.5),0,.08,.02,h)}
+ // carton ouvert en cours de contrôle, avec composants
+ const CB=mat(0xb88a55,.85);tub(g,.34,.22,.28,CB,.1,y+.11,.0);[-1,1].forEach(a=>{const f=box(.34,.004,.13,CB,.1,y+.25,a*.19,g,false);f.rotation.x=-a*.55});
+ for(let i=0;i<4;i++)cyl(.03,.03,.06,mat(0x9aa3ad,.25,.9),.01+i*.06,y+.2,0,g,12);
+ // bon de livraison + tampon
+ const bl=box(.21,.003,.297,mat(0xf8f8f4,.8),-.15,y+.003,.1,g,false);bl.rotation.y=.15;cyl(.025,.03,.05,mat(0xc8312c,.5),-.02,y+.025,.18,g,12);cyl(.012,.012,.05,M_.dark,-.02,y+.07,.18,g,8)}
+chair(540,100,-Math.PI/2);chair(467,155,Math.PI);
+
+// ---------- entrepôt : palettiers ----------
+// Palette plastique noire format Europe 800 × 1200 × 144 mm : plateau, traverses, 9 plots, semelles
+const PW=mat(0x1c1d1f,.75,.05),W2=mat(0x151618,.8,.05),W3=mat(0x232427,.75,.05); // palettes plastique noires
+function pallet(p,x,y,z,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);const LX=.8,LZ=1.2;
+ [-.35,-.175,0,.175,.35].forEach((a,i)=>box(i%4?.1:.145,.022,LZ,PW,a*LX/.8,.133,0,g));
+ [-1,0,1].forEach(b=>box(LX,.022,.145,W3,0,.111,b*(LZ/2-.0725),g));
+ [-1,0,1].forEach(a=>[-1,0,1].forEach(b=>box(a?.1:.145,.078,b?.145:.145,W2,a*(LX/2-.05-(a?0:0)),.061,b*(LZ/2-.0725),g)));
+ [-1,0,1].forEach(a=>box(a?.1:.145,.022,LZ,PW,a*(LX/2-.05),.011,0,g));return g}
+function palletLoad(p,x,y,z,rnd){pallet(p,x,y,z);if(rnd<.15)return;
+ const h=.35+rnd*.7;box(.76,h,1.12,rnd>.6?M_.card:mat(0xc49a63,.9),x,y+.144+h/2,z,p);if(rnd>.45)box(.78,h+.02,1.14,M_.film,x,y+.145+h/2,z,p,false)}
+function rack(x0,y0,x1,y1){const[g,w,d]=rect(x0,y0,x1,y1);const bays=3,bw=w/bays,levels=[0,1.25,2.5];
+ for(let i=0;i<=bays;i++)[-1,1].forEach(s=>box(.08,3.2,.08,M_.rack,-w/2+i*bw,1.6,s*(d/2-.04),g));
+ for(let i=0;i<=bays;i++)for(let k=0;k<4;k++){const t=box(.03,.03,d,M_.rack,-w/2+i*bw,.5+k*.8,0,g)}
+ levels.slice(1).forEach(y=>[-1,1].forEach(s=>box(w,.12,.06,M_.orange,0,y-.06,s*(d/2-.04),g)));
+ levels.forEach((y,li)=>{for(let i=0;i<bays;i++)palletLoad(g,-w/2+(i+.5)*bw,y,0,((i*7+li*3+x0+y0)%10)/10)});}
+rack(715,55,850,105);rack(715,160,848,215);rack(858,160,990,215);rack(715,260,848,315);rack(858,260,990,315);
+// palettes en vrac
+[[578,55,615,105],[625,58,660,105]].forEach(([x0,y0,x1,y1],j)=>{const[g,w,d]=rect(x0,y0,x1,y1);for(let k=0;k<(j?1:4);k++)pallet(g,0,k*.145,0,k%2*.04);if(j){box(.7,.55,.5,M_.card,0,.144+.275,-.28,g);box(.7,.4,.5,M_.card,0,.144+.2,.28,g);box(.5,.3,.4,M_.card,.02,.144+.55+.15,-.28,g)}});
+// prison (zone de non-conformes)
+{const[g,w,d]=rect(868,45,982,107);const mesh=cvTex(128,128,(c,W_,H_)=>{c.clearRect(0,0,W_,H_);c.strokeStyle='#d8dcdf';c.lineWidth=5;for(let k=0;k<=W_;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,H_);c.stroke();c.beginPath();c.moveTo(0,k);c.lineTo(W_,k);c.stroke()}});mesh.wrapS=mesh.wrapT=THREE.RepeatWrapping;
+ const H=2.1,mk=(ww)=>{const t=mesh.clone();t.repeat.set(ww/.12,H/.12);t.needsUpdate=true;return new THREE.MeshStandardMaterial({map:t,transparent:true,alphaTest:.4,side:THREE.DoubleSide,metalness:.6,roughness:.4})};
+ [[0,d/2,w,0],[0,-d/2+.02,w,0],[-w/2,0,d,Math.PI/2],[w/2,0,d,Math.PI/2]].forEach(([x,z,ww,ry])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(ww,H),mk(ww));m.position.set(x,H/2+.05,z);m.rotation.y=ry;m.castShadow=true;g.add(m)});
+ [[-w/2,-d/2],[w/2,-d/2],[-w/2,d/2],[w/2,d/2],[0,d/2],[-w/4,d/2],[w/4,d/2]].forEach(([x,z])=>box(.04,H+.05,.04,mat(0xc8ccd0,.35,.7),x,(H+.05)/2,z,g));
+ box(.3,.08,.03,mat(0xc8ccd0,.35,.7),.05,1.05,d/2+.02,g);
+ const bl=mat(0x1f4fa8,.45,.3);[-1,1].forEach(a=>[-1,1].forEach(b=>box(.05,2,.05,bl,a*(w/2-.15),1,b*.25-.05,g)));
+ [.35,.8,1.25,1.7].forEach((y,k)=>{box(w-.25,.03,.6,mat(0xc79a5b,.8),0,y,-.05,g);for(let i=0;i<5;i++){const c=[0x1f63c6,0xc49a63,0xf2c200,0xd32f2f,0x8a9099][(i+k)%5];{const bh=.18+((i*k)%3)*.06;bin(g,.32,bh,.4,mat(c,.7),-w/2+.45+i*.42,y+.015+bh/2,-.05)}}})}
+// armoire haute
+{const[g,w,d]=rect(1066,155,1090,205);box(w,2.2,d,M_.dark,0,1.1,0,g)}
+// transpalette
+// transpalette électrique Jungheinrich EJE 116 : bloc moteur jaune galbé sur pare-chocs gris, tour de timon, timon noir à tête papillon, fourches jaunes
+{const g=grp(640,295),Y=mat(0xf2b705,.38,.15),G=mat(0x7f858b,.65,.15),K=mat(0x23262a,.5,.2),DK=mat(0x3a3e44,.45,.3),W=mat(0xffffff,.3,0,{emissive:0xffffff,emissiveIntensity:.8});
+ // fourches : profil en U, pointes biseautées, galets de charge
+ [-1,1].forEach(s=>{const z=s*.19;rbox(1.15,.06,.17,Y,-.38,.06,z,g,.015);[-1,1].forEach(k=>box(1.1,.02,.012,Y,-.38,.035,z+k*.08,g));
+  const tip=rbox(.14,.05,.17,Y,-1.0,.05,z,g,.02);tip.rotation.z=-.12;box(.3,.004,.08,DK,-.75,.092,z,g,false);
+  [-.92,-.74].forEach(x=>{const w=cyl(.038,.038,.07,K,x,.04,z,g,14);w.rotation.x=Math.PI/2})});
+ // plaque d'appui et bloc moteur
+ rbox(.1,.34,.6,Y,.23,.22,0,g,.02);
+ const body=rbox(.5,.44,.72,Y,.53,.43,0,g,.07);
+ rbox(.52,.24,.74,G,.54,.13,0,g,.06);const ch=rbox(.18,.2,.74,G,.74,.14,0,g,.05);ch.rotation.z=.35;
+ [-1,1].forEach(z=>box(.012,.03,.11,W,.81,.24,z*.25,g,false));
+ rbox(.36,.03,.56,K,.55,.665,0,g,.012);box(.08,.01,.12,mat(0x1a1a1a,.3,.3),.66,.682,-.18,g,false);cyl(.025,.025,.015,mat(0xd32f2f,.4),.68,.69,.24,g,14);
+ // tour de timon (jaune) avec bloc noir
+ rbox(.2,.62,.24,Y,.38,.96,0,g,.06);rbox(.16,.3,.2,K,.37,.84,0,g,.03);
+ // timon : bras noir incliné + tête papillon grise avec poignées, boutons rouge et vert
+ const t=new THREE.Group();t.position.set(.38,1.2,0);t.rotation.z=-.22;g.add(t);rbox(.07,.36,.08,K,0,.18,0,t,.025);
+ const hd=new THREE.Group();hd.position.y=.4;t.add(hd);rbox(.1,.09,.2,DK,0,0,0,hd,.03);
+ [-1,1].forEach(s=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.085,.022,10,24,Math.PI*1.2),DK);r.position.set(0,.03,s*.15);r.rotation.set(0,Math.PI/2,s>0?-.5:Math.PI*1.3-.3);hd.add(r)});
+ cyl(.035,.035,.05,mat(0xd32f2f,.4),0,.07,0,hd,16);cyl(.022,.022,.04,mat(0x12a972,.4),.03,.06,.07,hd,12);
+ // marquages : JUNGHEINRICH sur les flancs, EJE 116 sur la tour
+ const JT=new THREE.MeshStandardMaterial({map:cvTex(512,80,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#1a1a1a';c.font='bold 58px Arial,sans-serif';c.fillText('JUNGHEINRICH',12,60)}),transparent:true});
+ [-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.34,.053),JT);m.position.set(.55,.5,s*.362);m.rotation.y=s>0?0:Math.PI;g.add(m)});
+ const ET=new THREE.MeshStandardMaterial({map:cvTex(64,256,(c,w,h)=>{c.fillStyle='#2a3a4a';c.fillRect(0,0,w,h);c.fillStyle='#5fd3c5';c.font='bold 30px Arial';c.save();c.translate(44,230);c.rotate(-Math.PI/2);c.fillText('EJE 116',0,0);c.restore()})});
+ [-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.04,.2),ET);m.position.set(.24,.95,s*.121);m.rotation.y=s>0?0:Math.PI;g.add(m)})}
+// 2 palettes au sol chargées de cartons, près de l'arrivée des flux (côté supervision)
+[[582,478,.04,.72],[582,509,-.03,.55]].forEach(([x,y,r,rn])=>{const g=grp(x,y,r);pallet(g,0,0,0);const C=[M_.card,mat(0xc49a63,.9)];
+ [[-.2,-.3,.38,.3,.5],[.2,-.3,.38,.3,.5],[-.2,.3,.38,.3,.5],[.2,.3,.38,.38,.5]].forEach(([cx,cz,w,h,d],i)=>box(w,h,d,C[i%2],cx,.144+h/2,cz,g));
+ box(.36,.22,.46,C[1],-.18,.144+.3+.11,-.12,g);if(rn>.6)box(.38,.2,.4,M_.card,.18,.144+.38+.1,.2,g)});
+person(655,258,.8,mat(0x2a5fa8,.7),'Magasinier');
+const WB_BACK=new THREE.MeshStandardMaterial({color:0xf7f8f6,roughness:.25});
+// séparation entrepôt / ACE : série de tableaux blancs double face avec affiches (qualité, lean, logistique, pilotage)
+{const ICON={
+ PDCA:(c,x,y)=>{const L=['P','D','C','A'],C=['#1f63c6','#12a972','#f2c200','#e5484d'];for(let k=0;k<4;k++){c.fillStyle=C[k];c.beginPath();c.moveTo(x,y);c.arc(x,y,44,k*Math.PI/2-Math.PI/2,(k+1)*Math.PI/2-Math.PI/2);c.fill()}c.fillStyle='#fff';c.font='bold 22px sans-serif';[[14,-14],[14,24],[-28,24],[-28,-14]].forEach(([a,b],k)=>c.fillText(L[k],x+a,y+b))},
+ Ishikawa:(c,x,y)=>{c.strokeStyle='#1a1a19';c.lineWidth=3;c.beginPath();c.moveTo(x-60,y);c.lineTo(x+50,y);for(let k=0;k<3;k++){c.moveTo(x-50+k*32,y-36);c.lineTo(x-34+k*32,y);c.moveTo(x-50+k*32,y+36);c.lineTo(x-34+k*32,y)}c.stroke();c.fillStyle='#e5484d';c.fillRect(x+50,y-12,16,24)},
+ Pareto:(c,x,y)=>{[60,42,26,16,10,6].forEach((h,k)=>{c.fillStyle='#1f63c6';c.fillRect(x-60+k*20,y+40-h,16,h)});c.strokeStyle='#e5484d';c.lineWidth=3;c.beginPath();[0,25,45,58,67,72].forEach((v,k)=>k?c.lineTo(x-52+k*20,y+30-v):c.moveTo(x-52,y+30));c.stroke()},
+ AMDEC:(c,x,y)=>{c.strokeStyle='#555';c.lineWidth=1.5;for(let a=0;a<5;a++)for(let b=0;b<4;b++){c.fillStyle=['#dfe8f7','#fff','#fff','#fde2e2'][b];c.fillRect(x-60+a*24,y-36+b*18,24,18);c.strokeRect(x-60+a*24,y-36+b*18,24,18)}},
+ '5S':(c,x,y)=>{['Trier','Ranger','Nettoyer','Standardiser','Respecter'].forEach((t,k)=>{c.fillStyle=['#e5484d','#f26b1d','#f2c200','#12a972','#1f63c6'][k];c.fillRect(x-64,y-44+k*18,14,14);c.fillStyle='#1a1a19';c.font='15px sans-serif';c.fillText(t,x-44,y-32+k*18)})},
+ VSM:(c,x,y)=>{c.strokeStyle='#1a1a19';c.lineWidth=2;for(let k=0;k<3;k++){c.strokeRect(x-66+k*46,y-14,34,26);if(k<2){c.beginPath();c.moveTo(x-30+k*46,y);c.lineTo(x-20+k*46,y);c.stroke()}}c.fillStyle='#f2c200';c.beginPath();c.moveTo(x-50,y+40);c.lineTo(x-40,y+22);c.lineTo(x-30,y+40);c.fill();c.strokeRect(x-66,y-44,132,16)},
+ Kanban:(c,x,y)=>{['À faire','En cours','Fait'].forEach((t,k)=>{c.fillStyle='#1a1a19';c.font='bold 12px sans-serif';c.fillText(t,x-64+k*46,y-36);for(let n=0;n<3-k;n++){c.fillStyle=['#ffe27a','#9fd3ff','#b7f0c0'][k];c.fillRect(x-64+k*46,y-26+n*24,38,20)}})},
+ SMED:(c,x,y)=>{c.fillStyle='#e5484d';c.fillRect(x-64,y-28,128,18);c.fillStyle='#12a972';c.fillRect(x-64,y+6,50,18);c.fillStyle='#1f63c6';c.fillRect(x-12,y+6,30,18);c.fillStyle='#1a1a19';c.font='13px sans-serif';c.fillText('avant',x-64,y-34);c.fillText('après',x-64,y+40)},
+ FIFO:(c,x,y)=>{for(let k=0;k<4;k++){c.fillStyle='#c49a63';c.fillRect(x-60+k*30,y-12,26,26)}c.strokeStyle='#1a1a19';c.lineWidth=3;c.beginPath();c.moveTo(x-66,y+30);c.lineTo(x+60,y+30);c.lineTo(x+50,y+22);c.stroke()},
+ ABC:(c,x,y)=>{c.strokeStyle='#1a1a19';c.lineWidth=2;c.beginPath();c.moveTo(x-60,y+40);c.lineTo(x-60,y-40);c.moveTo(x-60,y+40);c.lineTo(x+60,y+40);c.stroke();c.strokeStyle='#1f63c6';c.lineWidth=3;c.beginPath();c.moveTo(x-60,y+40);c.quadraticCurveTo(x-40,y-36,x+60,y-40);c.stroke();c.fillStyle='#1a1a19';c.font='bold 14px sans-serif';c.fillText('A',x-44,y+34);c.fillText('B',x-6,y+34);c.fillText('C',x+34,y+34)},
+ Flux:(c,x,y)=>{c.strokeStyle='#12a972';c.lineWidth=4;c.beginPath();c.arc(x,y,36,0,Math.PI*1.6);c.stroke();c.fillStyle='#12a972';c.beginPath();c.moveTo(x+36,y-8);c.lineTo(x+46,y+8);c.lineTo(x+26,y+8);c.fill()},
+ TRS:(c,x,y)=>{c.lineWidth=12;c.strokeStyle='#e3e5e7';c.beginPath();c.arc(x,y+10,40,Math.PI,0);c.stroke();c.strokeStyle='#12a972';c.beginPath();c.arc(x,y+10,40,Math.PI,Math.PI*1.78);c.stroke();c.fillStyle='#1a1a19';c.font='bold 18px sans-serif';c.fillText('78 %',x-22,y+8)},
+ KPI:(c,x,y)=>{c.strokeStyle='#1f63c6';c.lineWidth=3;c.beginPath();[20,10,16,2,-6,-14,-24].forEach((v,k)=>k?c.lineTo(x-60+k*20,y+v):c.moveTo(x-60,y+v));c.stroke();c.strokeStyle='#e5484d';c.setLineDash([5,4]);c.beginPath();c.moveTo(x-60,y-10);c.lineTo(x+60,y-10);c.stroke();c.setLineDash([])},
+ QQOQCP:(c,x,y)=>{['Qui ?','Quoi ?','Où ?','Quand ?','Comment ?','Pourquoi ?'].forEach((t,k)=>{c.fillStyle='#1a1a19';c.font='14px sans-serif';c.fillText(t,x-60+(k%2)*66,y-26+Math.floor(k/2)*26)})}};
+ const SETS=[['QUALITÉ','#1f63c6',[['Roue de Deming','PDCA'],['Diagramme d’Ishikawa','Ishikawa'],['Pareto 80/20','Pareto'],['QQOQCP','QQOQCP']]],
+  ['LEAN MANUFACTURING','#f26b1d',[['Les 5S','5S'],['Cartographie VSM','VSM'],['SMED','SMED'],['Kanban','Kanban']]],
+  ['LOGISTIQUE','#12a972',[['FIFO','FIFO'],['Classement ABC','ABC'],['Flux tirés','Flux'],['AMDEC','AMDEC']]],
+  ['PILOTAGE & INDICATEURS','#e5a400',[['TRS / OEE','TRS'],['Suivi des KPI','KPI'],['Kanban d’équipe','Kanban'],['PDCA au quotidien','PDCA']]]];
+ const posterTex=([T,col,P])=>cvTex(2048,1024,(c,w,h)=>{c.scale(2,2);w/=2;h/=2;c.fillStyle='#fbfbfa';c.fillRect(0,0,w,h);c.fillStyle=col;c.fillRect(0,0,w,64);c.fillStyle='#fff';c.font='bold 40px "Barlow Condensed",sans-serif';c.fillText(T,24,46);
+  P.forEach(([t,k],n)=>{const x=24+n*250,y=96;c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x+5,y+5,226,380);c.fillStyle='#fff';c.fillRect(x,y,226,380);c.fillStyle=col;c.fillRect(x,y,226,44);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText(t,x+10,y+30,206);
+   c.save();c.translate(0,0);ICON[k](c,x+113,y+150);c.restore();c.fillStyle='#c8ccd0';for(let l=0;l<7;l++)c.fillRect(x+16,y+246+l*15,194-(l%3)*40,4);
+   c.fillStyle='#1a1a19';c.font='bold 14px sans-serif';c.fillText('BUT QLIO · IUT d’Évry',x+16,y+366)})});
+ const series=(x0,x1,yy,sets,r=0)=>{const n=sets.length,pw=(x1-x0)/n,out=[];
+ for(let k=0;k<n;k++){const g=grp(x0+pw*(k+.5),yy,r),bw=Math.min(2.0,M(pw)-.12),tx=posterTex(sets[k]);
+  [-1,1].forEach(a=>{box(.04,1.95,.04,M_.leg,a*(bw/2+.02),.975,0,g);box(.04,.03,.55,M_.leg,a*(bw/2+.02),.03,0,g);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,.25,g,10);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,-.25,g,10)});
+  box(bw+.04,1.04,.035,mat(0xb9bcc0,.4,.6),0,1.38,0,g);box(bw*.4,.025,.06,mat(0xb9bcc0,.4,.6),0,.85,.03,g);
+  [1,-1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,1.0),sd>0?new THREE.MeshStandardMaterial({map:tx,roughness:.35}):WB_BACK);m.position.set(0,1.38,sd*.019);if(sd<0)m.rotation.y=Math.PI;g.add(m)});out.push(g)}return out};
+ series(600,990,348,SETS);
+ // 2e série, parallèle, le long du mur sud de l'ACE
+ ICON.SPC=(c,x,y)=>{c.strokeStyle='#e5484d';c.setLineDash([5,4]);c.lineWidth=1.5;[-30,30].forEach(o=>{c.beginPath();c.moveTo(x-64,y+o);c.lineTo(x+64,y+o);c.stroke()});c.setLineDash([]);c.strokeStyle='#1f63c6';c.lineWidth=2.5;c.beginPath();[0,12,-8,18,-4,10,-20,6,2,-12].forEach((v,k)=>k?c.lineTo(x-60+k*13,y+v):c.moveTo(x-60,y+v));c.stroke()};
+ ICON.TPM=(c,x,y)=>{c.fillStyle='#1f63c6';c.fillRect(x-60,y+30,120,10);for(let k=0;k<5;k++){c.fillStyle=['#e5484d','#f26b1d','#f2c200','#12a972','#4ea1ff'][k];c.fillRect(x-56+k*24,y-30,16,60)}c.fillStyle='#1a1a19';c.beginPath();c.moveTo(x-66,y-30);c.lineTo(x,y-56);c.lineTo(x+66,y-30);c.fill()};
+ ICON.MRP=(c,x,y)=>{c.strokeStyle='#1a1a19';c.lineWidth=2;c.strokeRect(x-20,y-46,40,20);[[-50,0],[0,0],[50,0]].forEach(([a])=>{c.strokeRect(x+a-18,y+10,36,18);c.beginPath();c.moveTo(x,y-26);c.lineTo(x+a,y+10);c.stroke()})};
+ ICON.SECU=(c,x,y)=>{c.fillStyle='#f2c200';c.beginPath();c.moveTo(x,y-46);c.lineTo(x+50,y+38);c.lineTo(x-50,y+38);c.fill();c.fillStyle='#1a1a19';c.font='bold 46px sans-serif';c.fillText('!',x-7,y+28)};
+ ICON.EPI=(c,x,y)=>{[['#1f63c6',-40],['#1f63c6',0],['#1f63c6',40]].forEach(([col,a],k)=>{c.fillStyle=col;c.beginPath();c.arc(x+a,y,18,0,7);c.fill();c.fillStyle='#fff';c.font='bold 16px sans-serif';c.fillText(['👓','🧤','👞'][k]||'',x+a-9,y+6)})};
+ ICON.Gantt=(c,x,y)=>{[[0,50,'#1f63c6'],[30,40,'#12a972'],[55,50,'#f26b1d'],[80,40,'#f2c200']].forEach(([a,l,col],k)=>{c.fillStyle=col;c.fillRect(x-64+a,y-36+k*20,l,14)})};
+ series(690,882,694,[['MAÎTRISE STATISTIQUE','#7b3fe4',[['Carte de contrôle','SPC'],['Capabilité Cp/Cpk','Pareto'],['Plan d’expériences','AMDEC'],['Analyse des causes','Ishikawa']]],
+  ['MAINTENANCE & TPM','#e5484d',[['Les piliers TPM','TPM'],['TRS / OEE','TRS'],['SMED','SMED'],['Auto-maintenance','5S']]],
+  ['SUPPLY CHAIN','#12a972',[['MRP / nomenclature','MRP'],['Kanban','Kanban'],['Flux tirés','Flux'],['Planning Gantt','Gantt']]]],Math.PI);
+ // tableau Sécurité en biais : relie la série au tableau numérique en retrait
+ {const[gS]=series(877.3,971.3,709.5,[['SÉCURITÉ & ERGONOMIE','#e5a400',[['Risques au poste','SECU'],['EPI obligatoires','EPI'],['Ergonomie','KPI'],['Arbre des causes','Ishikawa']]]],Math.PI);gS.rotation.y=Math.PI-Math.atan2(31,86.6)}
+ // dernier tableau, derrière l'écran numérique, parallèle à lui, accroché au bout du tableau Sécurité
+ series(968,1061,738,[['AMÉLIORATION CONTINUE','#0f6b6b',[['Roue PDCA','PDCA'],['Kaizen / 5S','5S'],['Suivi des KPI','KPI'],['Résolution de problèmes','Ishikawa']]]],Math.PI);}
+// établis ACE le long du garde-corps
+// 6 tables ACE ; deux espaces laissés libres pour les dessertes Niryo (entre 2 établis)
+[660,714.5,769,855.5,910,996.5].forEach(x=>desk(x,358,x+52.5,385,0,M_.tableVerte));
+// Robots collaboratifs Niryo Ned (bleu, socle NIRYO, bras alu, pince noire) + Ergotron et écran, sur 2 tables ACE éloignées
+function ergoScreen(p,x,z,dd,t){const y=.763,bz=z-dd/2+.05;box(.07,.05,.09,M_.dark,x,y-.01,bz,p);cyl(.017,.017,.36,M_.dark,x,y+.17,bz,p,10);
+ const a1=box(.05,.03,.18,M_.dark,x+.03,y+.32,bz+.09,p);a1.rotation.y=.35;const mz=bz+.24;box(.5,.31,.03,M_.black,x,y+.32,mz,p);
+ const tx=screenTex(t);const pl=new THREE.Mesh(new THREE.PlaneGeometry(.47,.28),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5}));pl.position.set(x,y+.32,mz+.016);p.add(pl);
+ box(.38,.015,.12,M_.dark,x,y+.008,mz+.2,p);box(.06,.02,.09,mat(0x2b2d31,.5),x+.24,y+.01,mz+.2,p)}
+function niryo(p,x,z,ry,h=.763){const g=new THREE.Group();g.position.set(x,h,z);g.rotation.y=ry;p.add(g);const B=mat(0x1f7be8,.35,.1),A=mat(0xc9ccd0,.25,.8),K=mat(0x1a1b1e,.5,.2);
+ box(.24,.01,.24,K,0,.005,0,g);rbox(.2,.12,.2,B,0,.07,0,g,.03);plane(.14,.03,emis(cvTex(128,28,(c,w,h)=>{c.fillStyle='#1f7be8';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='bold 20px sans-serif';c.fillText('NIRYO',22,21)}),.2),0,.07,.101,g,0);
+ cyl(.07,.08,.1,B,0,.18,0,g,20);const s=new THREE.Group();s.position.y=.25;s.rotation.y=.4;g.add(s);
+ const sh=new THREE.Group();sh.position.set(0,.03,0);sh.rotation.z=-.35;s.add(sh);cyl(.055,.055,.09,B,0,0,0,sh,16).rotation.x=Math.PI/2;cyl(.022,.022,.21,A,0,.12,0,sh,12);
+ const el=new THREE.Group();el.position.set(0,.23,0);el.rotation.z=1.55;sh.add(el);cyl(.045,.045,.08,B,0,0,0,el,16).rotation.x=Math.PI/2;rbox(.06,.08,.06,B,0,.06,0,el,.015);cyl(.018,.018,.16,A,0,.17,0,el,12);
+ const wr=new THREE.Group();wr.position.set(0,.26,0);wr.rotation.z=.5;el.add(wr);rbox(.05,.06,.05,B,0,0,0,wr,.01);box(.05,.04,.04,K,0,.05,0,wr);[-1,1].forEach(a=>box(.012,.04,.035,K,a*.02,.09,0,wr));return g}
+// assis-debout devant les postes Zebra et Niryo
+[[690,398],[870,398],[1012,398]].forEach(([x,y])=>chair(x,y,Math.PI));
+// desserte mobile alu à plateau noir (photo) qui porte chaque Niryo, devant la table ACE
+function niryoCart(p,x,z){const AL=mat(0xb9bdc2,.35,.7),K=mat(0x1c1d20,.7,.1),W=.62,D=.5,H=.82,e=.035;
+ box(W,.03,D,K,x,H-.015,z,p);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(e,H-.1,e,AL,x+a*(W/2-e/2),(H-.1)/2+.08,z+b*(D/2-e/2),p);cyl(.03,.03,.025,M_.dark,x+a*(W/2-.04),.03,z+b*(D/2-.04),p,12).rotation.x=Math.PI/2;box(.05,.02,.05,AL,x+a*(W/2-.04),.065,z+b*(D/2-.04),p)});
+ [.12,.45].forEach(y=>{[-1,1].forEach(b=>box(W,e,e,AL,x,y,z+b*(D/2-e/2),p));[-1,1].forEach(a=>box(e,e,D,AL,x+a*(W/2-e/2),y,z,p))});box(W-.07,.015,D-.07,AL,x,.45,z,p)}
+[[838.5,881.75,'Niryo Ned · Robot 1'],[979.5,1022.75,'Niryo Ned · Robot 2']].forEach(([x,xs,t])=>{const g=grp(x,371.5,0,false),dd=M(27);niryoCart(g,0,0);niryo(g,0,-.04,Math.PI,.82);const s=grp(xs,371.5,0,false);ergoScreen(s,-.2,0,dd,t)});
+// poste étiquetage : bras Ergotron + écran + clavier + mini-PC à côté de la Zebra
+{const g=grp(698,371.5,0,false),y=.763,dd=M(27),bz=-dd/2+.05;box(.07,.05,.09,M_.dark,0,y-.01,bz,g);cyl(.017,.017,.36,M_.dark,0,y+.17,bz,g,10);
+ const a1=box(.05,.03,.18,M_.dark,.03,y+.32,bz+.09,g);a1.rotation.y=.35;const mz=bz+.24;box(.5,.31,.03,M_.black,0,y+.32,mz,g);
+ const tx=screenTex('Étiquetage Zebra');const pl=new THREE.Mesh(new THREE.PlaneGeometry(.47,.28),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5}));pl.position.set(0,y+.32,mz+.016);g.add(pl);
+ box(.38,.015,.12,M_.dark,0,y+.008,mz+.2,g);box(.06,.02,.09,mat(0x2b2d31,.5),.24,y+.01,mz+.2,g);box(.18,.05,.18,mat(0x2b2d31,.45,.3),.38,y+.025,-.05,g);box(.012,.004,.012,mat(0x4ea1ff,.3,0,{emissive:0x4ea1ff,emissiveIntensity:1}),.32,y+.05,.04,g,false)}
+// Imprimante d'étiquettes industrielle Zebra ZT411 (table ACE côté tableaux) : capot gris alu, façade noire, écran couleur, fenêtre latérale + rouleau orange
+{const g=grp(674,368,0,false),y=.763,GY=mat(0xb4b8bc,.4,.5),BK=mat(0x1d1e21,.55,.1);g.scale.setScalar(.75);g.position.y=y*.25;
+ box(.27,.32,.48,GY,.04,y+.16,0,g);box(.2,.3,.06,BK,-.02,y+.15,.24,g);box(.08,.3,.06,BK,-.12,y+.15,.21,g);box(.3,.035,.5,BK,.03,y+.318,0,g);
+ plane(.06,.08,emis(screenTex('ZEBRA','#1d4f91'),.8),-.12,y+.24,.242,g,0);box(.15,.012,.02,mat(0xd8dde2,.3,.8),-.01,y+.17,.272,g);
+ box(.005,.18,.28,mat(0x2a2d33,.2,.3,{transparent:true,opacity:.55}),.177,y+.19,-.02,g,false);const r=cyl(.05,.05,.07,mat(0xf26b1d,.5),.14,y+.2,-.05,g,16);r.rotation.z=Math.PI/2;
+ box(.1,.002,.12,mat(0xffffff,.8),-.01,y+.14,.33,g,false)}
+// tables 120x60
+// ordinateurs portables sur les bureaux regroupés de l'ACE
+function laptop(p,x,z,ry,t){const g=new THREE.Group();g.position.set(x,.763,z);g.rotation.y=ry;p.add(g);const C=mat(0x2b2d31,.4,.5);box(.33,.016,.23,C,0,.008,0,g);box(.27,.002,.1,mat(0x1a1b1e,.6),0,.017,-.03,g,false);
+ const lid=new THREE.Group();lid.position.set(0,.016,-.115);lid.rotation.x=-.28;g.add(lid);box(.33,.22,.01,C,0,.11,0,lid);plane(.3,.19,emis(screenTex(t),.7),0,.11,.006,lid,0);box(.06,.004,.08,mat(0x2b2d31,.5),.24,.004,.02,g)}
+[[935,483],[1005,483],[935,535],[1005,535],[935,598],[1005,598]].forEach(([x,y],i)=>{const g=desk(x,y,x+55,y+27,0,M_.tableVerte);// tous les postes tournés vers le tableau numérique (au sud) : fauteuils côté nord, portables face à l'utilisateur
+[-.3,.3].forEach((o,k)=>aceChair(x+27.5+o*44,y+13.5-22,Math.PI));[-.3,.3].forEach((o,k)=>laptop(g,o,-.02,Math.PI,['VSM · ACE','Gantt projet','Analyse Pareto','Plan d’actions','KPI équipe','Simulation flux'][(i*2+k)%6]))});
+{const g=grp(1020,495,0,false);box(.25,.02,.18,M_.black,0,.77,0,g)}
+// supervision
+// bureau superviseur (photo) : plateau bois massif, piètement bleu acier, 4 écrans Ergotron, portable, trieur de corbeilles colorées, bac rouge, poubelle, fauteuils verts
+{const g=desk(597,428,643,668,0,mat(0xc98a4b,.5,.05),undefined,false,['Supervision','MES CIMAG','Indicateurs','Planning OF']);
+ // écrans : un écran simple (côté trieur) + un poste triple écran sur pied commun, face au superviseur (est)
+ const scr=(z,xo,ry,T,arm)=>{const o=new THREE.Group();o.position.set(-.3,0,z);o.rotation.y=Math.PI/2;g.add(o);const s2=new THREE.Group();s2.position.set(xo,0,0);s2.rotation.y=ry;o.add(s2);
+  if(arm){box(.07,.05,.09,M_.dark,0,.75,-.04,s2);cyl(.017,.017,.36,M_.dark,0,.93,-.04,s2,10)}
+  box(.55,.34,.03,M_.black,0,1.08,.04,s2);const tx=screenTex(T);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.52,.31),new THREE.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.5}));sc.position.set(0,1.08,.056);s2.add(sc);return o};
+ scr(-1.1,0,0,'MES CIMAG',true);box(.42,.015,.14,M_.dark,.05,.765,-1.1,g).rotation.y=Math.PI/2;
+ {const o=scr(.1,0,0,'Supervision',false);scr(.1,-.56,.3,'Indicateurs',false);scr(.1,.56,-.3,'Planning OF',false);
+  const b0=new THREE.Group();b0.position.set(-.3,0,.1);g.add(b0);box(.3,.015,.22,M_.dark,-.02,.77,0,b0);cyl(.025,.025,.3,M_.dark,-.08,.92,0,b0,12);box(.03,.04,1.5,M_.dark,-.08,1.08,0,b0);
+  box(.42,.015,.14,M_.dark,.08,.765,.1,g).rotation.y=Math.PI/2}const LB=mat(0x3d4f73,.45,.4);g.traverse(o=>{if(o.isMesh&&o.material===M_.leg)o.material=LB});
+ laptop(g,.12,-.55,Math.PI/2,'Suivi OF');
+ const TC=[0x9be15d,0xffd23f,0xff9f1c,0x7fd4f5,0x9be15d,0xffd23f];TC.forEach((c,k)=>{const m=mat(c,.15,0,{transparent:true,opacity:.75});tub(g,.26,.05,.34,m,-.3,.79+k*.06,-1.75)});
+ tub(g,.22,.13,.3,mat(0xd32f2f,.5),-.28,.83,1.0);box(.21,.003,.29,mat(0xf7f7f2,.9),.2,.765,.55,g,false);
+ const tr=cyl(.17,.15,.62,mat(0x1a1b1e,.6),.2,.31,1.55,g,24);
+ [-1.7,-.6,.5].forEach(z=>aceChair(657,548+z*44,Math.PI/2))}
+person(662,540,-Math.PI/2,M_.white,'Superviseur');
+// bureau prof, table haute
+desk(383,562,465,605,2,M_.desk,0,true,['Cours QLIO','MES CIMAG']);
+// Fauteuils de bureau du poste enseignant : tissu vert anis, accoudoirs en boucle, piètement 5 branches à roulettes
+function armchair(px,py,r=0){const g=grp(px,py,r,false),B=mat(0x161719,.55,.1),F=mat(0x9fd10f,.85,0);
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5+.3,l=rbox(.3,.035,.05,B,Math.cos(a)*.15,.07,-Math.sin(a)*.15,g);l.rotation.y=a;const w=cyl(.025,.025,.03,B,Math.cos(a)*.3,.025,-Math.sin(a)*.3,g,10);w.rotation.x=Math.PI/2}
+ cyl(.03,.035,.32,B,0,.24,0,g,12);rbox(.22,.04,.2,B,0,.41,0,g);
+ rbox(.48,.09,.46,F,0,.47,0,g,.035);
+ const bk=new THREE.Group();bk.position.set(0,.56,.21);bk.rotation.x=-.12;g.add(bk);rbox(.44,.58,.07,F,0,.32,0,bk,.04);rbox(.06,.25,.04,B,0,.05,.03,bk);
+ [-1,1].forEach(sd=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.12,.016,8,20,Math.PI*1.25),B);t.rotation.set(0,Math.PI/2,0);t.position.set(sd*.27,.6,.0);t.rotation.z=0;t.castShadow=true;g.add(t);rbox(.03,.14,.03,B,sd*.27,.51,.06,g)})}
+armchair(405,628,0);armchair(445,628,0);
+// tableau blanc « Cartographie des processus » dans la continuité de la série nord (derrière les établis ACE)
+{const tx=cvTex(2048,1024,(c,w,h)=>{c.scale(2,2);w/=2;h/=2;c.fillStyle='#fbfbfa';c.fillRect(0,0,w,h);c.fillStyle='#0f6b6b';c.fillRect(0,0,w,64);c.fillStyle='#fff';c.font='bold 40px "Barlow Condensed",sans-serif';c.fillText('CARTOGRAPHIE DES PROCESSUS',24,46);
+  const arrow=(x,y,ww,hh,col,t,tc='#fff')=>{c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x+ww-22,y);c.lineTo(x+ww,y+hh/2);c.lineTo(x+ww-22,y+hh);c.lineTo(x,y+hh);c.lineTo(x+22,y+hh/2);c.closePath();c.fill();c.fillStyle=tc;c.font='bold 17px sans-serif';c.textAlign='center';c.fillText(t,x+ww/2+6,y+hh/2+6,ww-40);c.textAlign='left'};
+  const band=(y,hh,col,t,items)=>{c.strokeStyle=col;c.lineWidth=4;c.strokeRect(150,y,w-300,hh);c.fillStyle=col;c.fillRect(150,y,w-300,30);c.fillStyle='#fff';c.font='bold 18px sans-serif';c.fillText(t,162,y+22);
+   items.forEach((it,i)=>{const bw=(w-340)/items.length;c.fillStyle='#fff';c.strokeStyle=col;c.lineWidth=2;c.fillRect(165+i*bw,y+44,bw-18,hh-58);c.strokeRect(165+i*bw,y+44,bw-18,hh-58);c.fillStyle='#1a1a19';c.font='15px sans-serif';c.textAlign='center';c.fillText(it,165+i*bw+(bw-18)/2,y+44+(hh-58)/2+5,bw-26);c.textAlign='left'})};
+  band(84,110,'#7b3fe4','PROCESSUS DE MANAGEMENT',['Stratégie','Revue de direction','Amélioration continue','Audits']);
+  c.strokeStyle='#e5a400';c.lineWidth=4;c.strokeRect(150,212,w-300,150);c.fillStyle='#e5a400';c.fillRect(150,212,w-300,30);c.fillStyle='#fff';c.font='bold 18px sans-serif';c.fillText('PROCESSUS DE RÉALISATION',162,234);
+  ['Commande','Approvisionner','Produire','Contrôler','Livrer'].forEach((t,i)=>{const bw=(w-330)/5;arrow(160+i*bw,262,bw-4,80,['#f26b1d','#3073f4','#e5484d','#12a972','#0f6b6b'][i],t)});
+  band(380,110,'#5b6578','PROCESSUS SUPPORT',['RH / Formation','Maintenance','Achats','Informatique / MES']);
+  [['EXIGENCES','CLIENTS',14],['SATISFACTION','CLIENTS',w-136]].forEach(([a,b,x])=>{c.fillStyle='#1f63c6';c.fillRect(x,180,122,190);c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';c.fillText(a,x+61,265,116);c.fillText(b,x+61,288);c.textAlign='left'});
+  c.fillStyle='#1a1a19';c.font='bold 14px sans-serif';c.fillText('BUT QLIO · IUT d’Évry',24,h-12)});
+ const g=grp(1039,348,0),bw=Math.min(2.0,M(97.5)-.12);
+ [-1,1].forEach(a=>{box(.04,1.95,.04,M_.leg,a*(bw/2+.02),.975,0,g);box(.04,.03,.55,M_.leg,a*(bw/2+.02),.03,0,g);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,.25,g,10);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,-.25,g,10)});
+ box(bw+.04,1.04,.035,mat(0xb9bcc0,.4,.6),0,1.38,0,g);box(bw*.4,.025,.06,mat(0xb9bcc0,.4,.6),0,.85,.03,g);
+ [1,-1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,1.0),sd>0?new THREE.MeshStandardMaterial({map:tx,roughness:.35}):WB_BACK);m.position.set(0,1.38,sd*.019);if(sd<0)m.rotation.y=Math.PI;g.add(m)})}
+// Point qualité : série de tableaux blancs PDCA (un par ligne de production), dans la continuité de la série de tableaux blancs sud
+{const LN=[['LIGNE FEIGENBAUM','#2e7d32'],['LIGNE SHINGO','#e5a400'],['LIGNE ISHIKAWA','#1f63c6'],['LIGNE DEMING','#d32f2f']];
+ const Q=[['P','Planifier','#d32f2f'],['D','Déployer','#1f63c6'],['C','Contrôler','#2e7d32'],['A','Agir','#e5a400']];
+ const tex=([T,col],s0)=>cvTex(1600,1380,(c,w,h)=>{c.scale(2,2);w/=2;h/=2;const R=k=>((Math.sin(s0*9.1+k*37.7)*4375.85)%1+1)%1;c.fillStyle='#fbfbfa';c.fillRect(0,0,w,h);
+  c.fillStyle=col;c.fillRect(24,14,330,44);c.fillStyle='#fff';c.font='bold 30px "Barlow Condensed",sans-serif';c.fillText(T,36,46);c.fillStyle='#1a1a19';c.font='bold 20px sans-serif';c.fillText('Point qualité · PDCA',w-250,44);
+  const x0=12,y0=70,cw=(w-24)/2,ch=(h-82)/2;c.lineWidth=6;
+  Q.forEach(([L,t,qc],i)=>{const x=x0+(i%2)*cw,y=y0+Math.floor(i/2)*ch;c.strokeStyle=qc;c.strokeRect(x+6,y+6,cw-12,ch-12);c.fillStyle=qc;c.font='bold 22px sans-serif';c.fillText(L+' · '+t,x+20,y+36);
+   for(let n=0;n<6;n++){const px=x+24+(n%3)*((cw-60)/3),py=y+56+Math.floor(n/3)*130;if(R(i*10+n)<.25)continue;
+    if(R(i*7+n)<.35){c.fillStyle=['#fff59d','#ffcc80','#a5d6f7','#c5e1a5'][n%4];c.fillRect(px,py,80,70);c.fillStyle='#555';for(let l=0;l<3;l++)c.fillRect(px+8,py+14+l*16,60-l*12,4)}
+    else{c.fillStyle='#fff';c.fillRect(px,py,100,105);c.strokeStyle='#9aa0a6';c.lineWidth=2;c.strokeRect(px,py,100,105);c.fillStyle='#1f63c6';c.fillRect(px,py,100,14);
+     if(n%2){c.strokeStyle='#e5484d';c.lineWidth=3;c.beginPath();for(let q=0;q<7;q++)c.lineTo(px+8+q*14,py+80-R(i+n+q)*50);c.stroke()}else{for(let q=0;q<5;q++){c.fillStyle=q%2?'#9aa0a6':'#4cc38a';c.fillRect(px+10+q*17,py+90-R(n+q+i)*60,11,R(n+q+i)*60)}}c.lineWidth=6}}});
+  const cx=w/2,cy=y0+ch,r=78;Q.forEach(([L,,qc],i)=>{const a0=[Math.PI,1.5*Math.PI,.5*Math.PI,0][i];c.fillStyle=qc;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,[Math.PI,1.5*Math.PI,0,.5*Math.PI][i],[1.5*Math.PI,2*Math.PI,.5*Math.PI,Math.PI][i]);c.fill();
+   c.fillStyle='#fff';c.font='bold 40px sans-serif';c.fillText(L,cx+[-1,1,-1,1][i]*42-13,cy+[-1,-1,1,1][i]*38+14)});c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,22,0,7);c.fill()});
+ const n=LN.length,x0=462,x1=688,pw=(x1-x0)/n;
+ LN.forEach((L,k)=>{const g=grp(x0+pw*(k+.5),694,Math.PI),bw=Math.min(2.0,M(pw)-.12),bh=1.0;
+  [-1,1].forEach(a=>{box(.04,1.95,.04,M_.leg,a*(bw/2+.02),.975,0,g);box(.04,.03,.55,M_.leg,a*(bw/2+.02),.03,0,g);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,.25,g,10);cyl(.03,.03,.03,M_.dark,a*(bw/2+.02),.03,-.25,g,10)});
+  box(bw+.04,1.04,.035,mat(0xb9bcc0,.4,.6),0,1.38,0,g);box(bw*.4,.025,.06,mat(0xb9bcc0,.4,.6),0,.85,.03,g);
+  [1,-1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,1.0),sd>0?new THREE.MeshStandardMaterial({map:tex(L,k+1),roughness:.35}):WB_BACK);m.position.set(0,1.38,sd*.019);if(sd<0)m.rotation.y=Math.PI;g.add(m)})});
+ label('Point qualité',575,694,2.2)}
+// Imprimante laser A3 grand format (type LaserJet 700) sur le bureau : corps gris clair, 2 bacs papier gris anthracite, réceptacle de sortie noir, panneau de commande à gauche
+{const g=grp(620,655,Math.PI/2,false),L=mat(0xdfe1e2,.45,.05),D=mat(0x34373b,.5,.1),K=mat(0x161718,.5,.1),y=.765,W=.54,Dp=.5;
+ box(W,.22,Dp,D,0,y+.11,0,g);[.06,.16].forEach(h=>box(W*.7,.006,.01,K,-.03,y+h,Dp/2+.002,g,false));
+ rbox(W,.2,Dp,L,0,y+.32,0,g,.02);box(W*.62,.05,Dp*.75,K,.07,y+.41,-.04,g);box(W*.66,.01,Dp*.8,K,.07,y+.39,-.05,g,false);
+ const pap=box(W*.42,.004,Dp*.5,mat(0xfafafa,.8),.08,y+.43,.0,g,false);pap.rotation.x=.12;
+ rbox(.17,.08,Dp,L,-W/2+.085,y+.45,0,g,.015);box(.15,.05,.08,mat(0x2b2e33,.4),-W/2+.09,y+.46,Dp/2-.03,g).rotation.x=-.5;
+ plane(.07,.025,emis(cvTex(64,24,(c,w,h)=>{c.fillStyle='#8fb4c8';c.fillRect(0,0,w,h);c.fillStyle='#123';c.font='10px sans-serif';c.fillText('Prête',4,15)}),.6),-W/2+.065,y+.477,Dp/2-.012,g,0,-.5);
+ cyl(.012,.012,.006,mat(0x6fbf4a,.4),-W/2+.07,y+.33,Dp/2+.003,g,14).rotation.x=Math.PI/2;
+ box(.002,.36,Dp*.8,mat(0xc9cccd,.5),W/2+.001,y+.2,0,g,false)}
+{const g=grp(498,620);cyl(.3,.3,.04,M_.dark,0,1.08,0,g,32);cyl(.04,.04,1.06,M_.leg,0,.53,0,g);cyl(.25,.25,.03,M_.leg,0,.015,0,g)}
+// écrans numériques interactifs mobiles (cf. dboard)
+const tv=dboard;
+tv(410,694,Math.PI,'Écran prof 1');
+tv(990,725,Math.PI,'Écran prof 2');// TNI face aux bureaux élèves, en retrait dans le décroché
+tv(553,205,-.85,'Écran prof 3');
+// Tableau numérique interactif sur pied mobile : montants alu, traverse, pieds à roulettes, tablette latérale avec portable
+function dboard(px,py,r,t='Cours'){const g=grp(px,py,r),AL=mat(0xc9ccd0,.35,.6),FR=mat(0x6b6e72,.45,.4),K=mat(0x1a1b1e,.6);
+ [-1,1].forEach(a=>{const x=a*.75;box(.07,1.5,.045,AL,x,.85,-.06,g);box(.07,.05,.6,AL,x,.1,-.06,g);[-1,1].forEach(b=>{cyl(.04,.04,.03,K,x,.04,-.06+b*.28,g,12).rotation.z=Math.PI/2;box(.03,.04,.03,AL,x,.08,-.06+b*.28,g)})});
+ box(1.5,.09,.035,AL,0,.95,-.06,g);box(1.98,1.18,.08,FR,0,1.72,0,g);
+ const tx=screenTex(t,'#123'),sc=new THREE.Mesh(new THREE.PlaneGeometry(1.86,1.06),new THREE.MeshStandardMaterial({map:tx,roughness:.2,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.7}));sc.position.set(0,1.72,.041);g.add(sc);
+ box(.5,.025,.06,K,0,1.115,.06,g);
+ box(.5,.02,.36,FR,1.05,1.05,.08,g);box(.04,.12,.04,AL,.82,1.0,.0,g);
+ const lp=new THREE.Group();lp.position.set(1.05,1.065,.1);g.add(lp);box(.34,.015,.24,mat(0x2a2c30,.4,.5),0,0,0,lp);const sv=box(.34,.22,.01,mat(0x2a2c30,.4,.5),0,.11,-.12,lp);sv.rotation.x=-.2;
+ plane(.31,.19,emis(screenTex('Cours')),0,.115,-.105,lp,0);return g}
+// tableaux blancs (5S, Ishikawa)
+// Tableaux blancs illustrés : bandeau titre + visuel pédagogique (5S ou Ishikawa)
+const BOARD_ART={
+ '5S':(c,w,h)=>{const S=[['1','SEIRI','Trier','#e5484d'],['2','SEITON','Ranger','#f26b1d'],['3','SEISO','Nettoyer','#e5a400'],['4','SEIKETSU','Standardiser','#12a972'],['5','SHITSUKE','Respecter','#1f63c6']];
+  S.forEach(([n,jp,fr,col],k)=>{const x=24+k*198,y=96,cw=182,ch=390;c.fillStyle='#fff';c.fillRect(x,y,cw,ch);c.strokeStyle=col;c.lineWidth=4;c.strokeRect(x,y,cw,ch);c.fillStyle=col;c.fillRect(x,y,cw,58);
+   c.fillStyle='#fff';c.font='bold 40px sans-serif';c.fillText(n,x+12,y+43);c.font='bold 20px sans-serif';c.fillText(jp,x+50,y+26);c.font='18px sans-serif';c.fillText(fr,x+50,y+48);
+   const cx=x+cw/2,cy=y+170;c.strokeStyle='#1a1a19';c.lineWidth=5;c.fillStyle=col;
+   if(k===0){c.strokeRect(cx-45,cy-30,90,80);c.beginPath();c.moveTo(cx-55,cy-30);c.lineTo(cx+55,cy-30);c.stroke();c.strokeStyle='#e5484d';c.lineWidth=8;c.beginPath();c.moveTo(cx-60,cy-70);c.lineTo(cx+60,cy+70);c.moveTo(cx+60,cy-70);c.lineTo(cx-60,cy+70);c.stroke()}
+   if(k===1){c.strokeRect(cx-70,cy-70,140,140);c.setLineDash([6,5]);c.lineWidth=3;c.strokeRect(cx-50,cy-50,18,90);c.beginPath();c.arc(cx+20,cy-30,18,0,7);c.stroke();c.strokeRect(cx+5,cy+5,50,14);c.setLineDash([]);c.fillRect(cx-50,cy-50,18,90)}
+   if(k===2){c.beginPath();c.moveTo(cx-10,cy-80);c.lineTo(cx+10,cy+20);c.stroke();c.beginPath();c.moveTo(cx-30,cy+20);c.lineTo(cx+50,cy+20);c.lineTo(cx+60,cy+70);c.lineTo(cx-40,cy+70);c.closePath();c.fill();c.stroke();for(let s2=0;s2<5;s2++){c.beginPath();c.moveTo(cx-30+s2*20,cy+70);c.lineTo(cx-34+s2*20,cy+86);c.stroke()}}
+   if(k===3){c.strokeRect(cx-55,cy-75,110,150);for(let l=0;l<4;l++){c.strokeStyle='#1a1a19';c.strokeRect(cx-42,cy-55+l*34,20,20);c.fillStyle='#c8ccd0';c.fillRect(cx-12,cy-48+l*34,50,7);c.strokeStyle=col;c.beginPath();c.moveTo(cx-40,cy-45+l*34);c.lineTo(cx-32,cy-38+l*34);c.lineTo(cx-20,cy-58+l*34);c.stroke()}}
+   if(k===4){c.lineWidth=8;c.strokeStyle=col;c.beginPath();c.arc(cx,cy,55,.3,Math.PI*1.7);c.stroke();c.beginPath();c.moveTo(cx+55,cy-38);c.lineTo(cx+72,cy-8);c.lineTo(cx+38,cy-8);c.closePath();c.fill();c.fillStyle='#1a1a19';c.font='bold 26px sans-serif';c.fillText('PDCA',cx-34,cy+10)}
+   c.fillStyle='#c8ccd0';for(let l=0;l<5;l++)c.fillRect(x+16,y+280+l*18,cw-32-(l%2)*40,6)})},
+ 'Ishikawa':(c,w,h)=>{const y0=300,xs=60,xe=800;c.strokeStyle='#1a1a19';c.lineWidth=7;c.beginPath();c.moveTo(xs,y0);c.lineTo(xe,y0);c.stroke();
+  c.fillStyle='#e5484d';c.beginPath();c.moveTo(xe,y0-30);c.lineTo(xe+30,y0);c.lineTo(xe,y0+30);c.fill();c.fillRect(xe+34,y0-60,160,120);c.fillStyle='#fff';c.font='bold 26px sans-serif';c.fillText('EFFET',xe+70,y0-14);c.font='18px sans-serif';c.fillText('Pièce non',xe+66,y0+14);c.fillText('conforme',xe+66,y0+36);
+  const M=[['Matière','#1f63c6'],['Méthode','#12a972'],['Machine','#f26b1d'],['Main-d\u2019œuvre','#7b3fe4'],['Milieu','#e5a400'],['Mesure','#0f766e']];
+  M.forEach(([t,col],k)=>{const top=k<3,x=180+(k%3)*230,ye=top?140:445;c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.moveTo(x,ye);c.lineTo(x+120,y0);c.stroke();
+   c.fillStyle=col;c.fillRect(x-70,top?ye-50:ye+6,150,44);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText(t,x-60,top?ye-20:ye+36);
+   c.strokeStyle='#555';c.lineWidth=3;for(let b=1;b<3;b++){const fx=x+b*40,fy=ye+(y0-ye)*b/3;c.beginPath();c.moveTo(fx,fy);c.lineTo(fx-70,fy);c.stroke();c.fillStyle='#c8ccd0';c.fillRect(fx-70,fy-12,60,6)}})}};
+function board(px,py,r,t,kind,t2,kind2){const g=grp(px,py,r);const mk=(t,kind)=>cvTex(2048,1024,(c,w,h)=>{c.scale(2,2);w/=2;h/=2;c.fillStyle='#fbfbfa';c.fillRect(0,0,w,h);
+  const col=kind==='5S'?'#f26b1d':'#1f63c6';c.fillStyle=col;c.fillRect(0,0,w,72);c.fillStyle='#fff';c.font='bold 46px "Barlow Condensed",sans-serif';c.fillText(t.toUpperCase(),24,52);
+  c.font='20px sans-serif';c.fillText('BUT QLIO · IUT d\u2019Évry',w-250,46);(BOARD_ART[kind]||(()=>{}))(c,w,h)});const tx=mk(t,kind),tb=kind2?mk(t2,kind2):null;
+ [-1,1].forEach(s=>{box(.04,1.9,.04,M_.leg,s*.92,.95,0,g);box(.5,.03,.04,M_.leg,s*.92,.03,0,g).rotation.y=Math.PI/2;[-1,1].forEach(b=>cyl(.03,.03,.03,M_.dark,s*.92,.03,b*.23,g,10))});rbox(1.84,1.04,.03,mat(0xb9bcc0,.4,.6),0,1.38,0,g,.01);
+ box(.7,.025,.06,mat(0xb9bcc0,.4,.6),0,.85,.03,g);[0x1f63c6,0xe5484d,0x1a1b1e].forEach((cl,k)=>cyl(.008,.008,.12,mat(cl,.5),-.1+k*.05,.875,.03,g,6).rotation.z=Math.PI/2);
+ [1,-1].forEach(sd=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.9),sd>0?new THREE.MeshStandardMaterial({map:tx,roughness:.3}):tb?new THREE.MeshStandardMaterial({map:tb,roughness:.3}):WB_BACK);p.position.set(0,1.38,sd*.017);if(sd<0)p.rotation.y=Math.PI;g.add(p)});return g}
+// répartition : 5S côté production (allée centrale), Ishikawa face au contrôle qualité, 5S à l'entrée de l'entrepôt
+// 2 tableaux recto/verso (5S / Ishikawa), posés en biais au centre de l'atelier pour donner du mouvement
+board(300,300,-Math.PI/2+.5,'Tableau 5S · Production','5S','Ishikawa · Analyse des causes','Ishikawa');board(380,365,-Math.PI/2-.45,'Ishikawa · Analyse des causes','Ishikawa','Tableau 5S · Production','5S');board(533,35,0,'Tableau 5S · Entrepôt','5S');
+
+// ---------- AIV (robots mobiles) ----------
+const aivs=[];
+// AMR Omron LD-60/90 : 699 × 500 × 383 mm, carrosserie claire, lidar de sécurité en façade, disques lumineux latéraux, écran et arrêt d'urgence à l'arrière
+const discM=new THREE.MeshStandardMaterial({color:0x3ddc6a,emissive:0x3ddc6a,emissiveIntensity:1.6});
+// coque blanche « sablier » lissée : anneaux superellipse empilés, taille marquée
+function hourglass(a,b,y0,y1,prof,n=4,N=28,Mr=56){const pos=[],idx=[];for(let i=0;i<=N;i++){const t=i/N,y=y0+(y1-y0)*t,[sx,sz]=prof(t);
+  for(let j=0;j<Mr;j++){const th=j/Mr*Math.PI*2,c=Math.cos(th),s=Math.sin(th);pos.push(a*sx*Math.sign(c)*Math.pow(Math.abs(c),2/n),y,b*sz*Math.sign(s)*Math.pow(Math.abs(s),2/n))}}
+ for(let i=0;i<N;i++)for(let j=0;j<Mr;j++){const A=i*Mr+j,B=i*Mr+(j+1)%Mr,C=A+Mr,D=B+Mr;idx.push(A,C,B,B,C,D)}
+ const top=pos.length/3;const[tx,tz]=prof(1);pos.push(0,y1+.012,0);for(let j=0;j<Mr;j++)idx.push(top,N*Mr+(j+1)%Mr,N*Mr+j);
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const uv=new Float32Array(pos.length/3*2);geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();return geo}
+function aiv(py,x0){const g=new THREE.Group();world.add(g);const L=.7,Wd=.5,body=mat(0xf3f4f2,.28,.05),silver=mat(0xc3c7cb,.35,.5),blk=mat(0x141518,.35,.2);
+ // socle LD : jupe blanche basse, fente noire (lidar), capot latéral gris avec anneau lumineux vert
+ rbox(L,.12,Wd,body,0,.075,0,g,.04);box(L-.03,.035,Wd-.03,blk,0,.155,0,g);rbox(L-.02,.2,Wd-.01,body,0,.27,0,g,.05);
+ [-1,1].forEach(sd=>{rbox(L*.42,.24,.02,silver,-L*.12,.22,sd*(Wd/2+.002),g,.03);const d=new THREE.Mesh(new THREE.TorusGeometry(.075,.012,10,36),discM);d.position.set(-L*.12,.22,sd*(Wd/2+.014));g.add(d);cyl(.07,.07,.008,mat(0xe9ecee,.3,.2),-L*.12,.22,sd*(Wd/2+.012),g,30).rotation.x=Math.PI/2});
+ [-1,1].forEach(k=>box(.03,.02,.05,blk,L/2+.002,.09,k*.12,g,false));
+ const OM=new THREE.MeshStandardMaterial({map:cvTex(512,112,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#2b2d31';c.font='bold 92px "Barlow Condensed",Arial,sans-serif';c.textAlign='center';c.fillText('OMRON',w/2,92)}),transparent:true,roughness:.4});
+ // marquage OMRON bien visible : façade basse de la coque, flancs et arrière du socle
+ [[L/2+.012,.29,0,Math.PI/2,.26],[-L/2-.012,.29,0,-Math.PI/2,.22]].forEach(([x,y,z,r,w])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.22),OM);m.position.set(x,y,z);m.rotation.y=r;g.add(m)});
+ {const m=new THREE.Mesh(new THREE.PlaneGeometry(.26,.057),OM);m.position.set(L*.47*.99+.006,.47,0);m.rotation.y=Math.PI/2;g.add(m)}
+ [-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.28,.062),OM);m.position.set(L*.18,.27,sd*(Wd/2-.003+.0105));m.rotation.y=sd>0?0:Math.PI;g.add(m)});
+ // coque sablier : large en bas, taille fine, épaules larges, dessus plat
+ const prof=t=>{const w=1-.17*Math.exp(-Math.pow((t-.42)/.22,2));const top=t>.9?1-.06*Math.pow((t-.9)/.1,2):1;return[w*top*(t<.06?.97+t*.5:1),w*top]};
+ const sh=new THREE.Mesh(hourglass(L*.47,Wd*.47,.37,1.06,prof),body);sh.castShadow=true;g.add(sh);
+ // écran tactile encastré en façade haute, légèrement incliné
+ const sc2=new THREE.Group();sc2.position.set(L*.47+.008,.905,0);sc2.rotation.z=.08;g.add(sc2);rbox(.022,.3,.3,blk,0,.0,0,sc2,.008);
+ [-1,0,1].forEach(k=>cyl(.007,.007,.004,mat(0x6b7178,.4),.012,-.092,k*.035,sc2,10).rotation.z=Math.PI/2);
+ // l'encadrement noir déborde au-dessus de l'écran et se replie sur le dessus de la coque
+ rbox(.13,.012,.3,blk,L*.47-.05,1.058,0,g,.005);box(.04,.004,.1,mat(0xf2f2f0,.6),L*.47-.05,1.068,-.08,g,false);
+ plane(.23,.15,emis(cvTex(230,150,(c,w,h)=>{c.fillStyle='#e9f1f6';c.fillRect(0,0,w,h);c.fillStyle='#1f63c6';c.fillRect(0,0,w,22);c.fillStyle='#fff';c.font='bold 14px sans-serif';c.fillText('OMRON · Mission',8,16);c.fillStyle='#1a1a19';c.font='14px sans-serif';c.fillText('P12 → Magasin A3',10,52);
+  [['#2e7d32',70],['#1f63c6',100],['#5b6578',130]].forEach(([col,y],i)=>{c.fillStyle=col;c.beginPath();c.arc(w-40,y-12,11,0,7);c.fill()});c.fillStyle='#4cd964';c.fillRect(10,70,110,10);c.fillStyle='#c8ccd0';c.fillRect(10,90,150,6);c.fillRect(10,104,120,6)}),.55),.012,.015,0,sc2,Math.PI/2);
+ // bac gris type Euro (creux, nervuré) posé à l'arrière du dessus
+ {const BM=mat(0x8f959b,.55),bw=.4,bd=.36,bh=.13,y0=1.045,e=.01,bx=-.1;box(bw,e,bd,BM,bx,y0+e/2,0,g);[-1,1].forEach(k=>{box(e,bh,bd,BM,bx+k*(bw/2-e/2),y0+bh/2,0,g);box(bw,bh,e,BM,bx,y0+bh/2,k*(bd/2-e/2),g);for(let r=0;r<3;r++)box(.008,bh*.8,.012,BM,bx-.12+r*.12,y0+bh*.45,k*(bd/2+.004),g,false)});
+  [-1,1].forEach(k=>box(bw+.012,.012,.018,BM,bx,y0+bh,k*(bd/2+.003),g));box(e*.8,bh*.7,bd-.02,BM,bx,y0+bh*.35,0,g,false)}
+ // arrêt d'urgence (dessus, arrière droit) et poignées latérales noires
+ cyl(.028,.032,.03,mat(0xd32f2f,.4),-L*.38,1.08,Wd*.3,g,18);cyl(.035,.035,.012,mat(0xffcc00,.5),-L*.38,1.065,Wd*.3,g,18);
+ [-1,1].forEach(sd=>{const hb=cyl(.04,.045,.05,blk,.03,.93,sd*(Wd*.47+.015),g,18);hb.rotation.x=Math.PI/2});
+ g.position.set(X(x0),0,Z(py));aivs.push({g,z:Z(py),a:X(600),b:X(1020),t:Math.random(),ry:0});return g}
+aiv(135,693);aiv(240,693);
+// circuit des AIV Omron dans les allées : entrepôt (2 allées) → contrôle → production → bureau prof → retour, jamais en zone ACE
+const AIV_PATH=[[1020,135],[700,135],[480,170],[255,200],[255,480],[480,440],[480,250],[700,240],[1020,240],[1055,188],[1020,135]].map(([x,y])=>new THREE.Vector2(X(x),Z(y)));
+const AIV_L=[0];for(let i=1;i<AIV_PATH.length;i++)AIV_L.push(AIV_L[i-1]+AIV_PATH[i].distanceTo(AIV_PATH[i-1]));const AIV_TOT=AIV_L[AIV_L.length-1];
+function aivAt(d){d=((d%AIV_TOT)+AIV_TOT)%AIV_TOT;let i=1;while(AIV_L[i]<d)i++;const a=AIV_PATH[i-1],b=AIV_PATH[i],k=(d-AIV_L[i-1])/(AIV_L[i]-AIV_L[i-1]);return{x:a.x+(b.x-a.x)*k,z:a.y+(b.y-a.y)*k,h:Math.atan2(-(b.y-a.y),b.x-a.x)}}
+aivs.forEach((v,i)=>{v.d=i*AIV_TOT/aivs.length;const q=aivAt(v.d);v.g.position.set(q.x,0,q.z);v.ry=q.h;v.g.rotation.y=q.h});
+
+// ---------- flux (lignes au sol) ----------
+const fluxG=new THREE.Group();world.add(fluxG);
+function flux(pts,color,dashed,y=.03){const m=new THREE.MeshBasicMaterial({color});for(let i=0;i<pts.length-1;i++){const a=new THREE.Vector3(X(pts[i][0]),y,Z(pts[i][1])),b=new THREE.Vector3(X(pts[i+1][0]),y,Z(pts[i+1][1]));
+ const L=a.distanceTo(b),dir=b.clone().sub(a).normalize(),ang=Math.atan2(dir.x,dir.z);const step=dashed?.5:L,seg=dashed?.3:L;
+ for(let s=0;s<L-.01;s+=step){const l=Math.min(seg,L-s);const q=new THREE.Mesh(new THREE.PlaneGeometry(.12,l),m);q.rotation.set(-Math.PI/2,0,ang);q.position.copy(a).addScaledVector(dir,s+l/2);fluxG.add(q)}
+ if(i===pts.length-2){const c=new THREE.Mesh(new THREE.ConeGeometry(.2,.45,3),m);c.rotation.set(Math.PI/2,0,0);const h=new THREE.Group();h.add(c);h.position.copy(b);h.rotation.y=ang;h.position.y=y;fluxG.add(h);c.rotation.x=Math.PI/2}}}
+flux([[172,570],[340,125],[420,140]],0xe53935,false);flux([[185,568],[355,138],[425,148]],0xe53935,false,.032);
+flux([[190,552],[348,140],[425,142]],0xff9800,true,.034);flux([[200,545],[362,128],[428,134]],0x8bc34a,true,.036);
+flux([[372,115],[575,495]],0x8bc34a,true,.038);flux([[188,570],[570,525]],0xff9800,true,.04);
+label('Flux physique Souche 2',262,335,.3);label('Flux Souche 1',385,540,.3);
+
+// ---------- étiquettes ----------
+zoneDefs.forEach(([n,s,x0,y0,x1,y1])=>{if(/CTRL|Magasin|Prison/.test(n))label(n+(s?' · '+s:''),(x0+x1)/2,(y0+y1)/2,1.2);else floorText(n,s,x0,y0,x1,y1)});
+[['Scie',78,78],['Imprimantes 3D Prusa CORE One',62,200],['Presse mécanique',97,312],["Centre d'usinage Rosilio C250",74,414],['Tour CNC Rosilio TCN310',71,563],['Stockeur vertical Kardex',438,92],['ASS1',111,694],['ASS2',201,694],
+ ['Palettiers 3 m',782,80],['Robot mobile Omron LD (AIV)',693,195],['Transpalette',640,295],['Supervision',620,548],['Bureau prof',424,583],['Imprimante laser A3',620,655],['Table haute',498,620],['Armoire haute',1078,180],
+ ['Tables 120×60',970,560],['Tablette tactile',1020,495],
+ ['Poste réception',505,101],['Niryo Ned · robot 1',860,371],['Niryo Ned · robot 2',1001,371],['Zone ACE · Analytics Center of Excellence',760,520],['Écran prof 1',410,694],['Écran prof 2',990,725],['Écran prof 3',553,205],
+ ['Tableau 5S / Ishikawa',300,300],['Ishikawa / 5S',380,365],['Tableau 5S · Entrepôt',533,35],['Cartographie des processus',1039,348],['Tableaux Lean & indicateurs',795,348],['Tableaux MSP · TPM · Supply',786,694],['Sécurité & ergonomie',924,709],['Amélioration continue',1014,738],['Palettes de composants',582,494],
+ ['Poste MES · préparation',170,68],['Poste MES · impression 3D',126,182],['Poste MES · presse',77,307],['Poste MES · usinage',165,377],['Poste MES · tournage',165,510]].forEach(([t,x,y])=>label(t,x,y,1.2));
+{const o=pois.find(p=>p.t.startsWith('Robot mobile'));if(o)o.aiv=1}
+
+// ---------- lumière ----------
+// éclairage studio : ciel froid / sol chaud, lumière principale chaude à ombres nettes 4K, contre-jour froid sans ombre
+scene.add(new THREE.HemisphereLight(0xe4ecff,0x8c8274,.5));
+const sun=new THREE.DirectionalLight(0xfff0dc,2.1);sun.position.set(-9,20,-8);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:11,bottom:-11,near:4,far:45});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.00025;sun.shadow.normalBias=.03;sun.shadow.radius=2;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xcfe0ff,.45);fill.position.set(12,9,14);scene.add(fill);
+
+// collisions
+const boxes=[];world.updateMatrixWorld(true);
+solids.forEach(g=>{const b=new THREE.Box3().setFromObject(g);if(b.max.y>.3)boxes.push(b)});
+wallDefs.forEach(([x,z,w,d])=>boxes.push(new THREE.Box3(new THREE.Vector3(x-w/2,0,z-d/2),new THREE.Vector3(x+w/2,3,z+d/2))));
+{// fusion statique par matériau : moins d'appels de dessin
+ const skip=new Set([walls,ceil,fluxG,...aivs.map(a=>a.g)]);const buckets=new Map(),dead=[];
+ world.traverse(o=>{if(!o.isMesh)return;for(let p=o;p;p=p.parent)if(skip.has(p))return;
+  const k=o.material.uuid+(o.castShadow?'s':'');if(!buckets.has(k))buckets.set(k,{m:o.material,c:o.castShadow,g:[]});
+  let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const a of Object.keys(g.attributes))if(!['position','normal','uv'].includes(a))g.deleteAttribute(a);
+  g.applyMatrix4(o.matrixWorld);buckets.get(k).g.push(g);dead.push(o)});
+ dead.forEach(o=>o.parent.remove(o));
+ for(const{m,c,g}of buckets.values()){const mg=mergeGeometries(g);if(!mg)continue;const me=new THREE.Mesh(mg,m);me.castShadow=c;me.receiveShadow=true;if(m.transparent)me.renderOrder=1;world.add(me)}}
+// ---------- vue dégagée : efface temporairement ce qui se trouve entre la caméra et la zone regardée ----------
+const CUT={uCam:{value:new THREE.Vector3()},uTgt:{value:new THREE.Vector3()},uCut:{value:0},uMargin:{value:2.2},uR:{value:1.3}};
+{const done=new Set();scene.traverse(o=>{if(!o.isMesh||o===floor||o===outside)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(done.has(m)||!m.isMeshStandardMaterial&&!m.isMeshBasicMaterial)return;done.add(m);
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CUT);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uCam,uTgt;uniform float uCut,uMargin,uR;').replace('void main() {',`void main() {
+  if(uCut>.5&&vWP.y>1.05){vec3 ab=uTgt-uCam;float L=length(ab);float t=dot(vWP-uCam,ab)/(L*L);float s=t*L;
+   if(s>.2&&s<L-uMargin){float d=length(vWP-(uCam+ab*t));float r=uR*(.55+.45*smoothstep(0.,6.,s));
+    if(d<r)discard;}}`)}})})}
+const hit=(x,z)=>boxes.some(b=>x>b.min.x-.28&&x<b.max.x+.28&&z>b.min.z-.28&&z<b.max.z+.28);
+
+// ---------- caméras & modes ----------
+const persp=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,200);
+const ortho=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);
+let cam=persp,mode='iso';
+const orbit=new OrbitControls(persp,renderer.domElement);orbit.enableDamping=true;orbit.dampingFactor=.07;orbit.zoomToCursor=true;orbit.zoomSpeed=1.2;orbit.rotateSpeed=.7;orbit.panSpeed=1;orbit.screenSpacePanning=false;orbit.maxPolarAngle=1.52;orbit.minDistance=1.2;orbit.maxDistance=45;
+const orbitT=new OrbitControls(ortho,renderer.domElement);orbitT.enableRotate=false;orbitT.enableDamping=true;orbitT.dampingFactor=.08;orbitT.zoomToCursor=true;orbitT.screenSpacePanning=true;orbitT.enabled=false;orbitT.minZoom=.5;orbitT.maxZoom=6;
+function fitOrtho(){const a=innerWidth/innerHeight,h=Math.max(D+2,(W+2)/a)/2;Object.assign(ortho,{left:-h*a,right:h*a,top:h,bottom:-h});ortho.updateProjectionMatrix()}
+const walker={x:X(800),z:Z(610),yaw:0,pitch:-.05,tyaw:0,tpitch:-.05,vx:0,vz:0,push:0};
+let tween=null;
+// cadrage d'une zone : caméra côté intérieur de la halle, regard vers le mur, ~50° de plongée
+function zoneView(n,x0,y0,x1,y1){const x=X((x0+x1)/2),z=Z((y0+y1)/2),w=M(x1-x0),d=M(y1-y0);
+ let dx=x-cx,dz=z-cz;const L=Math.hypot(dx,dz);if(L<1){dx=0;dz=1}else{dx/=L;dz/=L}
+ const OV={ACE:[.25,.97],'Entrepôt':[0,-1],Prison:[0,-1,1.3,10],'Contrôle (CTRL)':[0,-1,1.0,7],Magasin:[-.45,-.89,.95,7.5],'Préparation des bruts':[-.55,-.83,.95,7.5],'Impression 3D':[-.8,-.6,.95,7]}[n];if(OV){dx=OV[0];dz=OV[1]}
+ const asp=Math.max(1,innerWidth/innerHeight),span=Math.max(w*Math.abs(dz)+d*Math.abs(dx),(w*Math.abs(dx)+d*Math.abs(dz))*asp*.75);
+ const dist=OV&&OV[3]||Math.max(5,span*1.05+2.2),el=OV&&OV[2]||.9;
+ return[new THREE.Vector3(x-dx*dist*Math.cos(el),dist*Math.sin(el),z-dz*dist*Math.cos(el)),new THREE.Vector3(x,0,z)]}
+function flyTo(pos,tgt,sp=1.4){tween={p0:persp.position.clone(),t0:orbit.target.clone(),p1:pos,t1:tgt,k:0,sp}}
+// balade : si le promeneur est dans un objet, le déplacer vers l'espace libre le plus proche
+function unstick(){if(!hit(walker.x,walker.z))return;for(let r=.25;r<8;r+=.25)for(let k=0;k<16;k++){const a=k/16*Math.PI*2,x=walker.x+Math.cos(a)*r,z=walker.z+Math.sin(a)*r;if(!hit(x,z)&&Math.abs(x-cx)<W/2-.4&&Math.abs(z-cz)<D/2-.4){walker.x=x;walker.z=z;return}}}
+function setMode(m){mode=m;document.body.classList.toggle('walk',m==='walk');['top','iso','walk'].forEach(k=>document.getElementById('m-'+k).classList.toggle('on',k===m));
+ orbit.enabled=m==='iso';orbitT.enabled=m==='top';cam=m==='top'?ortho:persp;
+ const full=m==='walk';walls.children.forEach(o=>o.scale.y=full?1:.35);walls.children.forEach(o=>{o.position.y=(o.geometry.parameters.height*o.scale.y)/2+(o.geometry.parameters.height===1.1?(full?1.65:.6):0)});ceil.visible=full;
+ if(m==='top'){fitOrtho();ortho.position.set(cx,40,cz);ortho.up.set(0,0,-1);ortho.lookAt(cx,0,cz);ortho.zoom=1;ortho.updateProjectionMatrix();orbitT.target.set(cx,0,cz);orbitT.update()}
+ if(m==='iso'){persp.fov=50;persp.updateProjectionMatrix();flyTo(new THREE.Vector3(cx-4,17,cz+19),new THREE.Vector3(cx+.5,0,cz-.5))}
+ if(m==='walk'){unstick();persp.fov=70;persp.updateProjectionMatrix();tween=null}}
+document.getElementById('m-top').onclick=()=>setMode('top');
+document.getElementById('m-iso').onclick=()=>setMode('iso');
+document.getElementById('m-walk').onclick=()=>setMode('walk');
+const tog=(id,o)=>{const b=document.getElementById(id);b.onclick=()=>{o.visible=!o.visible;b.classList.toggle('on',o.visible)}};
+tog('t-lab',labels);tog('t-flux',fluxG);let anim=true;document.getElementById('t-anim').onclick=e=>{anim=!anim;e.target.classList.toggle('on',anim)};
+
+// ---------- style bande dessinée : aplats (toon), contours encrés, fond papier, bulles ----------
+const BD={on:false,fx:new OutlineEffect(renderer,{defaultThickness:.0024,defaultColor:[.12,.12,.15],defaultAlpha:.9}),cache:new Map(),orig:new Map(),bubbles:new THREE.Group()};
+{const d=new Uint8Array([90,90,90,255,170,170,170,255,255,255,255,255]);BD.grad=new THREE.DataTexture(d,3,1,THREE.RGBAFormat);BD.grad.minFilter=BD.grad.magFilter=THREE.NearestFilter;BD.grad.needsUpdate=true;
+ const bub=(txt,px,py,h)=>{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#15161a';x.lineWidth=8;
+  x.beginPath();x.ellipse(256,110,236,92,0,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(200,190);x.lineTo(170,250);x.lineTo(250,196);x.fill();x.stroke();x.fillStyle='#fff';x.fillRect(196,180,60,14);
+  x.fillStyle='#15161a';x.font='bold 46px "Barlow Condensed",sans-serif';x.textAlign='center';txt.split('\n').forEach((l,i,a)=>x.fillText(l,256,118+(i-(a.length-1)/2)*50));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));sp.scale.set(2.6,1.3,1);sp.position.set(X(px),h,Z(py));sp.renderOrder=20;BD.bubbles.add(sp)};
+ // bulles retirées à la demande (fonction bub conservée)
+ BD.bubbles.visible=false;scene.add(BD.bubbles)}
+function toon(m){if(!m||!m.isMeshStandardMaterial)return m;let t=BD.cache.get(m.uuid);if(t)return t;
+ t=new THREE.MeshToonMaterial({color:m.color.clone(),map:m.map,gradientMap:BD.grad,emissive:m.emissive.clone(),emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,side:m.side,alphaTest:m.alphaTest,depthWrite:m.depthWrite});
+ t.color.offsetHSL(0,.08,.04);t.userData.outlineParameters={visible:!m.transparent&&m.side!==THREE.DoubleSide};BD.cache.set(m.uuid,t);return t}
+function setBD(on){BD.on=on;document.getElementById('t-bd').classList.toggle('on',on);document.body.classList.toggle('bd',on);
+ scene.traverse(o=>{if(!o.isMesh||BD.bubbles===o.parent)return;if(on){if(!BD.orig.has(o))BD.orig.set(o,o.material);o.material=Array.isArray(o.material)?o.material.map(toon):toon(o.material);
+   if(o.material.isMeshBasicMaterial)o.material.userData.outlineParameters={visible:false}}else if(BD.orig.has(o))o.material=BD.orig.get(o)});
+ scene.background.set(on?0xf3efe4:0x0c0e12);scene.fog.color.set(on?0xf3efe4:0x0c0e12);renderer.toneMappingExposure=on?1.1:1.0;BD.bubbles.visible=on;if(on)outside.material.color.set(0xe6e0d0);renderer.shadowMap.needsUpdate=true}
+document.getElementById('t-bd').onclick=()=>setBD(!BD.on);setBD(true);// style BD = vue de base
+
+// aller à une zone
+const zl=document.getElementById('zl');const ZC={Entrepôt:'#3073f4',ACE:'#12a972',Prison:'#e5484d',Production:'#f26b1d',Assemblage:'#f26b1d','Contrôle (CTRL)':'#ffcc00',Magasin:'#3073f4'};
+zoneDefs.forEach(([n,s,x0,y0,x1,y1])=>{const b=document.createElement('button');const ic=document.createElement('i');ic.style.setProperty('--c',ZC[n]||'#ffcc00');b.style.setProperty('--c',ZC[n]||'#ffcc00');b.append(ic,{'Préparation des bruts':'Bruts','Contrôle (CTRL)':'Contrôle'}[n]||n);b.title=n;zl.append(b);b.onclick=()=>{zl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');showZone(n,s);
+ const x=X((x0+x1)/2),z=Z((y0+y1)/2),r=Math.max(M(x1-x0),M(y1-y0));
+ if(mode==='walk'){// se placer devant la zone, côté libre
+  const cand=[[0,1],[1,0],[-1,0],[0,-1]].map(([a,c])=>[x+a*(M(x1-x0)/2+.9),z+c*(M(y1-y0)/2+.9)]).find(([a,c])=>!hit(a,c)&&Math.abs(a-cx)<W/2-.4&&Math.abs(c-cz)<D/2-.4)||[x,z];
+  walker.x=cand[0];walker.z=cand[1];walker.yaw=walker.tyaw=Math.atan2(-(x-cand[0]),-(z-cand[1]));walker.pitch=walker.tpitch=-.15;walker.vx=walker.vz=0}
+ else{if(mode==='top')setMode('iso');const v=zoneView(n,x0,y0,x1,y1);flyTo(v[0],v[1])}}});
+
+// déplacement
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=1;if(mode==='walk'&&/Arrow/.test(e.code))e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=0);
+let drag=null,locked=false;const cvs=renderer.domElement;
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===cvs;document.body.classList.toggle('locked',locked)});
+cvs.addEventListener('pointerdown',e=>{if(mode!=='walk')return;// balade à la souris/au doigt : glisser = regarder, clic sur le sol = aller
+ drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};try{cvs.setPointerCapture(e.pointerId)}catch(_){}});
+const look=(dx,dy)=>{walker.tyaw-=dx*.0025;walker.tpitch=Math.max(-1.2,Math.min(1.2,walker.tpitch-dy*.0025))};
+cvs.addEventListener('pointermove',e=>{if(mode==='walk'){if(locked)look(e.movementX,e.movementY);else if(drag){look(e.clientX-drag.x,e.clientY-drag.y);drag={x:e.clientX,y:e.clientY}}}else{mx=e.clientX;my=e.clientY}});
+addEventListener('pointerup',e=>{if(mode==='walk'&&drag&&!game.on&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<7&&performance.now()-drag.t<500){
+ ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);if(ray.ray.intersectPlane(fl,hp)){const d=Math.hypot(hp.x-walker.x,hp.z-walker.z);if(d<25){walker.goal={x:hp.x,z:hp.z};goalMark.position.set(hp.x,.03,hp.z);goalMark.visible=true}}}drag=null});
+cvs.addEventListener('wheel',e=>{if(mode!=='walk')return;e.preventDefault();walker.push=(walker.push||0)-Math.sign(e.deltaY)*.9},{passive:false});
+const ray=new THREE.Raycaster(),fl=new THREE.Plane(new THREE.Vector3(0,1,0),0),hp=new THREE.Vector3();
+const goalMark=new THREE.Mesh(new THREE.RingGeometry(.18,.26,32),new THREE.MeshBasicMaterial({color:0xffcc00,transparent:true,opacity:.9,depthWrite:false}));goalMark.rotation.x=-Math.PI/2;goalMark.visible=false;scene.add(goalMark);
+cvs.addEventListener('dblclick',e=>{if(mode==='walk')return;ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);if(!ray.ray.intersectPlane(fl,hp))return;
+ if(mode==='top'){setMode('iso')}const off=persp.position.clone().sub(orbit.target).setLength(Math.min(9,persp.position.distanceTo(orbit.target)));flyTo(hp.clone().add(off),hp.clone())});
+let mx=-1e4,my=-1e4;cvs.addEventListener('pointerleave',()=>{mx=my=-1e4});
+const pad={};document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();pad[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{pad[k]=0;b.classList.remove('on')};b.oncontextmenu=e=>e.preventDefault()});
+
+// =====================================================================
+// VISITE GUIDÉE COMMENTÉE
+// =====================================================================
+const zr=n=>zoneDefs.find(z=>z[0]===n);
+const recul=innerWidth<innerHeight?Math.min(1.7,1.1*innerHeight/innerWidth/1.3):1;const view=(px,py,dist,az=-.35,el=.75)=>{dist*=recul;const t=new THREE.Vector3(X(px),0,Z(py));return[t.clone().add(new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist)),t]};
+// point de vue automatique : depuis le centre de l'atelier vers le poste (côté dégagé)
+const av=(px,py,dist,el=.8,bias=0)=>view(px,py,dist,Math.atan2(X(552)-X(px),Z(390)-Z(py))+bias,el);
+const TOUR=[
+ {c:'Accueil',t:"Bienvenue dans l'usine 4.0",x:"Un atelier école de 430 m², connecté de bout en bout. Suivons une commande, de son lancement numérique jusqu'au produit fini, et voyons ce qui en fait une usine 4.0… et déjà 5.0.",v:view(552,390,24,-.2,.85)},
+ {c:'4.0 · Pilotage',t:'Tout part du MES CIMAG',ph:'photos/supervision.jpg',r:[588,420,685,675],x:"La commande est saisie dans le MES CIMAG. Il crée les ordres de fabrication et les lance automatiquement sur les bons postes. Le superviseur suit tout en temps réel sur le triple écran : avancement des OF, TRS, alertes qualité.",v:av(620,548,8,.75)},
+ {c:'4.0 · Logistique',t:"L'entrepôt piloté par BEXT",ph:'photos/entrepot.jpg',x:"Le logiciel de gestion d'entrepôt BEXT sait à chaque instant ce qui est en stock et à quel emplacement. Il génère les missions de préparation : plus de recherche à l'aveugle, chaque mouvement est scanné et tracé.",v:av(820,190,14,.8),z:'Entrepôt'},
+ {c:'4.0 · Réception',t:'Réception et stockeur Kardex',x:"Chaque livraison est scannée, contrôlée puis enregistrée. Le stockeur vertical Kardex applique le principe « le produit vient à l'homme » : le bon plateau se présente à hauteur de travail. Moins de pas, moins de port de charge : c'est déjà de l'ergonomie 5.0.",v:av(455,100,7,.8),z:'Magasin'},
+ {c:'4.0 · Logistique',t:"Les robots Omron s'occupent de l'approvisionnement",ph:'photos/omron.jpg',r:[690,118,1000,152],x:"Les robots mobiles autonomes Omron LD livrent les bacs aux postes sans rail ni bande au sol. Ils se repèrent avec leur lidar, recalculent leur trajet et partagent les allées avec les opérateurs en toute sécurité. L'humain est libéré des tâches de transport.",v:view(830,135,8,-1.45,.5)},
+ {c:'4.0 · Fabrication',t:'Les OF arrivent sur les postes',ph:'photos/poste-mes.jpg',x:"Sur chaque poste, l'écran du MES CIMAG affiche l'ordre de fabrication du moment : instructions, plan, quantités. L'opérateur scanne, produit, déclare. C'est la fin du papier, et chaque pièce est tracée.",v:av(110,80,6.5,.85),z:'Préparation des bruts'},
+ {c:'4.0 · Fabrication',t:'Machines connectées',ph:'photos/cu-c250.jpg',r:[36,380,112,600],x:"Le centre d'usinage Rosilio C250 et le tour TCN-310 sont pilotés par commande numérique. Leurs états remontent au MES : on calcule le TRS et on détecte les arrêts en direct.",v:av(74,480,8,.6),z:'Production'},
+ {c:'4.0 · Fabrication',t:'Fabrication additive',ph:'photos/impression3d.jpg',x:"Les imprimantes 3D passent du fichier numérique à la pièce : prototypes, gabarits et outillages produits à la demande, sans stock ni délai fournisseur.",v:av(70,200,5.5,.8),z:'Impression 3D'},
+ {c:'5.0 · Assemblage',t:'Assemblage en réalité augmentée DIOTA',ph:'photos/assemblage.jpg',x:"Au poste d'assemblage, la solution DIOTA superpose la gamme au produit réel en réalité augmentée : chaque étape, chaque vis, chaque couple de serrage s'affiche au bon endroit. L'opérateur est guidé, les erreurs sont évitées, et la formation devient immédiate.",v:av(160,690,6.5,.85),z:'Assemblage'},
+ {c:'4.0 · Qualité',t:'Contrôle et traçabilité',ph:'photos/controle.jpg',x:"Le palpeur 3D mesure les pièces et les résultats sont enregistrés dans le MES. Toute pièce non conforme part en prison avec une alerte. La qualité est pilotée par la donnée.",v:av(325,86,6.5,.8),z:'Contrôle (CTRL)'},
+ {c:'4.0 · Données',t:'ACE · Analytics Center of Excellence',ph:'photos/ace-niryo.jpg',x:"Les données du MES et de BEXT sont analysées ici : gouvernance des données, tableaux de bord de BI, optimisation des performances. Les cobots Niryo permettent aussi de s'initier à la robotique collaborative.",v:av(900,560,14,.95),z:'ACE'},
+ {c:'5.0 · Humain',t:'Le point qualité et le lean',ph:'photos/point-qualite.jpg',x:"Les tableaux PDCA, 5S et Ishikawa rappellent que la technologie ne remplace pas l'équipe : on y résout les problèmes ensemble, au plus près du terrain.",v:av(575,680,9,.8)},
+ {c:'Industrie 5.0',t:"L'humain au centre",x:"L'industrie 5.0 ajoute trois priorités au numérique. L'humain d'abord : réalité augmentée, cobots, stockeur ergonomique. La durabilité : moins de rebuts et de déplacements. La résilience : des données en temps réel pour réagir vite. C'est ce que les étudiants QLIO apprennent ici.",v:view(552,390,22,.4,.8)},
+ {c:'Fin de visite',t:'À vous de jouer',x:"Prenez les commandes : vue de dessus, vue 3/4 ou balade à hauteur d'homme pour explorer l'usine à votre rythme.",v:view(552,390,24,.25,.85)}];
+// halo lumineux : nappe de lumière au sol qui épouse la zone + rideau lumineux qui s'estompe vers le haut
+const hlTex=(f)=>{const c=document.createElement('canvas');c.width=c.height=256;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+const hlM=o=>new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,color:0xffcc33,...o});
+const floorGlow=hlM({map:hlTex(g=>{g.shadowColor='#fff';g.shadowBlur=34;g.strokeStyle='#fff';g.lineWidth=10;g.beginPath();g.roundRect(34,34,188,188,18);g.stroke();g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.24)';g.fill();g.lineWidth=4;g.stroke()})});
+const curtain=hlM({map:hlTex(g=>{const gr=g.createLinearGradient(0,256,0,0);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.12,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256)})});
+const spotM=hlM({map:hlTex(g=>{const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.55,'rgba(255,255,255,.25)');gr.addColorStop(.8,'rgba(255,255,255,.6)');gr.addColorStop(.86,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256)})});
+const ring=new THREE.Group();ring.visible=false;scene.add(ring);
+const hlF=new THREE.Mesh(new THREE.PlaneGeometry(1,1),floorGlow);hlF.rotation.x=-Math.PI/2;hlF.position.y=.03;hlF.renderOrder=6;ring.add(hlF);
+const hlC=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),curtain);m.renderOrder=6;m.visible=false;return m});// rideau lumineux désactivé : halo au sol seul
+const hlS=new THREE.Mesh(new THREE.PlaneGeometry(1,1),spotM);hlS.rotation.x=-Math.PI/2;hlS.position.y=.035;hlS.renderOrder=6;ring.add(hlS);
+function hlZone(x,z,w,d){ring.position.set(x,0,z);ring.visible=true;hlS.visible=false;hlF.visible=true;const k=256/188;hlF.scale.set(w*k,d*k,1);
+ const H=.9;[[0,-d/2,w,0],[0,d/2,w,0],[-w/2,0,d,Math.PI/2],[w/2,0,d,Math.PI/2]].forEach(([a,b,l,ry],i)=>{const m=hlC[i];m.visible=true;m.position.set(a,H/2,b);m.rotation.set(0,ry,0);m.scale.set(l,H,1)})}
+function hlSpot(x,z,r=1){ring.position.set(x,0,z);ring.visible=true;hlF.visible=false;hlC.forEach(m=>m.visible=false);hlS.visible=true;hlS.scale.set(r*2,r*2,1)}
+function hlTick(){if(!ring.visible)return;const k=.75+.25*Math.sin(clock.elapsedTime*2.2);floorGlow.opacity=k;curtain.opacity=.3+.2*k;spotM.opacity=k}
+const dots=TOUR.map((s,k)=>{const b=document.createElement('button');b.title=s.t;b.setAttribute('aria-label','Étape '+(k+1)+' : '+s.t);b.onclick=()=>tourShow(k);document.getElementById('dots').append(b);return b});
+const tour={on:false,i:0,t:0,play:true,dur:11};const tb=document.getElementById('tour');
+function tourShow(i){tour.i=(i+TOUR.length)%TOUR.length;tour.t=0;const s=TOUR[tour.i];if(mode!=='iso')setMode('iso');flyTo(s.v[0].clone(),s.v[1].clone(),.45);{const z=s.z&&zr(s.z);tour.m=z?Math.min(4,Math.max(1.6,Math.min(M(z[4]-z[2]),M(z[5]-z[3]))*.45)):1.6}
+ tb.querySelector('h2').textContent=s.t;{const im=document.getElementById('tph');if(s.ph){im.src=s.ph;im.alt=s.t;im.hidden=false}else im.hidden=true}tb.querySelector('p').textContent=s.x;tb.querySelector('small').textContent=`${String(tour.i+1).padStart(2,'0')} · ${s.c}`;dots.forEach((d,k)=>{d.className=k===tour.i?'on':k<tour.i?'done':''});
+ const z=s.z&&zr(s.z);if(z)hlZone(X((z[2]+z[4])/2),Z((z[3]+z[5])/2),M(z[4]-z[2]),M(z[5]-z[3]));else if(s.r)hlZone(X((s.r[0]+s.r[2])/2),Z((s.r[1]+s.r[3])/2),M(s.r[2]-s.r[0]),M(s.r[3]-s.r[1]));else ring.visible=false}
+function tourStart(){gameStop();tour.on=true;tour.play=true;document.body.classList.add('touring');document.getElementById('m-tour').classList.add('on');tourShow(0);updPlay()}
+function tourStop(){tour.on=false;ring.visible=false;document.body.classList.remove('touring');document.getElementById('m-tour').classList.remove('on')}
+const updPlay=()=>{const b=document.getElementById('tr-play');b.textContent=tour.play?'Pause':'Lecture';tb.querySelector('.bar i').style.animationPlayState=''};
+document.getElementById('m-tour').onclick=()=>tour.on?tourStop():tourStart();
+document.getElementById('tr-prev').onclick=()=>tourShow(tour.i-1);document.getElementById('tr-next').onclick=()=>tourShow(tour.i+1);
+document.getElementById('tr-play').onclick=()=>{tour.play=!tour.play;updPlay()};document.getElementById('tr-x').onclick=tourStop;
+cvs.addEventListener('pointerdown',()=>{if(tour.on&&tour.play){tour.play=false;updPlay()}});
+function tourTick(dt){hlTick();if(!tour.on)return;
+ if(tour.play){tour.t+=dt;if(tour.t>tour.dur+(tour.i===TOUR.length-1?10:0))tourShow(tour.i+1)}
+ tb.querySelector('.bar i').style.width=Math.min(100,tour.t/tour.dur*100)+'%'}
+
+// =====================================================================
+// CHASSE AUX ANOMALIES 5S
+// =====================================================================
+const anomG=new THREE.Group();anomG.visible=false;scene.add(anomG);
+const A=[];// chaque anomalie : objet 3D + zone cliquable + explication
+function anomaly(px,py,title,s,why,build){const g=new THREE.Group();g.position.set(X(px),0,Z(py));anomG.add(g);build(g);
+ const hb=new THREE.Mesh(new THREE.SphereGeometry(.75,10,8),new THREE.MeshBasicMaterial({visible:false}));hb.position.y=.5;g.add(hb);
+ const ok=new THREE.Mesh(new THREE.TorusGeometry(.55,.06,8,32),new THREE.MeshBasicMaterial({color:0x2ecc71}));ok.rotation.x=-Math.PI/2;ok.position.y=.06;ok.visible=false;g.add(ok);
+ A.push({g,hb,ok,title,s,why,found:false})}
+const red=mat(0xc0392b,.5),oil=mat(0x0a0a08,.05,.2,{transparent:true,opacity:.85});
+anomaly(640,180,'Carton dans l’allée','Seiton · ranger',"Un carton traîne au milieu de l'allée de circulation : risque de chute et l'AIV est bloqué.",g=>{box(.6,.45,.45,M_.card,0,.23,0,g);const b2=box(.4,.3,.35,M_.card,.35,.15,.25,g);b2.rotation.y=.6});
+anomaly(925,328,'Palette qui dépasse du palettier','Seiton · ranger',"Une palette dépasse dans l'allée au lieu d'être à son emplacement : elle gêne le passage et peut tomber.",g=>{const p=new THREE.Group();g.add(p);p.rotation.y=.35;box(1.0,.14,.8,M_.wood,0,.07,0,p);box(.9,.6,.7,M_.card,0,.44,0,p)});
+anomaly(212,468,'Opérateur sans EPI','Shitsuke · rigueur',"Cet opérateur travaille en production sans gilet ni lunettes de protection : les équipements de protection individuelle sont obligatoires.",g=>{const tee=mat(0xb03a48,.8),pants=mat(0x2b3442,.8);[-.1,.1].forEach(a=>cyl(.07,.06,.82,pants,a,.41,0,g,10));
+ const b=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.42,4,12),tee);b.position.y=1.17;b.scale.z=.65;b.castShadow=true;g.add(b);[-.27,.27].forEach(a=>cyl(.05,.045,.6,tee,a,1.13,0,g,10));
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),M_.skin);h.position.y=1.6;g.add(h);g.rotation.y=-1.2});
+anomaly(150,330,'Flaque d’huile','Seiso · nettoyer',"Une fuite d'huile sous la presse n'a pas été nettoyée : risque de glissade et signe d'une machine à inspecter.",g=>{const f=new THREE.Mesh(new THREE.CircleGeometry(.45,24),oil);f.rotation.x=-Math.PI/2;f.position.y=.015;f.scale.set(1.3,.8,1);g.add(f)});
+anomaly(118,462,'Clé oubliée au sol','Seiton · ranger',"Un outil traîne par terre au lieu d'être sur son tableau d'outils : on perd du temps à le chercher et on risque de trébucher.",g=>{const c=cyl(.025,.025,.45,M_.steel,0,.03,0,g,8);c.rotation.z=Math.PI/2;c.rotation.y=.5;const h=box(.1,.03,.08,M_.steel,.21,.03,-.12,g);h.rotation.y=.5});
+anomaly(870,690,'Extincteur au sol','Shitsuke · rigueur',"L'extincteur est posé par terre, loin de son support : en cas d'incendie, personne ne le trouvera.",g=>{const e=cyl(.09,.09,.55,red,0,.1,0,g,16);e.rotation.z=Math.PI/2;cyl(.03,.03,.1,M_.black,.32,.1,0,g,8).rotation.z=Math.PI/2});
+anomaly(345,610,'Poubelle qui déborde','Seiso · nettoyer',"La poubelle déborde et des déchets traînent autour : le poste n'est pas propre.",g=>{cyl(.2,.17,.5,M_.dark,0,.25,0,g,16);for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.IcosahedronGeometry(.07,0),M_.white);s.position.set(Math.cos(i)*(.1+i*.05),i<3?.55:.05,Math.sin(i*2)*(.1+i*.04));g.add(s)}});
+anomaly(300,470,'Câble en travers du passage','Seiri · trier',"Une rallonge traverse l'allée : risque de chute. Ce qui n'est pas utile au poste doit être retiré.",g=>{const c=cyl(.02,.02,3.2,mat(0xff7a00,.6),0,.02,0,g,6);c.rotation.z=Math.PI/2;c.rotation.y=.2});
+anomaly(505,98,'Pièce non conforme mal placée','Seiri · trier',"Une pièce marquée en rouge (non conforme) est restée au magasin au lieu d'être déposée dans le bac rouge.",g=>{box(.35,.25,.3,red,0,.99,0,g);box(.2,.12,.01,M_.white,0,1.02,.16,g)});
+anomaly(770,445,'Chaise renversée','Seiton · ranger',"Une chaise renversée au milieu de la zone ACE : chaque chose doit avoir sa place.",g=>{const c=new THREE.Group();g.add(c);c.rotation.z=Math.PI/2;c.position.y=.24;box(.46,.07,.46,M_.black,0,0,0,c);box(.44,.5,.05,M_.black,0,.3,.22,c);cyl(.03,.03,.42,M_.leg,0,-.24,0,c)});
+const game={on:false,t0:0,miss:0,hint:0,found:0};const gh=document.getElementById('game'),toast=document.getElementById('toast');
+let toastT=0;const say=(h,p,ok)=>{toast.innerHTML='';const b=document.createElement('b');b.textContent=h;const q=document.createElement('p');q.textContent=p;toast.append(b,q);toast.className=ok?'show ok':'show';clearTimeout(toastT);toastT=setTimeout(()=>toast.className='',ok?5500:1800)};
+const best=()=>{try{return+localStorage.getItem('qlio5s')||0}catch(_){return 0}};
+function gameStart(){tourStop();A.forEach(a=>{a.found=false;a.ok.visible=false});Object.assign(game,{on:true,t0:performance.now(),miss:0,hint:0,found:0});anomG.visible=true;
+ document.body.classList.add('gaming');document.getElementById('m-game').classList.add('on');gh.querySelector('.end').hidden=true;updGame();if(mode==='top')setMode('iso');
+ say('10 anomalies 5S sont cachées','Cliquez sur ce qui ne va pas : désordre, saleté, danger… En balade, visez avec le point central.',true)}
+function gameStop(){game.on=false;anomG.visible=false;document.body.classList.remove('gaming');document.getElementById('m-game').classList.remove('on')}
+const sec=()=>(performance.now()-game.t0)/1000|0,fmt=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
+const score=()=>Math.max(0,game.found*100-game.miss*10-game.hint*50+(game.found===A.length?Math.max(0,300-sec()):0));
+function updGame(){gh.querySelector('.n').textContent=`${game.found} / ${A.length}`;gh.querySelector('.t').textContent=fmt(sec())}
+function gameClick(cx_,cy_){ray.setFromCamera(new THREE.Vector2(cx_/innerWidth*2-1,-(cy_/innerHeight)*2+1),cam);
+ const h=ray.intersectObjects(A.filter(a=>!a.found).map(a=>a.hb),false)[0];
+ if(h&&h.distance<(mode==='walk'?9:80)){const a=A.find(a=>a.hb===h.object);a.found=true;a.ok.visible=true;game.found++;say(`${a.title} · ${a.s}`,a.why,true);updGame();if(game.found===A.length)gameEnd()}
+ else{game.miss++;say('Rien d’anormal ici','−10 points',false)}}
+function gameEnd(){const s=score(),b=best();try{if(s>b)localStorage.setItem('qlio5s',s)}catch(_){}
+ const e=gh.querySelector('.end');e.hidden=false;e.querySelector('b').textContent=`${s} points`;e.querySelector('p').textContent=`Les 10 anomalies trouvées en ${fmt(sec())}, ${game.miss} clic(s) dans le vide, ${game.hint} indice(s). `+(s>b?'Nouveau record sur cette borne !':`Record de la borne : ${b} points.`)}
+document.getElementById('m-game').onclick=()=>game.on?gameStop():gameStart();
+document.getElementById('g-x').onclick=gameStop;document.getElementById('g-again').onclick=gameStart;
+document.getElementById('g-hint').onclick=()=>{const a=A.find(a=>!a.found);if(!a||!game.on)return;game.hint++;
+ const p=a.g.position;if(mode==='walk'){say('Indice','Regardez près de la flèche jaune.',true)}else flyTo(new THREE.Vector3(p.x-3.5,7,p.z+6.5),p.clone(),.8);
+ hlZone(p.x,p.z,1.4,1.4);setTimeout(()=>{if(!tour.on)ring.visible=false},6000)};
+let pd=null;cvs.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,l:locked}});
+cvs.addEventListener('pointerup',e=>{if(!game.on||!pd||e.button>0)return;if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>6)return;
+ if(mode==='walk'){if(pd.l)gameClick(innerWidth/2,innerHeight/2);else if(e.pointerType!=='mouse')gameClick(e.clientX,e.clientY)}else gameClick(e.clientX,e.clientY)});
+function gameTick(){if(!game.on)return;if(game.found<A.length&&(fr%15===0))updGame();}
+
+addEventListener('resize',()=>{loopOff=-1;renderer.setSize(innerWidth,innerHeight);persp.aspect=innerWidth/innerHeight;persp.updateProjectionMatrix();fitOrtho()});
+
+const clock=new THREE.Clock();let bob=0,fr=0,loopOff=0;const tip=document.getElementById('tip'),pv=new THREE.Vector3();
+
+// points d'info cliquables
+const hsEl=document.getElementById('hs'),pop=document.getElementById('pop');let popP=null;
+const ZD={'Préparation des bruts':'Débit à la scie des barres brutes et préparation de la matière avant fabrication.','Impression 3D':'Fabrication additive (Prusa CORE One) : prototypes, gabarits et outillages.','Production':'Presse, centre d’usinage et tour CNC. Les OF sont lancés automatiquement par le MES CIMAG sur les postes.','Assemblage':'Postes ASS1 et ASS2, guidés par la réalité augmentée DIOTA.','Entrepôt':'Géré par le logiciel BEXT (stock et emplacements en temps réel). Palettiers, transpalette et robots Omron qui approvisionnent les postes.','ACE':'Analytics Center of Excellence : gouvernance des données, outils de BI, optimisation des performances. Robots Niryo, point qualité, supervision.','Prison':'Pièces non conformes bloquées en attente de décision qualité.','Contrôle (CTRL)':'Contrôle qualité des pièces : mesure, comparaison au plan, enregistrement.','Magasin':'Poste de réception et stockeur vertical Kardex : contrôle, saisie MES, étiquetage, rangement.'};
+const ZP=zoneDefs.map(([n,s2,x0,y0,x1,y1])=>({t:n+(s2?' · '+s2:''),d:ZD[n]||'',v:new THREE.Vector3(X(n==='ACE'?720:(x0+x1)/2),.15,Z(n==='ACE'?560:n==='Entrepôt'?320:(y0+y1)/2))}));
+[].forEach(p=>{if(!p.d)return;const b=document.createElement('button');b.title=p.t;b.setAttribute('aria-label',p.t);b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();if(popP===p){closePop();return}popP=p;pop.querySelector('b').textContent=p.t;pop.querySelector('p').textContent=p.d;pop.hidden=false;hsEl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on')};p.hb=b;hsEl.appendChild(b)});
+function showZone(n,sf){if(!ZD[n])return;popP={z:1};pop.querySelector('b').textContent=n+(sf?' · '+sf:'');pop.querySelector('p').textContent=ZD[n];pop.hidden=false;pop.style.transform='';pop.style.left='14px';pop.style.bottom='124px';pop.style.top='auto'}
+function closePop(){popP=null;pop.hidden=true;zl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));hsEl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))}
+pop.querySelector('.x').onclick=closePop;pop.onpointerdown=e=>e.stopPropagation();
+function updHs(){hsEl.style.display='none';return;const W2=innerWidth/2,H2=innerHeight/2,show=labels.visible&&!(typeof tour!=='undefined'&&tour.on);hsEl.style.display=show?'':'none';if(!show){if(popP)closePop();return}
+ for(const p of ZP){if(!p.hb)continue;pv.copy(p.v).project(cam);const far=mode==='walk'&&cam.position.distanceTo(p.v)>10;if(pv.z>1||far||Math.abs(pv.x)>1.05||Math.abs(pv.y)>1.05){p.hb.style.opacity=0;p.hb.style.pointerEvents='none';if(popP===p)pop.hidden=true;continue}
+  const sx=(pv.x+1)*W2,sy=(1-pv.y)*H2;p.hb.style.opacity=1;p.hb.style.pointerEvents='auto';p.hb.style.transform=`translate(${sx|0}px,${sy|0}px)`;
+  if(popP===p){pop.hidden=false;const px=Math.min(innerWidth-284,Math.max(8,sx-135)),py=Math.max(76,sy-pop.offsetHeight-18);pop.style.transform=`translate(${px|0}px,${py|0}px)`}}}
+addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+function updTip(){let best=null,bd=1e9;const W2=innerWidth/2,H2=innerHeight/2;
+ for(const p of pois){if(p.aiv&&aivs[0]){p.v.x=aivs[0].g.position.x;p.v.z=aivs[0].g.position.z}pv.copy(p.v).project(cam);if(pv.z>1)continue;const sx=(pv.x+1)*W2,sy=(1-pv.y)*H2;
+  const dd=mode==='walk'?Math.hypot(sx-W2,sy-H2)+cam.position.distanceTo(p.v)*12:Math.hypot(sx-mx,sy-my);
+  if(dd<bd&&(mode!=='walk'||cam.position.distanceTo(p.v)<7)){bd=dd;best=[p.t,sx,sy,p.d]}}
+ if(best&&bd<(mode==='walk'?160:50)){tip.innerHTML='<b></b>'+(best[3]?'<span></span>':'');tip.firstChild.textContent=best[0];if(best[3])tip.lastChild.textContent=best[3];tip.style.transform=`translate(${best[1]|0}px,${(best[2]|0)-12}px) translate(-50%,-100%)`;tip.style.opacity=1}else tip.style.opacity=0}
+function loop(){const dt=Math.min(clock.getDelta(),.05);
+ if(anim){aivs.forEach(v=>{v.d+=dt*.7;const q=aivAt(v.d);v.g.position.set(q.x,0,q.z);let df=q.h-v.ry;df=Math.atan2(Math.sin(df),Math.cos(df));v.ry+=df*Math.min(1,dt*4);v.g.rotation.y=v.ry});discM.emissiveIntensity=1+.8*Math.sin(clock.elapsedTime*4)}
+ if(tween){tween.k=Math.min(1,tween.k+dt*tween.sp);const e=tween.k<.5?4*tween.k**3:1-(-2*tween.k+2)**3/2;persp.position.lerpVectors(tween.p0,tween.p1,e);orbit.target.lerpVectors(tween.t0,tween.t1,e);if(tween.k>=1)tween=null}
+ if(mode==='walk'){let f=(keys.KeyW||keys.ArrowUp||pad.f?1:0)-(keys.KeyS||keys.ArrowDown||pad.b?1:0);const st=(keys.KeyD||pad.r?1:0)-(keys.KeyA||pad.l?1:0);
+  walker.tyaw+=((keys.ArrowLeft||pad.tl?1:0)-(keys.ArrowRight||pad.tr?1:0))*dt*1.6;if(pad.tl||pad.tr){walker.goal=null;goalMark.visible=false}
+  if(walker.goal){if(f||st){walker.goal=null;goalMark.visible=false}else{const gx=walker.goal.x-walker.x,gz=walker.goal.z-walker.z,gd=Math.hypot(gx,gz);
+   if(gd<.35||(walker.stuck=(Math.hypot(walker.vx,walker.vz)<.05&&gd>.35)?(walker.stuck||0)+dt:0)>1.5){walker.goal=null;goalMark.visible=false;walker.stuck=0}
+   else{walker.tyaw=Math.atan2(-gx,-gz);let dy=walker.tyaw-walker.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));walker.tyaw=walker.yaw+dy;f=Math.abs(dy)<1.2?Math.min(1,gd):0}}}
+  if(walker.push){f+=Math.sign(walker.push)*1.2;walker.push*=Math.pow(.02,dt);if(Math.abs(walker.push)<.05)walker.push=0}
+  const a=1-Math.pow(.0005,dt);walker.yaw+=(walker.tyaw-walker.yaw)*Math.min(1,a*1.6);walker.pitch+=(walker.tpitch-walker.pitch)*Math.min(1,a*1.6);
+  const V=keys.ShiftLeft||keys.ShiftRight?3.4:1.7,sx=Math.sin(walker.yaw),cy=Math.cos(walker.yaw);
+  const tx=(-sx*f+cy*st)*V,tz=(-cy*f-sx*st)*V,b=1-Math.pow(.002,dt);walker.vx+=(tx-walker.vx)*b;walker.vz+=(tz-walker.vz)*b;
+  const dx=walker.vx*dt,dz=walker.vz*dt;const ins=hit(walker.x,walker.z);if(ins||!hit(walker.x+dx,walker.z))walker.x+=dx;else walker.vx=0;if(ins||!hit(walker.x,walker.z+dz))walker.z+=dz;else walker.vz=0;
+  const sp=Math.hypot(walker.vx,walker.vz);bob+=dt*sp*5.5;
+  persp.position.set(walker.x,1.65+Math.sin(bob)*.018*Math.min(1,sp),walker.z);persp.rotation.set(walker.pitch,walker.yaw,0,'YXZ')}
+ else if(mode==='iso')orbit.update();else orbitT.update();
+ tourTick(dt);gameTick();CUT.uCut.value=0;// découpe désactivée (gênait la lecture des zones)CUT.uCam.value.copy(persp.position);CUT.uTgt.value.copy(orbit.target);CUT.uMargin.value=tour.on?(tour.m||1.6):2.2;
+ {const off=tour.on&&innerWidth>900&&mode==='iso'?Math.min(260,innerWidth*.17):0;if(off!==loopOff){loopOff=off;if(off)persp.setViewOffset(innerWidth,innerHeight,-off,0,innerWidth,innerHeight);else persp.clearViewOffset()}}const offY=tour.on&&innerWidth<781&&mode==='iso'?Math.round(innerHeight*.2):0;if(offY!==window.__offY){window.__offY=offY;if(offY)persp.setViewOffset(innerWidth,innerHeight,0,offY,innerWidth,innerHeight);else if(!loopOff)persp.clearViewOffset()}if((fr++&3)===0)updTip();if(anim&&(fr%6===0))renderer.shadowMap.needsUpdate=true;if(BD.on)BD.fx.render(scene,cam);else renderer.render(scene,cam);updHs();requestAnimationFrame(loop)}
+setMode('iso');persp.position.set(cx-4,17,cz+19);orbit.target.set(cx+.5,0,cz-.5);if(recul>1)persp.position.sub(orbit.target).multiplyScalar(recul).add(orbit.target);tween=null;
+document.getElementById('load').remove();
+window.__ready=true;window.__anom=()=>{const a=A.find(a=>!a.found);const v=a.g.position.clone();v.y=.3;v.project(cam);return[(v.x+1)*innerWidth/2,(1-v.y)*innerHeight/2]};
+loop();
+}
+</script>
+</body>
+</html>

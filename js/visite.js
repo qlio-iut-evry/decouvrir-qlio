@@ -7,6 +7,8 @@
 const ECRANS = {};
 const ligne = (id) => { const a = info(id); return `<a class="carte lien" href="#${id}" style="--c:${COULEUR[id]}"><span class="pic">${ic(a.ic, 26)}</span><span class="tx"><b>${a.t}</b><small>${a.s}</small></span>${Suivi.a(id) ? `<span class="fait" aria-label="Étape validée">${ic('circle-check', 26)}</span>` : ic('chevron-right', 24)}</a>`; };
 const PRES_LIEN = () => `<a class="carte lien" href="#presentation" style="--c:var(--n)"><span class="pic">${ic('presentation', 26)}</span><span class="tx"><b>La présentation du département</b><small>${DIAPOS.length} diapos à faire glisser</small></span>${ic('chevron-right', 24)}</a>`;
+// Page a part : la 3D ne ralentit pas le reste de l'application
+const USINE_LIEN = () => `<a class="carte lien" href="usine3d/index.html" style="--c:#b93a72"><span class="pic">${ic('factory', 26)}</span><span class="tx"><b>Visiter l'usine 4.0</b><small>En 3D, avec visite guidée</small></span>${ic('chevron-right', 24)}</a>`;
 const COULEUR = { evry: '#b93a72', decouvrir: '#b93a72', competences: '#2f6fed', outils: '#2f6fed', profil: '#0f8f60', metiers: '#0f8f60' };
 const barreProg = (n, tot) => `<div class="prog" role="progressbar" aria-valuenow="${n}" aria-valuemax="${tot}"><i style="width:${n / tot * 100}%"></i></div>`;
 
@@ -21,7 +23,7 @@ ECRANS.accueil = (p) => {
       <a class="btn grand" href="#visite">${n ? 'Continuer la visite' : 'Commencer la visite'} ${ic('arrow-right', 26)}</a></div></section>
     <div class="corps">
       <div class="duo"><a class="tuile" href="#profil" style="--c:#0f8f60">${ic('compass', 32)}<b>Quelle option vous ressemble ?</b><small>10 questions</small></a><a class="tuile" href="#defis" style="--c:#5b21b6">${ic('gamepad-2', 32)}<b>Relevez les défis</b><small>6 mini-jeux</small></a></div>
-      ${PRES_LIEN()}
+      ${USINE_LIEN()}${PRES_LIEN()}
       <h2>Pourquoi QLIO à Évry</h2>
       <div class="stats"><div><b>93 %</b><span>des diplômés 2025 interrogés étaient apprentis</span></div><div><b>549 k€</b><span>investis dans l'usine pédagogique 4.0</span></div><div><b>150 m</b><span>entre le RER D et l'IUT</span></div></div>
       <ul class="liste">${piliers.map(([i, t, s]) => `<li><span class="pic">${ic(i, 24)}</span><span class="tx"><b>${t}</b><small>${s}</small></span></li>`).join('')}</ul>
@@ -34,7 +36,7 @@ ECRANS.accueil = (p) => {
 ECRANS.visite = (p) => {
   const n = Suivi.n(), tot = ACTIVITES.length;
   p.innerHTML = `<div class="corps">${barreProg(n, tot)}
-    <h2>Chez nous à Évry</h2>${PRES_LIEN()}${ligne('evry')}${ligne('decouvrir')}<h2>Apprendre</h2>${ligne('competences')}${ligne('outils')}<h2>S'orienter</h2>${ligne('profil')}${ligne('metiers')}
+    <h2>Chez nous à Évry</h2>${USINE_LIEN()}${PRES_LIEN()}${ligne('evry')}${ligne('decouvrir')}<h2>Apprendre</h2>${ligne('competences')}${ligne('outils')}<h2>S'orienter</h2>${ligne('profil')}${ligne('metiers')}
     <a class="btn violet" href="#defis">${ic('gamepad-2', 24)} Passer aux défis</a></div>`;
 };
 
@@ -44,7 +46,7 @@ ECRANS.evry = (p) => {
   const c = el('<div class="corps"></div>'); p.appendChild(c);
   rubriques(c, 'evry', [
     { ic: 'factory', t: 'Usine 4.0', html: () => `<figure><img src="img/up-ligne.jpg" alt="L'usine pédagogique et ses postes d'assemblage" width="900" height="506"><figcaption>L'usine pédagogique, sur le campus d'Évry</figcaption></figure>
-      <h2>Dans l'usine 4.0</h2><ul class="liste">${EVRY.usine.map(([i, t]) => L(t, '', i)).join('')}</ul>
+      ${USINE_LIEN()}<h2>Dans l'usine 4.0</h2><ul class="liste">${EVRY.usine.map(([i, t]) => L(t, '', i)).join('')}</ul>
       <h2>L'équipe</h2><div class="grille2">${EVRY.equipe.map(([n, t, d]) => `<div class="chiffre"><b>${n}</b><span>${t}</span><small>${d}</small></div>`).join('')}</div>` },
     { ic: 'building-2', t: 'Nos apprentis', html: () => `<div class="gros"><b>93 %</b><p>des diplômés de la promo 2025 interrogés ont fait leur BUT en <strong>apprentissage</strong> : un salaire, une formation financée, 3 ans d'expérience.</p></div>
       <h2>Ils ont accueilli nos apprentis</h2><div class="nuage">${EVRY.entreprises.map((e) => `<span>${e}</span>`).join('')}</div><p class="src">Entreprises citées par les diplômés 2024 et 2025.</p>` },
